@@ -6,8 +6,6 @@
     <key>get-task-allow</key>
     <true/>
     <!-- MAP_JIT RWX memory without a debugger (used by the iOS 16 JIT patch). -->
-    <key>dynamic-codesigning</key>
-    <true/>
     <!-- Fastmem reserves a large virtual area; the default iOS address space may be too small. -->
     <key>com.apple.developer.kernel.extended-virtual-addressing</key>
     <true/>
