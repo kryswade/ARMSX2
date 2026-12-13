@@ -657,7 +657,7 @@ private struct OrbitKeysFullQwertyKeyButton: View {
         ZStack {
             RoundedRectangle(cornerRadius: 11, style: .continuous)
                 .fill(.clear)
-                .overlay {
+                .ios14Overlay {
                     RoundedRectangle(cornerRadius: 11, style: .continuous)
                         .stroke(
                             keyAccent.opacity(isSelected ? 0.78 : 0.18),

@@ -98,7 +98,7 @@ private struct ControllerAccessibilityOptionsList<Selection: Hashable>: View {
                     } label: {
                         HStack(spacing: 12) {
                             Text(option.title)
-                                .foregroundStyle(contentTextColour)
+                                .ios14ForegroundColor(contentTextColour)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Image(
                                 systemName: isSelected

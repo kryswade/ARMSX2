@@ -157,12 +157,12 @@ struct ShaderChainSection: View {
                     Text(localized("Preset"))
                     Spacer()
                     Text(presetName)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .ios14TertiaryForeground()
                 }
             }
             .tint(.primary)
@@ -270,7 +270,7 @@ struct ShaderChainSection: View {
                      ? localized("RetroArch Slang Shaders are installed.")
                      : String(format: localized("Installed %@. Pick a preset from it under Preset."), installed))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
 
             if let failure = importer.installProblem, params.loadFailure == nil {
@@ -284,7 +284,7 @@ struct ShaderChainSection: View {
             }
 
             if showsClearPresetAction, !presetRef.isEmpty {
-                Button(role: .destructive) {
+                IOS14RoleButton {
                     performTouchAction(.activate) {
                         selectPreset("")
                     }
@@ -391,7 +391,7 @@ struct ShaderChainSection: View {
         } else {
             Text(param.label)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
         }
     }
 

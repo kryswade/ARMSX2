@@ -89,7 +89,7 @@ struct OverlayFrostBackground: View {
                 Rectangle().fill(.regularMaterial)
                 gradient.opacity(OverlayTheme.shellGlassTint)
             }
-            .overlay(alignment: .top) {
+            .ios14Overlay(alignment: .top) {
                 OverlayTheme.glassTopHighlight
                     .frame(height: 1)
                     .padding(.horizontal, 1)
@@ -209,7 +209,7 @@ struct OverlaySectionCard<Content: View>: View {
             OverlayTheme.card.opacity(accessible ? 1.0 : OverlayTheme.cardGlassTint),
             in: RoundedRectangle(cornerRadius: 14, style: .continuous)
         )
-        .overlay {
+        .ios14Overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .stroke(OverlayTheme.cardTopHighlight, lineWidth: 1)
                 .opacity(accessible ? 0 : 1)
@@ -242,7 +242,7 @@ struct OverlayHeader: View {
         HStack(spacing: compact ? 10 : 12) {
             Image(systemName: systemImage)
                 .font(.system(size: compact ? 24 : 30))
-                .foregroundStyle(accentColour)
+                .ios14ForegroundColor(accentColour)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
@@ -387,7 +387,7 @@ struct OverlayToggleRow: View {
             HStack(spacing: OverlayTheme.rowIconSpacing) {
                 Image(systemName: systemImage)
                     .frame(width: OverlayTheme.rowIconWidth)
-                    .foregroundStyle(accentColour)
+                    .ios14ForegroundColor(accentColour)
                 Text(label)
                     .controllerFocusedTextColor(
                         normal: textAppearance.normalColor

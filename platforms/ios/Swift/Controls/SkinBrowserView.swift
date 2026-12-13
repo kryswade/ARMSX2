@@ -56,7 +56,7 @@ struct SkinBrowserView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(error)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                     Button(settings.localized("Retry")) { Task { await catalog.fetch(force: true) } }
                 }
             }
@@ -64,7 +64,7 @@ struct SkinBrowserView: View {
             if catalog.skins.isEmpty && !catalog.isLoading && catalog.lastError == nil {
                 Text(settings.localized("No skins are published yet."))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
 
             if !catalog.skins.isEmpty {
@@ -87,7 +87,7 @@ struct SkinBrowserView: View {
             if !catalog.skins.isEmpty && filteredSkins.isEmpty {
                 Text(emptyResultMessage)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
 
             ForEach(filteredSkins) { skin in
@@ -160,7 +160,7 @@ struct SkinBrowserView: View {
         if let updated = catalog.lastUpdated {
             Text(lastUpdatedText(updated))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
         }
     }
 
@@ -291,7 +291,7 @@ struct SkinBrowserView: View {
                     } placeholder: {
                         RoundedRectangle(cornerRadius: 8)
                             .fill(.quaternary)
-                            .overlay(Image(systemName: "photo").foregroundStyle(.secondary))
+                            .overlay(Image(systemName: "photo").ios14ForegroundColor(Color.secondary))
                     }
                     .frame(width: 80, height: 50)
                     .cornerRadius(8)
@@ -311,12 +311,12 @@ struct SkinBrowserView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(skin.name).font(.body)
                 if let subtitle = subtitle(for: skin) {
-                    Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                    Text(subtitle).font(.caption).ios14ForegroundColor(Color.secondary)
                 }
                 if !skin.isIOSReady {
                     Text(settings.localized("No recommended layout"))
                         .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                        .ios14TertiaryForeground()
                 }
             }
 
@@ -331,7 +331,7 @@ struct SkinBrowserView: View {
                     } label: {
                         Label(settings.localized("Reinstall"), systemImage: "arrow.clockwise")
                     }
-                    Button(role: .destructive) {
+                    IOS14RoleButton {
                         skinPendingRemoval = skin
                     } label: {
                         Label(settings.localized("Remove"), systemImage: "trash")
@@ -406,7 +406,7 @@ struct SkinBrowserView: View {
         }
         .swipeActions(edge: .trailing) {
             if isInstalled {
-                Button(role: .destructive) {
+                IOS14RoleButton {
                     skinPendingRemoval = skin
                 } label: {
                     Label(settings.localized("Remove"), systemImage: "trash")

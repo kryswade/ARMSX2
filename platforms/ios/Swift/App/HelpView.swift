@@ -165,7 +165,7 @@ struct HelpView: View {
                         DisclosureGroup(isExpanded: expandedBinding(for: item)) {
                             Text(settings.localized(item.answer))
                                 .font(.body)
-                                .foregroundStyle(.secondary)
+                                .ios14ForegroundColor(Color.secondary)
                                 .padding(.vertical, 4)
                         } label: {
                             Text(settings.localized(item.question))
@@ -230,13 +230,13 @@ struct HelpView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     Label(settings.localized(section.title), systemImage: section.icon)
                         .font(.headline)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                     Text(settings.localized(item.question))
                         .font(.largeTitle)
                         .fontWeight(.bold)
                     Text(settings.localized(item.answer))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(32)
@@ -251,7 +251,7 @@ struct HelpView: View {
                         Text(settings.localized("Version"))
                         Spacer()
                         Text(ARMSX2Bridge.buildVersion())
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                             .font(.caption)
                     }
                     Button {
@@ -262,7 +262,7 @@ struct HelpView: View {
                     if let copyStatusMessage {
                         Text(settings.localized(copyStatusMessage))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
                 }
             }
@@ -272,11 +272,11 @@ struct HelpView: View {
             VStack(spacing: 12) {
                 Image(systemName: "questionmark.circle")
                     .font(.system(size: 42))
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                 Text(settings.localized("Select a help topic"))
                     .font(.title2)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }

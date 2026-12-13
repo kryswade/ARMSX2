@@ -90,7 +90,7 @@ struct AppearanceSettingsView: View {
                 .settingsRow("settings.appearance.reset")
             }
         }
-        .background {
+        .ios14Background {
             ControllerRightStickScrollTarget(
                 controllerInput: controllerInput,
                 axes: .vertical,

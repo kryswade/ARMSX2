@@ -354,13 +354,13 @@ struct ContentUnavailableViewCompat: View {
             VStack(spacing: 10) {
                 Image(systemName: systemImage)
                     .font(.system(size: 44))
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                 title
                     .font(.title2.bold())
                 if let description {
                     description
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .multilineTextAlignment(.center)
                 }
             }

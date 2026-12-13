@@ -30,7 +30,7 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: ShaderFunctionIcon.systemImage(for: layer.name))
-                            .foregroundStyle(accentColour)
+                            .ios14ForegroundColor(accentColour)
                             .frame(width: 24)
 
                         VStack(alignment: .leading, spacing: 2) {
@@ -136,7 +136,7 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
             } label: {
                 HStack(spacing: 10) {
                     Image(systemName: pass.systemImage)
-                        .foregroundStyle(accentColour)
+                        .ios14ForegroundColor(accentColour)
                         .frame(width: 24)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(pass.name)
@@ -158,7 +158,7 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
                     Image(systemName: model.expandedPassIDs.contains(pass.id)
                         ? "chevron.down" : "chevron.right")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .ios14TertiaryForeground()
                 }
                 .padding(.leading, 18)
                 .contentShape(Rectangle())

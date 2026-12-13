@@ -30,22 +30,22 @@ struct BackgroundAssetRow: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
-                        Image(systemName: glyph).font(.caption).foregroundStyle(.secondary)
+                        Image(systemName: glyph).font(.caption).ios14ForegroundColor(Color.secondary)
                         Text(title)
                             .font(.body)
                             .controllerFocusedTextColor()
                     }
                     if asset == nil, !displayedCaption.isEmpty {
-                        Text(displayedCaption).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        Text(displayedCaption).font(.caption).ios14ForegroundColor(Color.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                     if let asset {
-                        Text(metaLine(for: asset)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                        Text(metaLine(for: asset)).font(.caption2).ios14ForegroundColor(Color.secondary).lineLimit(1)
                     }
                 }
                 .multilineTextAlignment(.leading)
 
                 Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(.secondary).font(.caption)
+                Image(systemName: "chevron.right").ios14ForegroundColor(Color.secondary).font(.caption)
             }
             .frame(minHeight: 56, alignment: .leading)
             .contentShape(Rectangle())
@@ -66,7 +66,7 @@ struct BackgroundAssetRow: View {
             case .video:
                 ZStack {
                     Color.secondary.opacity(0.15)
-                    Image(systemName: "film").resizable().aspectRatio(contentMode: .fit).padding(10).foregroundStyle(.secondary)
+                    Image(systemName: "film").resizable().aspectRatio(contentMode: .fit).padding(10).ios14ForegroundColor(Color.secondary)
                 }
             }
         } else { placeholder }
@@ -75,7 +75,7 @@ struct BackgroundAssetRow: View {
     private var placeholder: some View {
         ZStack {
             Color.secondary.opacity(0.15)
-            Image(systemName: glyph).foregroundStyle(.secondary)
+            Image(systemName: glyph).ios14ForegroundColor(Color.secondary)
         }
     }
 

@@ -156,7 +156,7 @@ struct PerGameSettingsPanel: View {
                 \.controllerAccessibilityTargetsSuppressed,
                 controller.activeControllerAlertKind != nil
             )
-            .overlay {
+            .ios14Overlay {
                 if let kind = controller.activeControllerAlertKind {
                     ControllerNavigationAlert(
                         title: controller.controllerAlertTitle(for: kind),
@@ -328,7 +328,7 @@ struct PerGameSettingsPanel: View {
                         categoryDetail(category)
                             // A pushed portrait Form can put an opaque or empty navigation backing over
                             // the panel's glass, so the page gets its own regular Liquid Glass layer.
-                            .background {
+                            .ios14Background {
                                 Color.clear
                                     .glassSurface(
                                         clear: false,
@@ -432,7 +432,7 @@ struct PerGameSettingsPanel: View {
             perGameDetailBackButton
             Image(systemName: "slider.horizontal.3")
                 .font(.system(size: 18))
-                .foregroundStyle(accentColour)
+                .ios14ForegroundColor(accentColour)
             Text(settings.localized(panelTitleKey))
                 .font(.callout.weight(.semibold))
                 .foregroundStyle(panelTextColour)
@@ -546,7 +546,7 @@ struct PerGameSettingsPanel: View {
         .padding(.top, compact ? 6 : 10)
         .padding(.bottom, compact ? 8 : 16)
         .background(Color.clear)
-        .overlay(alignment: .top) {
+        .ios14Overlay(alignment: .top) {
             OverlayTheme.separator
                 .frame(height: 0.5)
         }

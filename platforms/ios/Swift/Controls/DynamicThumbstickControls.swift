@@ -289,7 +289,7 @@ private struct DynamicThumbstickVisual: View {
             Circle()
                 .fill(Color(white: 0.72).opacity(baseOpacity))
                 .frame(width: radius * 0.42, height: radius * 0.42)
-                .overlay {
+                .ios14Overlay {
                     Circle()
                         .stroke(
                             Color.white.opacity(0.55 * maximumPullPulseProgress),

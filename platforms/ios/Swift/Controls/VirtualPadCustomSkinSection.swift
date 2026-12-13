@@ -37,7 +37,7 @@ struct VirtualPadCustomSkinSection: View {
                             if skin.linkedLayoutPresetID != nil {
                                 Text("Includes recommended layout")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .ios14ForegroundColor(Color.secondary)
                             }
                         }
                         Spacer()
@@ -53,7 +53,7 @@ struct VirtualPadCustomSkinSection: View {
                             } label: {
                                 Label("Rename Skin", systemImage: "pencil")
                             }
-                            Button(role: .destructive) {
+                            IOS14RoleButton {
                                 skinPendingDelete = skin
                             } label: {
                                 Label("Delete Skin", systemImage: "trash")

@@ -76,7 +76,7 @@ struct NumberOverrideRow: View {
             SettingsInfoButton(title: setting.title, text: SettingsHelp.info(setting.title))
             Text(PerGameText.same(globalText))
                 .font(.callout.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
             Button(settings.localized("Change"), action: change)
                 .buttonStyle(.bordered)
                 .controlSize(.small)

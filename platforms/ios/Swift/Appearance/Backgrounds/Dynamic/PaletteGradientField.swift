@@ -265,7 +265,7 @@ struct PaletteGradientEditor: View {
                         .labelsHidden()
                         .frame(width: handleDiameter, height: handleDiameter)
                         .background(Circle().fill(colors[index]))
-                        .overlay {
+                        .ios14Overlay {
                             Circle()
                                 .stroke(.black.opacity(0.85), lineWidth: 3)
                                 .allowsHitTesting(false)

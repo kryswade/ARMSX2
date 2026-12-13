@@ -41,7 +41,7 @@ struct GameLibraryTouchGridCard: View {
                         stopping: stopping,
                         glowAllowed: glowAllowed
                     )
-                    .overlay(alignment: .topTrailing) {
+                    .ios14Overlay(alignment: .topTrailing) {
                         if !style.hideFavoriteButton {
                             GameLibraryFavoriteButton(
                                 game: game,
@@ -74,7 +74,7 @@ struct GameLibraryTouchGridCard: View {
                                                 weight: .semibold
                                             )
                                         )
-                                        .foregroundStyle(contentTextColour)
+                                        .ios14ForegroundColor(contentTextColour)
                                         .lineLimit(style.gameNameLineLimit)
                                         .multilineTextAlignment(.center)
                                         .fixedSize(
@@ -89,7 +89,7 @@ struct GameLibraryTouchGridCard: View {
                                     if running && !style.hideRunningIndicator {
                                         Image(systemName: "circle.fill")
                                             .font(.system(size: 7))
-                                            .foregroundStyle(accentColour)
+                                            .ios14ForegroundColor(accentColour)
                                             .accessibilityLabel(
                                                 style.runningLabel
                                             )
@@ -125,7 +125,7 @@ struct GameLibraryTouchGridCard: View {
                                         size: 11 * style.resolvedGameInfoTextScale
                                     )
                                 )
-                                .foregroundStyle(secondaryTextColour)
+                                .ios14ForegroundColor(secondaryTextColour)
                                 .frame(maxWidth: .infinity, alignment: .center)
                             }
                         }
@@ -214,7 +214,7 @@ struct GameLibraryControllerGridCard: View {
                                 glowAllowed: glowAllowed,
                                 visualEffectsEnabled: visualEffectsEnabled
                             )
-                            .overlay(alignment: .topTrailing) {
+                            .ios14Overlay(alignment: .topTrailing) {
                                 if !style.hideFavoriteButton {
                                     GameLibraryFavoriteButton(
                                         game: game,
@@ -270,11 +270,11 @@ struct GameLibraryControllerGridCard: View {
                                             * style.resolvedGameNameTextScale,
                                         alignment: .top
                                     )
-                                    .overlay(alignment: .trailing) {
+                                    .ios14Overlay(alignment: .trailing) {
                                         if running && !style.hideRunningIndicator {
                                             Image(systemName: "circle.fill")
                                                 .font(.system(size: 7))
-                                                .foregroundStyle(accentColour)
+                                                .ios14ForegroundColor(accentColour)
                                                 .accessibilityLabel(style.runningLabel)
                                         }
                                     }
@@ -298,7 +298,7 @@ struct GameLibraryControllerGridCard: View {
                             .font(
                                 .system(size: 11 * style.resolvedGameInfoTextScale)
                             )
-                            .foregroundStyle(secondaryTextColour)
+                            .ios14ForegroundColor(secondaryTextColour)
                             .frame(maxWidth: .infinity, alignment: .center)
                         }
                     }
@@ -415,7 +415,7 @@ struct GameLibraryFavoriteButton: View {
             .font(font)
             .foregroundStyle(foreground)
             .padding(padding)
-            .background {
+            .ios14Background {
                 if let backgroundOpacity {
                     Circle().fill(.black.opacity(backgroundOpacity))
                 }

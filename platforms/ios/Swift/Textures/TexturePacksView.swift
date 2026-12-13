@@ -160,12 +160,12 @@ struct TexturePacksView<Options: View>: View {
                     .font(.body.weight(.medium))
                 Text("\(pack.serial) · \(ByteCountFormatter.string(fromByteCount: pack.bytes, countStyle: .file))")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
 
             Spacer()
 
-            Button(role: .destructive) {
+            IOS14RoleButton {
                 confirmRemoval(pack)
             } label: {
                 Image(systemName: "trash")

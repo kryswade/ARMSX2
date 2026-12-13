@@ -260,7 +260,7 @@ private struct ControllerAccessibilityExplicitTargetModifier: ViewModifier {
                     : baseKey
             )
         )
-        .background {
+        .ios14Background {
             if isActive, !isSuppressed, let session {
                 ControllerAccessibilityActionProbe(
                     registrationID: registrationID,

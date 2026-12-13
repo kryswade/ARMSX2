@@ -227,7 +227,7 @@ struct CheatsPatchesManagerView: View {
         .background(Color.clear)
         .glassSurface(clear: false, cornerRadius: 26)
         .controllerNavigationOrbOverlay(controllerInput: controllerInput)
-        .overlay {
+        .ios14Overlay {
             if controllerConfirmationActive {
                 ControllerNavigationAlert(
                     title: controllerConfirmationTitle,
@@ -255,11 +255,11 @@ struct CheatsPatchesManagerView: View {
                     .font(.headline)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                    .background {
+                    .ios14Background {
                         if let session { CheatsScrollRestore(session: session) }
                     }
                     // A row of its own for this marker left an empty band above the title.
-                    .background {
+                    .ios14Background {
                         ControllerRightStickScrollTarget(
                             controllerInput: controllerInput,
                             axes: .vertical,
@@ -293,7 +293,7 @@ struct CheatsPatchesManagerView: View {
                     .fixedSize(horizontal: false, vertical: true)
             } icon: {
                 Image(systemName: store.identityState == .inGameLoading ? "clock" : "info.circle")
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
 
             if launchContext == .inGame {
@@ -322,7 +322,7 @@ struct CheatsPatchesManagerView: View {
                     store.dismissMessage()
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .modifier(controllerFocus(.dismissFeedback))
                 }
                 .buttonStyle(.plain)

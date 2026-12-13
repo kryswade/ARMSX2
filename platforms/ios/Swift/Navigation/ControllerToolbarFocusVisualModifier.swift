@@ -42,7 +42,7 @@ struct ControllerToolbarFocusVisualModifier: ViewModifier {
         let visual = focusedLabel
             .padding(.horizontal, baseHorizontalPadding)
             .frame(minWidth: minimumWidth, minHeight: 36)
-            .background {
+            .ios14Background {
                 Capsule(style: .continuous)
                     .fill(Color.black.opacity(visuallyFocused ? 0.48 : 0))
             }
@@ -89,7 +89,7 @@ private struct ControllerAccessibilityToolbarFocusVisualModifier: ViewModifier {
         if navigationActive, usesWindowFocusVisual {
             let focusedLabel = content
                 .focusEffectDisabledCompat()
-                .foregroundStyle(accentColour)
+                .ios14ForegroundColor(accentColour)
                 .shadow(
                     color: (visuallyFocused
                         ? textAppearance.focusedShadowColor
@@ -105,7 +105,7 @@ private struct ControllerAccessibilityToolbarFocusVisualModifier: ViewModifier {
             focusedLabel
                 .padding(.horizontal, baseHorizontalPadding)
                 .frame(minWidth: minimumWidth, minHeight: 36)
-                .background {
+                .ios14Background {
                     Capsule(style: .continuous)
                         .fill(Color.black.opacity(visuallyFocused ? 0.48 : 0))
                 }
@@ -121,7 +121,7 @@ private struct ControllerAccessibilityToolbarFocusVisualModifier: ViewModifier {
             )
         } else {
             content
-                .foregroundStyle(accentColour)
+                .ios14ForegroundColor(accentColour)
                 .shadow(
                     color: textAppearance.normalShadowColor.opacity(
                         textAppearance.normalShadowStrength

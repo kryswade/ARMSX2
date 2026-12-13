@@ -60,7 +60,7 @@ struct ThemeGalleryView: View {
                     .frame(maxWidth: 920)
                     .frame(maxWidth: .infinity)
                 }
-                .background {
+                .ios14Background {
                     Color.clear.glassSurface(clear: false, cornerRadius: 26)
                     ControllerRightStickScrollTarget(
                         controllerInput: controllerInput, axes: .vertical,
@@ -91,7 +91,7 @@ struct ThemeGalleryView: View {
                         .padding(.horizontal, 22)
                         .padding(.vertical, 12)
                         .glassSurface(clear: true, forceClear: true, cornerRadius: 30)
-                        .overlay { ControllerFocusBox(cornerRadius: 30, performanceOptimized: true) }
+                        .ios14Overlay { ControllerFocusBox(cornerRadius: 30, performanceOptimized: true) }
                 }
                 .padding(.bottom, 32)
                 .allowsHitTesting(false)
@@ -252,7 +252,7 @@ struct ThemeGalleryView: View {
                                 id: "gallery.saved." + theme.id.uuidString, label: theme.name
                             ) { selectSavedTheme(theme) }
                             .controllerAccessibilityTargetID("gallery.saved." + theme.id.uuidString)
-                            Button(role: .destructive) { pendingDeletion = theme } label: {
+                            IOS14RoleButton { pendingDeletion = theme } label: {
                                 Image(systemName: "trash").frame(width: 44, height: 44)
                             }
                             .accessibilityLabel("Delete " + theme.name)
@@ -332,7 +332,7 @@ struct ThemeGalleryView: View {
             RoundedRectangle(cornerRadius: 14)
                 .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
                 .frame(height: 62)
-                .overlay(alignment: .topTrailing) {
+                .ios14Overlay(alignment: .topTrailing) {
                     if selected { Image(systemName: "checkmark.circle.fill").padding(8) }
                 }
             Text(name).font(.subheadline.weight(.semibold)).lineLimit(2)

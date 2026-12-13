@@ -636,11 +636,11 @@ private struct OrbitKeysGlassOrb: View {
         Circle()
             .fill(.white.opacity(0.08))
             .frame(width: diameter, height: diameter)
-            .overlay {
+            .ios14Overlay {
                 Circle()
                     .stroke(.white.opacity(0.62), lineWidth: 0.65)
             }
-            .overlay(alignment: .topLeading) {
+            .ios14Overlay(alignment: .topLeading) {
                 Circle()
                     .fill(.white.opacity(0.38))
                     .frame(width: diameter * 0.24, height: diameter * 0.24)
@@ -658,7 +658,7 @@ private struct OrbitKeysGlassOrb: View {
         } else {
             core
                 .background(.ultraThinMaterial, in: Circle())
-                .overlay {
+                .ios14Overlay {
                     Circle().fill(color.opacity(0.2))
                 }
                 .opacity(0.75)

@@ -46,7 +46,7 @@ struct BootSplashView: View {
         }
         // Match master's startup order: JIT/VM prewarming resolves first, then
         // the intro gets its own playback window.
-        .task(id: playbackStarted) {
+        .ios14Task(id: playbackStarted) {
             guard playbackReady, playbackStarted else { return }
             try? await Task.sleep(nanoseconds: Self.hardTimeout)
             guard !Task.isCancelled else {

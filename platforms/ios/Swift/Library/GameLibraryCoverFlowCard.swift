@@ -69,7 +69,7 @@ struct GameLibraryCoverFlowCard: View {
                             glowAllowed: glowAllowed,
                             visualEffectsEnabled: visualEffectsEnabled
                         )
-                        .overlay(alignment: .topTrailing) {
+                        .ios14Overlay(alignment: .topTrailing) {
                             if !style.hideFavoriteButton {
                                 GameLibraryFavoriteButton(
                                     game: game,
@@ -156,7 +156,7 @@ struct GameLibraryCoverFlowCard: View {
                                     * style.resolvedGameInfoTextScale
                             )
                         )
-                        .foregroundStyle(secondaryTextColour)
+                        .ios14ForegroundColor(secondaryTextColour)
                         .frame(width: metrics.textWidth)
                     }
                 }

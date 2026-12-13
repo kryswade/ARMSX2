@@ -96,11 +96,11 @@ struct SettingsDestination: View {
             VStack(spacing: 12) {
                 Image(systemName: "gearshape")
                     .font(.system(size: 42))
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                 Text(SettingsStore.shared.localized("Select a setting"))
                     .font(.title2)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }

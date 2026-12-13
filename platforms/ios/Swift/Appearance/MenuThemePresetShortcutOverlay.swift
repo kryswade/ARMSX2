@@ -109,7 +109,7 @@ struct MenuThemePresetShortcutOverlay: View {
                     materializeTransition: true,
                     cornerRadius: 30
                 )
-                .overlay {
+                .ios14Overlay {
                     ControllerFocusBox(cornerRadius: 30, performanceOptimized: true)
                 }
                 .shadow(color: .black.opacity(0.2), radius: 12, y: 5)
@@ -161,7 +161,7 @@ struct MenuThemePresetShortcutOverlay: View {
                   !showsThemeNameKeyboard else { return }
             handleControllerCommand(event.command)
         }
-        .task(id: presentation?.sequence) {
+        .ios14Task(id: presentation?.sequence) {
             guard presentation != nil else { return }
             do {
                 try await IOS15Sleep.seconds(2)

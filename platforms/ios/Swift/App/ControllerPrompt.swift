@@ -93,7 +93,7 @@ struct ControllerButtonGlyph: View {
                 .padding(.horizontal, 7)
                 .padding(.vertical, 3)
                 .background(tint.opacity(0.10), in: Capsule(style: .continuous))
-                .overlay {
+                .ios14Overlay {
                     Capsule(style: .continuous)
                         .stroke(tint.opacity(0.22), lineWidth: 0.65)
                 }
@@ -185,7 +185,7 @@ struct ControllerHintLine: View {
                         Image(systemName: "plus").imageScale(.small)
                     }
                     ControllerButtonGlyph(button: parts[index].buttons[position], tint: accentColour)
-                        .foregroundStyle(accentColour)
+                        .ios14ForegroundColor(accentColour)
                 }
                 Text(parts[index].label)
             }

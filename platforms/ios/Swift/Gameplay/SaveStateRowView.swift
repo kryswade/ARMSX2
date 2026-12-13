@@ -115,7 +115,7 @@ struct SaveStateRowView: View {
         }
         .frame(width: size.width, height: size.height)
         .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-        .overlay {
+        .ios14Overlay {
             RoundedRectangle(cornerRadius: 7, style: .continuous)
                 .strokeBorder(
                     Color.white.opacity(row.occupied ? 0.1 : 0.22),
@@ -170,7 +170,7 @@ struct SaveStateRowView: View {
             if isLatest {
                 // Inside the meta style, so the accent wins over its grey.
                 Label(settings.localized("Latest") + " · " + savedAt, systemImage: "star.fill")
-                    .foregroundStyle(accentColour)
+                    .ios14ForegroundColor(accentColour)
                     .saveStateMeta(layout)
             } else {
                 Label(savedAt, systemImage: "clock")
@@ -369,7 +369,7 @@ private struct SaveStateButtonLabel: View {
         .foregroundStyle(foreground)
         .padding(.horizontal, 12)
         .frame(minWidth: width ?? 44, maxWidth: width == nil ? .infinity : nil, minHeight: 44)
-        .background {
+        .ios14Background {
             Capsule()
                 .fill(
                     filled ? accentColour
@@ -377,7 +377,7 @@ private struct SaveStateButtonLabel: View {
                         : tonal ? Color.white.opacity(0.10) : accentColour.opacity(0.2)
                 )
         }
-        .overlay {
+        .ios14Overlay {
             Capsule().stroke(Color.white.opacity(tonal && isEnabled && !filled ? 0.14 : 0), lineWidth: 1)
         }
         .contentShape(Capsule())

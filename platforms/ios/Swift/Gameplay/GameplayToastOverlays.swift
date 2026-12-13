@@ -24,10 +24,10 @@ struct GameplayToastOverlays: View {
 
     var body: some View {
         Color.clear
-            .overlay(alignment: .bottom) {
+            .ios14Overlay(alignment: .bottom) {
                 statusToastOverlay
             }
-            .overlay(alignment: .top) {
+            .ios14Overlay(alignment: .top) {
                 retroAchievementsToastOverlay
             }
             .onChangeCompat(of: statusBanner.generation) { oldGeneration, newGeneration in
@@ -93,7 +93,7 @@ struct GameplayToastOverlays: View {
             .padding(.vertical, 10)
             .frame(maxWidth: 390)
             .background(.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay {
+            .ios14Overlay {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .stroke(.white.opacity(0.12), lineWidth: 1)
             }

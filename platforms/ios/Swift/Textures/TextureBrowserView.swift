@@ -49,7 +49,7 @@ struct TextureBrowserView: View {
                     header(shown.group)
                     if shown.items.isEmpty {
                         Text(settings.localized("No packs match."))
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                             .frame(maxWidth: .infinity)
                             .padding(.top, 40)
                     } else {
@@ -174,7 +174,7 @@ struct TextureBrowserView: View {
         }
         Text(counts)
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .ios14ForegroundColor(Color.secondary)
         if let group {
             creatorHeader(group)
         }
@@ -194,7 +194,7 @@ struct TextureBrowserView: View {
                     .font(.headline)
                 Text(packCount(group.packs.count))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
             Spacer()
             Button {
@@ -262,8 +262,8 @@ struct TextureBrowserView: View {
             .frame(width: width, height: width * 1.1)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(ring, lineWidth: 1.5))
-            .overlay(alignment: .topTrailing) { badge(action) }
-            .overlay {
+            .ios14Overlay(alignment: .topTrailing) { badge(action) }
+            .ios14Overlay {
                 if installing {
                     ProgressView()
                         .controlSize(.large)

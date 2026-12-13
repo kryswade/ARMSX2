@@ -258,7 +258,7 @@ struct GameListView: View {
             }
             .environment(\.stopConfirmationPresented, controller.showStopAlert)
             .onPreferenceChange(StopConfirmationAnchorKey.self) { stopConfirmationAnchor = $0 }
-            .overlay {
+            .ios14Overlay {
                 if controller.controllerLayoutMenuPresented {
                     ControllerNavigationAlert(
                         title: settings.localized("Library Layout"),
@@ -295,7 +295,7 @@ struct GameListView: View {
                     .zIndex(20_000)
                 }
             }
-            .overlay {
+            .ios14Overlay {
                 if controller.activeControllerAlertKind == .stop {
                     StopGameConfirmation(
                         gameTitle: controller.displayTitle(forRunningName: controller.displayedRunningGameName ?? ""),
@@ -344,7 +344,7 @@ struct GameListView: View {
                     .zIndex(20_000)
                 }
             }
-            .overlay {
+            .ios14Overlay {
                 if controllerInput != nil {
                     GameLibraryControllerCommandListener(
                         controllerInput: controllerInput,

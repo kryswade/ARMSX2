@@ -144,7 +144,7 @@ private struct ControllerFocusBoxDepthPresentationModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background {
+            .ios14Background {
                 if isVisible && depthEffectEnabled {
                     ControllerFocusBox(
                         cornerRadius: cornerRadius,
@@ -297,7 +297,7 @@ private struct ControllerFocusBoxPresentationModifier: ViewModifier {
                     performanceOptimized: performanceOptimized
                 )
             )
-            .overlay {
+            .ios14Overlay {
                 if isVisible {
                     ControllerFocusBox(
                         cornerRadius: cornerRadius,

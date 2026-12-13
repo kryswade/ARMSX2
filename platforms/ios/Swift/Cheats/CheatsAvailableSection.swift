@@ -33,7 +33,7 @@ struct CheatsAvailableSection: View {
             } else {
                 Text(settings.localized("No patch download source is configured. Add one in Advanced or import a file below."))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
 
             if store.hasConfiguredCheatDatabase {
@@ -56,7 +56,7 @@ struct CheatsAvailableSection: View {
                     ProgressView()
                     Text(settings.localized("Downloading…"))
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel(settings.localized("Download in progress"))

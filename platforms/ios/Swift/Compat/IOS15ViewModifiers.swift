@@ -217,3 +217,54 @@ extension View {
         }
     }
 }
+
+extension View {
+    @ViewBuilder
+    func ios14ForegroundColor(_ color: Color) -> some View {
+        if #available(iOS 15.0, *) {
+            self.foregroundStyle(color)
+        } else {
+            self.foregroundColor(color)
+        }
+    }
+}
+
+
+extension View {
+    @ViewBuilder
+    func ios14TertiaryForeground() -> some View {
+        if #available(iOS 15.0, *) {
+            self.foregroundStyle(.tertiary)
+        } else {
+            self.foregroundColor(Color.secondary.opacity(0.7))
+        }
+    }
+}
+
+
+extension View {
+
+    @ViewBuilder
+    func ios14Overlay<Overlay: View>(
+        alignment: Alignment = .center,
+        @ViewBuilder content: () -> Overlay
+    ) -> some View {
+        if #available(iOS 15.0, *) {
+            self.overlay(alignment: alignment, content: content)
+        } else {
+            self.overlay(content(), alignment: alignment)
+        }
+    }
+
+    @ViewBuilder
+    func ios14Background<Background: View>(
+        alignment: Alignment = .center,
+        @ViewBuilder content: () -> Background
+    ) -> some View {
+        if #available(iOS 15.0, *) {
+            self.background(alignment: alignment, content: content)
+        } else {
+            self.background(content(), alignment: alignment)
+        }
+    }
+}

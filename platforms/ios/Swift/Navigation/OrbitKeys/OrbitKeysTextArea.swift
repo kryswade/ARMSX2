@@ -185,7 +185,7 @@ struct OrbitKeysEditorPanel: View {
         .frame(maxWidth: .infinity)
         .frame(height: usesExpandedMetrics ? 42 : 28)
         .background(isActive ? color : color.opacity(0.08), in: Capsule())
-        .overlay {
+        .ios14Overlay {
             Capsule().stroke(color.opacity(isActive ? 0 : 0.3), lineWidth: 0.8)
         }
     }
@@ -289,11 +289,11 @@ private struct OrbitKeysEditorToolbarFocusModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background {
+            .ios14Background {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(isSelected ? color.opacity(0.24) : .clear)
             }
-            .overlay {
+            .ios14Overlay {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .stroke(isSelected ? themeAccent : .clear, lineWidth: 1.5)
                     .shadow(

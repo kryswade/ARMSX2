@@ -31,7 +31,7 @@ struct ShaderCatalogBrowserView: View {
                 Text(String(format: localized("Last updated %@"),
                             updated.formatted(.relative(presentation: .named))))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
 
             if catalog.isLoading && catalog.entries.isEmpty {
@@ -42,7 +42,7 @@ struct ShaderCatalogBrowserView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(localized(error))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                     Button(localized("Retry")) { Task { await catalog.load(force: true) } }
                         .controllerAccessibilityActionTarget(
                             id: "shader-catalog.retry",
@@ -56,7 +56,7 @@ struct ShaderCatalogBrowserView: View {
             if !catalog.entries.isEmpty && groups.isEmpty {
                 Text(localized("Nothing here matches that search."))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
 
             if !catalog.entries.isEmpty {
@@ -178,7 +178,7 @@ struct ShaderCatalogBrowserView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.name).font(.body)
                 Text(Int64(entry.zip.bytes).formatted(.byteCount(style: .file)))
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).ios14ForegroundColor(Color.secondary)
                 if let failure = installer.errors[entry.id] {
                     Text(localized(failure)).font(.caption2).foregroundStyle(.orange)
                 }
@@ -209,7 +209,7 @@ struct ShaderCatalogBrowserView: View {
             } else if installer.installed[entry.id] != nil {
                 Text(localized("Installed"))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             } else {
                 Button(localized("Get")) {
                     install(entry)

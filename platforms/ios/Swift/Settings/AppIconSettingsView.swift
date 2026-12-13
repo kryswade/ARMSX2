@@ -154,7 +154,7 @@ struct AppIconSettingsView: View {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .fill(Color(.tertiarySystemFill))
                         .frame(width: 92, height: 52)
-                        .overlay {
+                        .ios14Overlay {
                             Image(uiImage: image)
                                 .resizable()
                                 .interpolation(.high)
@@ -191,7 +191,7 @@ struct AppIconSettingsView: View {
             .settingsRow("settings.app-icon.import-logo")
 
             if logoStore.hasLogo {
-                Button(role: .destructive) {
+                IOS14RoleButton {
                     deleteLogo()
                 } label: {
                     Label(settings.localized("Delete Logo"), systemImage: "trash")
@@ -218,7 +218,7 @@ struct AppIconSettingsView: View {
                 .font(.subheadline.weight(.semibold))
             Text(settings.localized("Apps running inside a host container such as LiveContainer can’t change their Home Screen icon directly — the icon belongs to the host, not ARMSX2. Export an icon and set it as your LiveContainer Home Screen shortcut icon."))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
         }
         .padding(.vertical, 2)
     }
@@ -268,7 +268,7 @@ struct AppIconSettingsView: View {
         previewShape
             .fill(Color(.tertiarySystemFill))
             .frame(width: 60, height: 60)
-            .overlay {
+            .ios14Overlay {
                 if let image = AppIconPreview.image(for: option) {
                     Image(uiImage: image)
                         .resizable()
@@ -276,7 +276,7 @@ struct AppIconSettingsView: View {
                 } else {
                     Image(systemName: "app")
                         .font(.title2)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                 }
             }
             .clipShape(previewShape)

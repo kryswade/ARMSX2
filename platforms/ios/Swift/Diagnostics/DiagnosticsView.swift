@@ -63,10 +63,10 @@ struct DiagnosticsView: View {
         return HStack {
             VStack(alignment: .leading) {
                 Text(row.isNow || row.title.isEmpty ? settings.localized(name) : name)
-                    .foregroundStyle(.primary)
+                    .ios14ForegroundColor(Color.primary)
                 Text(detail.compactMap { $0 }.joined(separator: " · "))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
             Spacer()
             let attention = row.ending?.needsAttention == true

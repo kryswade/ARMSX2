@@ -119,7 +119,7 @@ struct GameLibraryCoverFlowLayout: View {
                     )
                     .padding(.horizontal, horizontalPadding)
                     .padding(.vertical, metrics.verticalPadding)
-                    .background(alignment: .leading) {
+                    .ios14Background(alignment: .leading) {
                         if controllerInput == nil {
                             GameLibraryTouchLongPressLayer(library: library, controller: controller)
                         }
@@ -150,7 +150,7 @@ struct GameLibraryCoverFlowLayout: View {
                         transaction.animation = nil
                     }
                 }
-                .overlay {
+                .ios14Overlay {
                     GameLibraryScrollObserver(
                         focusState: controller.controllerFocusState,
                         proxy: proxy,
@@ -165,7 +165,7 @@ struct GameLibraryCoverFlowLayout: View {
             }
         }
         .frame(height: availableHeight)
-        .overlay {
+        .ios14Overlay {
             ZStack {
                 if controllerConnected {
                     let geometry = controllerCoverFlowFocusGeometry(

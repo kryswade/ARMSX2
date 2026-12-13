@@ -228,12 +228,12 @@ struct SaveStateUndoToast: View {
                 .accessibilityLabel(item.undoLabel)
             }
             .padding(EdgeInsets(top: 8, leading: 10, bottom: 11, trailing: 10))
-            .overlay(alignment: .bottom) {
+            .ios14Overlay(alignment: .bottom) {
                 // Reduce Motion leaves the draining bar out; the window is just as long.
                 if !reduceMotion {
                     GeometryReader { proxy in
                         Capsule().fill(Color.white.opacity(0.14))
-                            .overlay(alignment: .leading) {
+                            .ios14Overlay(alignment: .leading) {
                                 Capsule().fill(Color.white.opacity(0.75))
                                     .frame(width: proxy.size.width * max(0, undo.remaining) / undo.duration)
                             }

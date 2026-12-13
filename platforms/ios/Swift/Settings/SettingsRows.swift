@@ -147,7 +147,7 @@ struct SettingsLink: View {
             HStack(spacing: 10) {
                 if let icon {
                     Image(systemName: icon)
-                        .foregroundStyle(accentColour)
+                        .ios14ForegroundColor(accentColour)
                         .frame(width: 28)
                         .accessibilityHidden(true)
                 }
@@ -337,7 +337,7 @@ struct SettingsInfoButton: View {
                         Image(systemName: "info.circle")
                     }
                 }
-                .foregroundStyle(textColour)
+                .ios14ForegroundColor(textColour)
                 .frame(width: 32, height: 32)
                 .contentShape(Rectangle().inset(by: -6))
             }

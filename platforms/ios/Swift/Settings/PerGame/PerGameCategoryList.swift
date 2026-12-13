@@ -47,7 +47,7 @@ struct PerGameCategoryList: View {
             }
             .padding(.vertical, 8)
         }
-        .background {
+        .ios14Background {
             ControllerRightStickScrollTarget(
                 controllerInput: controllerInput,
                 axes: .vertical,
@@ -81,7 +81,7 @@ struct PerGameCategoryList: View {
                             PerGameChangeCount(count: controller.draft.changedCount(on: category))
                             Image(systemName: "chevron.right")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(accentColour)
+                                .ios14ForegroundColor(accentColour)
                         }
                         .contentShape(Rectangle())
                     }
@@ -96,7 +96,7 @@ struct PerGameCategoryList: View {
                 }
             }
         }
-        .background {
+        .ios14Background {
             ControllerRightStickScrollTarget(
                 controllerInput: controllerInput,
                 axes: .vertical,
@@ -124,7 +124,7 @@ private struct CategoryRailLabel: View {
         HStack(spacing: 10) {
             Image(systemName: systemImage)
                 .frame(width: OverlayTheme.rowIconWidth)
-                .foregroundStyle(accentColour)
+                .ios14ForegroundColor(accentColour)
             Text(title)
                 .font(.callout)
                 .controllerFocusedTextColor(

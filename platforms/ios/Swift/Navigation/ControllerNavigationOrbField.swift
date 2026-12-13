@@ -513,11 +513,11 @@ private struct ControllerNavigationGlassOrb: View {
         Circle()
             .fill(.white.opacity(isPlain ? 0.16 : 0.08))
             .frame(width: diameter, height: diameter)
-            .overlay {
+            .ios14Overlay {
                 Circle()
                     .stroke(.white.opacity(0.62), lineWidth: 0.65)
             }
-            .overlay(alignment: .topLeading) {
+            .ios14Overlay(alignment: .topLeading) {
                 Circle()
                     .fill(.white.opacity(0.38))
                     .frame(
@@ -540,14 +540,14 @@ private struct ControllerNavigationGlassOrb: View {
                 .opacity(0.78)
         } else if isPlain {
             core
-                .overlay {
+                .ios14Overlay {
                     Circle().fill(color.opacity(0.32))
                 }
                 .opacity(0.9)
         } else {
             core
                 .background(.ultraThinMaterial, in: Circle())
-                .overlay {
+                .ios14Overlay {
                     Circle().fill(color.opacity(0.2))
                 }
                 .opacity(0.75)

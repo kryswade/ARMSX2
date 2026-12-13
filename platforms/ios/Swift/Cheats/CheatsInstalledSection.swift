@@ -21,7 +21,7 @@ struct CheatsInstalledSection: View {
             if store.installed.isEmpty {
                 Text(installedEmptyMessage)
                     .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(PatchDisplayGroup.allCases, id: \.self) { group in
@@ -29,7 +29,7 @@ struct CheatsInstalledSection: View {
                     if !entries.isEmpty {
                         Text(settings.localized(group.title))
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                             .accessibilityAddTraits(.isHeader)
                         ForEach(entries) { entry in
                             installedRow(entry)
@@ -39,7 +39,7 @@ struct CheatsInstalledSection: View {
                                 .id(ControllerTarget.installed(entry.id))
                                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                     if !entry.isLegacy && !entry.name.isEmpty {
-                                        Button(role: .destructive) {
+                                        IOS14RoleButton {
                                             pendingEntryRemoval = entry
                                         } label: {
                                             Label(settings.localized("Remove Entry"), systemImage: "trash")
@@ -76,21 +76,21 @@ struct CheatsInstalledSection: View {
 
                 Menu {
                     if patchEntryCount > 0 {
-                        Button(role: .destructive) {
+                        IOS14RoleButton {
                             pendingRemoval = .patch
                         } label: {
                             Label(String(format: settings.localized("Remove Patch File (%@)"), entryCountLabel(patchEntryCount)), systemImage: "trash")
                         }
                     }
                     if cheatEntryCount > 0 {
-                        Button(role: .destructive) {
+                        IOS14RoleButton {
                             pendingRemoval = .cheat
                         } label: {
                             Label(String(format: settings.localized("Remove Cheat File (%@)"), entryCountLabel(cheatEntryCount)), systemImage: "trash")
                         }
                     }
                     if patchEntryCount > 0 && cheatEntryCount > 0 {
-                        Button(role: .destructive) {
+                        IOS14RoleButton {
                             pendingRemoval = .all
                         } label: {
                             Label(settings.localized("Remove All Installed Files"), systemImage: "trash.fill")
@@ -184,7 +184,7 @@ struct CheatsInstalledSection: View {
             if !entry.summary.isEmpty {
                 Text(entry.summary)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -196,7 +196,7 @@ struct CheatsInstalledSection: View {
                     .background(Color.secondary.opacity(0.15), in: Capsule())
                 Text(entry.sourceDisplayName)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                 if entry.isLegacy {
                     Text(settings.localized("Legacy"))
                         .font(.caption2)

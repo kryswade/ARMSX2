@@ -57,33 +57,33 @@ struct PerGamePicker<Value: Hashable>: View {
                             HStack(spacing: 8) {
                                 Text(allGames)
                                     .font(.footnote)
-                                    .foregroundStyle(.secondary)
-                                Text(value).foregroundStyle(accentColour)
+                                    .ios14ForegroundColor(Color.secondary)
+                                Text(value).ios14ForegroundColor(accentColour)
                             }
                             .lineLimit(1)
                         }
                         Text(value)
-                            .foregroundStyle(accentColour)
+                            .ios14ForegroundColor(accentColour)
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
                     }
     } else {
         Text(value)
-    .foregroundStyle(accentColour)
+    .ios14ForegroundColor(accentColour)
     .lineLimit(1)
     .minimumScaleFactor(0.75)
     }
 }
                     Image(systemName: "chevron.up.chevron.down")
                         .font(.footnote)
-                        .foregroundStyle(accentColour)
+                        .ios14ForegroundColor(accentColour)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .opacity(isEnabled ? 1 : 0.4)
             .accessibilityHidden(true)
             // The whole row opens the menu, as a native picker row does.
-            .overlay {
+            .ios14Overlay {
                 Menu {
                     Picker(settings.localized(title), selection: $selection) {
                         ForEach(choices, id: \.id) { choice in
@@ -180,7 +180,7 @@ struct PerGameChangeCount: View {
         if count > 0 {
             Text("\(count)")
                 .font(.footnote.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
                 .accessibilityLabel(String(format: SettingsStore.shared.localized("%d changed"), count))
         }
     }

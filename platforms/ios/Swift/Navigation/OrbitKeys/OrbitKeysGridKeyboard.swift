@@ -132,7 +132,7 @@ struct OrbitKeysGridView: View {
                                 in: .rect(cornerRadius: 22)
                             )
                             .glassEffectID(position.id, in: glassNamespace)
-                            .overlay {
+                            .ios14Overlay {
                                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                                     .stroke(.white.opacity(0.08), lineWidth: 0.7)
                             }
@@ -142,7 +142,7 @@ struct OrbitKeysGridView: View {
                                 .ultraThinMaterial,
                                 in: RoundedRectangle(cornerRadius: 22, style: .continuous)
                             )
-                            .overlay {
+                            .ios14Overlay {
                                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                                     .stroke(.white.opacity(0.08), lineWidth: 0.7)
                             }
@@ -372,7 +372,7 @@ private struct OrbitKeysCellView: View {
                         ? face.color.opacity(0.5)
                         : .black.opacity(0.2)
                 )
-                .overlay {
+                .ios14Overlay {
                     Circle()
                         .stroke(
                             keyColor.opacity(isSelected ? 0.42 : 0.18),
@@ -383,7 +383,7 @@ private struct OrbitKeysCellView: View {
             Circle()
                 .fill(.clear)
                 .keyboardGlassCircleStyle(clearGlassLevel: clearGlassLevel, lineWidth: 0)
-                .overlay {
+                .ios14Overlay {
                     Circle()
                         .stroke(
                             circleStrokeColor(keyColor: keyColor, isPressed: isPressed),

@@ -49,10 +49,10 @@ struct LicenseView: View {
                             .font(.headline)
                         Text(entry.license)
                             .font(.subheadline)
-                            .foregroundStyle(accentColour)
+                            .ios14ForegroundColor(accentColour)
                         Text(entry.copyright)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
                     .padding(.vertical, 2)
                     .frame(maxWidth: .infinity, alignment: .leading)

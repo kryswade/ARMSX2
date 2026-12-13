@@ -101,7 +101,7 @@ struct OverlayMetrics {
 /// tap-outside behavior, and orientation-aware metrics so the pause menu and other
 /// in-game panels share one coherent presentation instead of one-off inline overlays.
 ///
-/// The host presents this inside an `.overlay { if isPresented { ... } }` and drives an
+/// The host presents this inside an `.ios14Overlay { if isPresented { ... } }` and drives an
 /// `.animation(_:value:)` on the presenting bool; this view supplies its own transitions.
 /// Clipping and shadow are applied here so every hosted card looks identical.
 enum OverlayFrameMode {

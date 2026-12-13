@@ -34,7 +34,7 @@ struct ShaderPassReorderButton: View {
             .disabled(!canMoveDown)
         }
         .buttonStyle(.borderless)
-        .foregroundStyle(accentColour)
+        .ios14ForegroundColor(accentColour)
         .accessibilityElement(children: .ignore)
         .controllerAccessibilityAdjustableTarget(
             id: targetID,

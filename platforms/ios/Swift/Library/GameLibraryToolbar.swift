@@ -43,7 +43,7 @@ struct GameLibraryToolbar: ToolbarContent {
                 Button(action: coordinator.performBootBIOSAction) {
                     Text(settings.localized("Boot BIOS"))
                         .font(.callout.weight(.semibold))
-                        .foregroundStyle(accentColour)
+                        .ios14ForegroundColor(accentColour)
                         .lineLimit(1)
                         .fixedSize(horizontal: true, vertical: false)
                         .modifier(coordinator.controllerToolbarFocus(

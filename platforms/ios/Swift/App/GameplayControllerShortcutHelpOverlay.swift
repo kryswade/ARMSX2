@@ -99,7 +99,7 @@ struct GameplayControllerShortcutHelpOverlay: View {
                     materializeTransition: true,
                     cornerRadius: 28
                 )
-                .overlay {
+                .ios14Overlay {
                     Capsule(style: .continuous)
                         .stroke(
                             Color.primary.opacity(0.13),

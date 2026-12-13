@@ -262,7 +262,7 @@ struct RootView: View {
         }
         // A sheet from the pause menu covers every layer of this view, so the
         // prompts get a window of their own.
-        .background {
+        .ios14Background {
             RootAlertWindow(content: rootControllerAlert)
         }
         .environment(\.locale, settings.appLanguage == .system ? .autoupdatingCurrent : Locale(identifier: settings.appLanguage.bcp47Code))
@@ -270,7 +270,7 @@ struct RootView: View {
         .environment(\.clearLiquidGlassUIEnabled, settings.appearance.clearLiquidGlassUI)
         .environment(\.menuControllerInputRouter, menuControllerInput)
 #if !targetEnvironment(macCatalyst)
-        .background {
+        .ios14Background {
             NativeMenuTouchInputObserver(
                 observesTouchActions:
                     !menuControllerInput.isControllerNavigationEnabled,
@@ -415,7 +415,7 @@ struct RootView: View {
                     dismissControllerAlert(kind)
                 }
             )
-            .overlay {
+            .ios14Overlay {
                 RootControllerAlertCommandListener(
                     controllerInput: menuControllerInput,
                     onCommand: { command in

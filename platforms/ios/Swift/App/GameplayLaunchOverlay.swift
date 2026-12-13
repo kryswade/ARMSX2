@@ -59,7 +59,7 @@ struct GameplayLaunchOverlay: View {
                 }
             }
         }
-        .task(id: transition.id) {
+        .ios14Task(id: transition.id) {
             await revealWhenEmulationIsRunning()
         }
     }
@@ -116,7 +116,7 @@ struct FluidGameplayLaunchCard: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .topTrailing) {
+        .ios14Overlay(alignment: .topTrailing) {
             if transition.showsFavoriteIndicator,
                transition.isFavorite || showsUnselectedFavoriteIndicator {
                 Image(systemName: transition.isFavorite ? "star.fill" : "star")
@@ -149,13 +149,13 @@ struct FluidGameplayLaunchCard: View {
                 if transition.showsGameName {
                     Text(transition.title)
                         .font(.body.weight(.medium))
-                        .foregroundStyle(.primary)
+                        .ios14ForegroundColor(Color.primary)
                         .lineLimit(transition.usesSingleLineGameName ? 1 : 2)
                 }
                 if transition.showsGameInfo {
                     Text(transition.detail)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .lineLimit(1)
                 }
             }
@@ -163,7 +163,7 @@ struct FluidGameplayLaunchCard: View {
 
             Image(systemName: "chevron.right")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
         }
         .padding(12)
     }
@@ -178,7 +178,7 @@ struct FluidGameplayLaunchCard: View {
                     if transition.showsGameName {
                         Text(transition.title)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.primary)
+                            .ios14ForegroundColor(Color.primary)
                             .multilineTextAlignment(.center)
                             .lineLimit(
                                 transition.usesSingleLineGameName ? 1 : 2
@@ -187,7 +187,7 @@ struct FluidGameplayLaunchCard: View {
                     if transition.showsGameInfo {
                         Text(transition.detail)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                             .lineLimit(1)
                     }
                 }
@@ -221,7 +221,7 @@ struct FluidGameplayLaunchCard: View {
                     )
                     .font(.caption2.bold())
                 }
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
             }
         }
         .frame(

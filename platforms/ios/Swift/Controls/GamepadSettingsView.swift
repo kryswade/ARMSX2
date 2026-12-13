@@ -295,7 +295,7 @@ struct GamepadSettingsView: View {
                 // Right: PS2 function name (secondary)
                 Text(settings.localized(btn.name))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
             .id(mappingVersion)
         }
@@ -394,7 +394,7 @@ private struct GamepadLinkedSettingsSheet: View {
             }
         }
         .controllerAccessibilityTargetOrder(controllerTargetOrder)
-        .background {
+        .ios14Background {
             ControllerRightStickScrollTarget(
                 controllerInput: controllerInput,
                 axes: .vertical,
@@ -461,7 +461,7 @@ struct ControllerMacrosSettingsView: View {
                         Text(settings.localized("Current Shortcut"))
                         Spacer()
                         Text(settings.controller.controllerMacroBinding(for: action).title)
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
                 }
             }
@@ -539,7 +539,7 @@ struct LocalMultiplayerSettingsView: View {
                     Text(settings.localized("Current Mode"))
                     Spacer()
                     Text(settings.localized(multitapModeTitle(settings.controller.controllerMultitapMode)))
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                 }
             }
         }

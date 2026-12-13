@@ -35,7 +35,7 @@ extension View {
 
         } else {
 
-            self.background {
+            self.ios14Background {
                 GeometryReader { geometry in
                     Color.clear.preference(
                         key: IOS15GeometryPreference<Value>.self,

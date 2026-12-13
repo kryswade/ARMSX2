@@ -162,7 +162,7 @@ struct SettingsRootView: View {
         .environment(\.openSettingsPane, openPane)
         .controllerNavigation(covered: !navigationPath.isEmpty)
         .ios15ScrollContentBackground(backgroundActive ? .hidden : .automatic)
-        .background {
+        .ios14Background {
             settingsRightStickScrollTarget(
                 id: "settings.root-scroll",
                 isEnabled: menuTabIsActive && navigationPath.isEmpty
@@ -221,7 +221,7 @@ struct SettingsRootView: View {
             presentedSettingsDetail(for: pane)
                 // The safe area spacer already clears the tab bar.
                 .contentMarginsCompat(.bottom, 0, for: .scrollContent)
-                .background {
+                .ios14Background {
                     if pane != .appearance {
                         settingsRightStickScrollTarget(
                             id: "settings.detail-scroll.\(pane.rawValue)",

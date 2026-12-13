@@ -51,7 +51,7 @@ private struct ControllerNavigationAlertDetailRow: View {
                     detail.onPrevious?()
                 } label: {
                     Image(systemName: "chevron.left")
-                        .foregroundStyle(accentColour)
+                        .ios14ForegroundColor(accentColour)
                         .frame(
                             width: isDense ? 26 : (isCompact ? 28 : 32),
                             height: isDense ? 26 : (isCompact ? 28 : 32)
@@ -74,7 +74,7 @@ private struct ControllerNavigationAlertDetailRow: View {
                     detail.onNext?()
                 } label: {
                     Image(systemName: "chevron.right")
-                        .foregroundStyle(accentColour)
+                        .ios14ForegroundColor(accentColour)
                         .frame(
                             width: isDense ? 26 : (isCompact ? 28 : 32),
                             height: isDense ? 26 : (isCompact ? 28 : 32)
@@ -97,7 +97,7 @@ private struct ControllerNavigationAlertDetailRow: View {
                     Capsule(style: .continuous)
                         .fill(isOn ? accentColour : Color.secondary.opacity(0.45))
                         .frame(width: 48, height: 28)
-                        .overlay(alignment: isOn ? .trailing : .leading) {
+                        .ios14Overlay(alignment: isOn ? .trailing : .leading) {
                             Circle()
                                 .fill(.white)
                                 .padding(3)
@@ -121,7 +121,7 @@ private struct ControllerNavigationAlertDetailRow: View {
         )
         .padding(.horizontal, isDense ? 8 : 10)
         .frame(minHeight: isDense ? 30 : (isCompact ? 38 : 44))
-        .background {
+        .ios14Background {
             RoundedRectangle(cornerRadius: 11, style: .continuous)
                 .fill(isSelected ? Color.black.opacity(0.24) : .clear)
         }
@@ -314,7 +314,7 @@ struct ControllerNavigationAlert: View {
                     \.clearLiquidGlassUIEnabled,
                     usesClearGlass
                 )
-                .overlay {
+                .ios14Overlay {
                     RoundedRectangle(cornerRadius: 26, style: .continuous)
                         .stroke(Color.primary.opacity(0.12), lineWidth: 0.7)
                 }
@@ -476,7 +476,7 @@ struct ControllerNavigationAlert: View {
     private func controllerSkinPreviewFallback(isCompact: Bool) -> some View {
         Image(systemName: "gamecontroller.fill")
             .font(.system(size: isCompact ? 58 : 78))
-            .foregroundStyle(accentColour)
+            .ios14ForegroundColor(accentColour)
     }
 
     @ViewBuilder
@@ -612,7 +612,7 @@ struct ControllerNavigationAlert: View {
                                     style: .continuous
                                 )
                             )
-                            .background {
+                            .ios14Background {
                                 RoundedRectangle(cornerRadius: 11, style: .continuous)
                                     .fill(
                                         showsActionButtonBackgrounds
@@ -624,7 +624,7 @@ struct ControllerNavigationAlert: View {
                                                 : .clear)
                                     )
                             }
-                            .overlay {
+                            .ios14Overlay {
                                 if showsActionButtonBackgrounds {
                                     RoundedRectangle(
                                         cornerRadius: 11,

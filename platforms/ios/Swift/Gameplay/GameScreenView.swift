@@ -84,7 +84,7 @@ struct GameScreenView: View {
                             .accessibilityLabel(Text("Game display"))
                             .accessibilityAddTraits(.isImage)
                             .accessibilityHint(Text("VoiceOver image recognition can read on-screen text."))
-                            .overlay { menuRevealTapCatcher }
+                            .ios14Overlay { menuRevealTapCatcher }
                         AccessibilityHUDMirror()
                         if let pad {
                             VirtualControllerView(
@@ -132,7 +132,7 @@ struct GameScreenView: View {
                             .accessibilityLabel(Text("Game display"))
                             .accessibilityAddTraits(.isImage)
                             .accessibilityHint(Text("VoiceOver image recognition can read on-screen text."))
-                            .overlay {
+                            .ios14Overlay {
                                 ZStack {
                                     menuRevealTapCatcher
                                     AccessibilityHUDMirror()
@@ -160,7 +160,7 @@ struct GameScreenView: View {
                             .id(padRebuildToken)
                         }
                     }
-                    .overlay(alignment: .topTrailing) {
+                    .ios14Overlay(alignment: .topTrailing) {
                         if !menuButtonHidden || menuButtonRevealed {
                             menuButtonCluster()
                                 .padding(.top, 8)
@@ -188,10 +188,10 @@ struct GameScreenView: View {
                 screenIsLandscape = landscape
             }
         }
-        .overlay {
+        .ios14Overlay {
             GameplayToastOverlays(feedback: feedback, livePreviewToast: overlay.runtimePerGameLivePreviewToast)
         }
-        .overlay {
+        .ios14Overlay {
             if showsGameplayControllerShortcutHelp, overlay.overlayRoute == .hidden {
                 GameplayControllerShortcutHelpOverlay(
                     settings: settings,
@@ -200,7 +200,7 @@ struct GameScreenView: View {
                     .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
         }
-        .overlay {
+        .ios14Overlay {
             GameplayOverlayHost(
                 overlay: overlay,
                 feedback: feedback,
@@ -218,7 +218,7 @@ struct GameScreenView: View {
                 finishRuntimePadLayoutEditing: finishRuntimePadLayoutEditing
             )
         }
-        .overlay(alignment: .top) { saveStateUndoOverlay }
+        .ios14Overlay(alignment: .top) { saveStateUndoOverlay }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: overlay.overlayRoute)
         .onAppear {
             let nativeEmulationOnlyMode = ARMSX2Bridge.isEmulationOnlyModeActive()

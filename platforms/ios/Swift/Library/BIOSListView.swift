@@ -243,7 +243,7 @@ struct BIOSListView: View {
                     // The prompt answers through its own capture, not the page's navigation.
                     .environment(\.controllerAccessibilityNavigationActive, false)
                     .environment(\.controllerAccessibilityNavigationSession, nil)
-                    .overlay {
+                    .ios14Overlay {
                         if let controllerInput {
                             BIOSPromptCommandListener(
                                 controllerInput: controllerInput
@@ -638,14 +638,14 @@ struct BIOSListView: View {
         VStack(spacing: 16) {
             Image(systemName: "cpu")
                 .font(.system(size: 48))
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
             Text(settings.localized("No BIOS Found"))
                 .font(.title2)
                 .fontWeight(.semibold)
-                .foregroundStyle(contentTextColour)
+                .ios14ForegroundColor(contentTextColour)
             Text(settings.localized("Import a PS2 BIOS dump to enable booting."))
                 .font(.body)
-                .foregroundStyle(secondaryTextColour)
+                .ios14ForegroundColor(secondaryTextColour)
                 .multilineTextAlignment(.center)
             Button {
                 openBIOSImporter()

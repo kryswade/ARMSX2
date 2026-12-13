@@ -117,7 +117,7 @@ struct RetroAchievementsGamePanel: View {
                             .lineLimit(2)
                         Text(progressText)
                             .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
                 }
 
@@ -127,7 +127,7 @@ struct RetroAchievementsGamePanel: View {
                 if !richPresence.isEmpty {
                     Label(richPresence, systemImage: "quote.bubble")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                 }
             }
             .padding(.vertical, 4)
@@ -140,13 +140,13 @@ struct RetroAchievementsGamePanel: View {
             VStack(spacing: 10) {
                 Image(systemName: "trophy")
                     .font(.largeTitle)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                 Text(emptyTitle)
                     .font(.headline)
                     .multilineTextAlignment(.center)
                 Text(emptySubtitle)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                     .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
@@ -268,7 +268,7 @@ private struct RetroAchievementRow: View {
                 if !entry.description.isEmpty {
                     Text(entry.description)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .lineLimit(3)
                 }
 
@@ -280,11 +280,11 @@ private struct RetroAchievementRow: View {
                     if !entry.measuredProgress.isEmpty {
                         Text(entry.measuredProgress)
                             .font(.caption2.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     } else if entry.measuredPercent > 0 && entry.measuredPercent < 100 {
                         Text("\(Int(entry.measuredPercent.rounded()))%")
                             .font(.caption2.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
 
                     Spacer(minLength: 0)

@@ -150,7 +150,7 @@ private struct PerGameRightStickScroll: ViewModifier {
     private var controllerTargetsSuppressed
 
     func body(content: Content) -> some View {
-        content.background {
+        content.ios14Background {
             // Keep the analog-scroll owner alive independently of lazy Form
             // cells. Its full-pane bounds let the local UIKit lookup resolve
             // this Form's scroll view without scanning the entire window.

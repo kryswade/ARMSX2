@@ -72,7 +72,7 @@ struct GameLibraryNowRunningControllerFocusModifier: ViewModifier {
             if isFocused {
                 content
                     .foregroundStyle(action == .stop ? Color.red : Color.white)
-                    .background {
+                    .ios14Background {
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
                             .fill(Color.black.opacity(0.2))
                     }
@@ -400,7 +400,7 @@ struct GameLibraryControllerFocusModifier: ViewModifier {
                     cornerRadius: cornerRadius,
                     performanceOptimized: performanceOptimized
                 )
-                .background {
+                .ios14Background {
                     if !isFocused,
                        isFavorite,
                        favoriteGlowEnabled,

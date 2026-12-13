@@ -184,7 +184,7 @@ private struct ControllerCustomColourEditor: View {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .fill(colour)
                         .frame(height: 74)
-                        .overlay {
+                        .ios14Overlay {
                             RoundedRectangle(
                                 cornerRadius: 14,
                                 style: .continuous
@@ -198,7 +198,7 @@ private struct ControllerCustomColourEditor: View {
 
                 if canRemove {
                     Section {
-                        Button(role: .destructive) {
+                        IOS14RoleButton {
                             onRemove()
                             dismiss()
                         } label: {

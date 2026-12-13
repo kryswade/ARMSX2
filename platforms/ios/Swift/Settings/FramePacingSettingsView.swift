@@ -90,7 +90,7 @@ struct FramePacingSettingsView: View {
                     SettingsLabel(preset.label, line: preset.caption)
                     if isSelected {
                         Image(systemName: "checkmark")
-                            .foregroundStyle(accentColour)
+                            .ios14ForegroundColor(accentColour)
                             .accessibilityHidden(true)
                     }
                 }

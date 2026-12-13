@@ -165,7 +165,7 @@ private struct OrbitKeysSettingsControls: View {
                         Spacer()
                         Text("\(Int((model.clearGlassLevel * 100).rounded()))%")
                             .font(.caption.monospacedDigit().weight(.bold))
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
 
                     Slider(
@@ -199,11 +199,11 @@ private struct OrbitKeysSettingsControls: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background {
+            .ios14Background {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(isSelected ? model.mode.color.opacity(0.17) : Color.white.opacity(0.001))
             }
-            .overlay {
+            .ios14Overlay {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .stroke(isSelected ? model.mode.color.opacity(0.42) : .clear, lineWidth: 0.8)
                     .allowsHitTesting(false)

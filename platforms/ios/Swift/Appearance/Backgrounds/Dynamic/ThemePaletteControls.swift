@@ -90,7 +90,7 @@ struct ThemePaletteControls: View {
                                 )
                             )
                             .frame(height: 54)
-                            .overlay {
+                            .ios14Overlay {
                                 paletteSelectionOverlay(
                                     for: palette,
                                     usesMultiColor: usesMultiColor
@@ -199,7 +199,7 @@ struct ThemePaletteControls: View {
                                     )
                                 )
                                 .frame(height: 52)
-                                .overlay {
+                                .ios14Overlay {
                                     if isSelected(savedColor) {
                                         Image(systemName: "checkmark.circle.fill")
                                             .foregroundStyle(.white)
@@ -208,7 +208,7 @@ struct ThemePaletteControls: View {
                         }
                         .buttonStyle(.plain)
                         .contextMenu {
-                            Button(role: .destructive) {
+                            IOS14RoleButton {
                                 delete(savedColor)
                             } label: {
                                 Label("Delete", systemImage: "trash")
@@ -280,7 +280,7 @@ struct ThemePaletteControls: View {
                                     )
                                 )
                                 .frame(height: 52)
-                                .overlay {
+                                .ios14Overlay {
                                     if isSelected(palette) {
                                         Image(systemName: "checkmark.circle.fill")
                                             .foregroundStyle(.white)
@@ -290,7 +290,7 @@ struct ThemePaletteControls: View {
                         }
                         .buttonStyle(.plain)
                         .contextMenu {
-                            Button(role: .destructive) {
+                            IOS14RoleButton {
                                 delete(palette)
                             } label: {
                                 Label("Delete", systemImage: "trash")

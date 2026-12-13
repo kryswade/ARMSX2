@@ -51,7 +51,7 @@ struct TexturePackCover: View {
                 placeholder
             }
         }
-        .task(id: serial) {
+        .ios14Task(id: serial) {
             file = nil
             file = await TextureCoverCache.shared.cover(serial: serial, title: title)
             signature = CoverThumbnailCache.signature(for: file)

@@ -28,7 +28,7 @@ struct LandscapeCommandBar: View {
             HStack(spacing: 10) {
                 Image(systemName: systemImage)
                     .font(.system(size: 18))
-                    .foregroundStyle(accentColour)
+                    .ios14ForegroundColor(accentColour)
                 Text(title ?? settings.localized("Paused"))
                     .font(.callout.weight(.semibold))
                     .foregroundStyle(

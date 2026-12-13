@@ -22,12 +22,12 @@ struct TextureCatalogCard: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(settings.localized("Community packs. Installs to the pack's own game; no need to launch it first."))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
             if let packs = model.packs {
                 strip(packs)
                 Text(counts(packs.count, model.creatorCount))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             } else if model.failed {
                 Text(settings.localized("Could not reach the texture catalog. Check your connection and try again."))
                     .font(.footnote)
@@ -37,7 +37,7 @@ struct TextureCatalogCard: View {
                     ProgressView()
                     Text(settings.localized("Loading catalog…"))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                 }
             }
         }
@@ -63,7 +63,7 @@ struct TextureCatalogCard: View {
         if model.stale {
             Text(settings.localized("Showing a saved copy of the catalog. Could not refresh."))
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
         }
     }
 

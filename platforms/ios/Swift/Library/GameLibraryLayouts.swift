@@ -121,7 +121,7 @@ struct GameLibraryListLayout: View {
                     transaction.animation = nil
                 }
             }
-            .background {
+            .ios14Background {
                 if hasCustomBackground {
                     Color.clear
                 } else {
@@ -135,7 +135,7 @@ struct GameLibraryListLayout: View {
                     )
                 }
             }
-            .overlay {
+            .ios14Overlay {
                 GameLibraryScrollObserver(
                     focusState: controller.controllerFocusState,
                     proxy: proxy,
@@ -262,7 +262,7 @@ struct GameLibraryGridLayout: View {
                     .padding(.horizontal)
                     .padding(.bottom, 20)
                 }
-                .background(alignment: .top) {
+                .ios14Background(alignment: .top) {
                     if controllerInput == nil {
                         GameLibraryTouchLongPressLayer(library: library, controller: controller)
                     }
@@ -307,7 +307,7 @@ struct GameLibraryGridLayout: View {
                     }
                 }
             )
-            .overlay {
+            .ios14Overlay {
                 GameLibraryScrollObserver(
                     focusState: controller.controllerFocusState,
                     proxy: proxy,
@@ -472,14 +472,14 @@ struct GameLibraryEmptyState: View {
         return VStack(spacing: 16) {
             Image(systemName: "opticaldisc")
                 .font(.system(size: 48))
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
                 .accessibilityHidden(true)
             Text(controller.settings.localized("No Games Found"))
                 .font(.title2)
                 .fontWeight(.semibold)
             Text(controller.settings.localized("Import PS2 disc images to add them here."))
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
                 .multilineTextAlignment(.center)
             Button {
                 controller.openGameImporter()
@@ -511,10 +511,10 @@ struct GameLibraryEmptyState: View {
             )
             Label(controller.settings.localized("External Games are in Settings > Storage"), systemImage: "externaldrive")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
             Text("\(controller.settings.localized("Supported Formats")): ISO, CHD, BIN, CSO, ZSO, GZ, ELF")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
                 .multilineTextAlignment(.center)
         }
         .padding()

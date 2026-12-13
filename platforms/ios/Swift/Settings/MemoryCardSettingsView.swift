@@ -71,7 +71,7 @@ struct MemoryCardSettingsView: View {
             SettingsGroup("Available Cards") {
                 if availableCards.isEmpty {
                     Text(settings.localized("No cards found."))
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                 } else {
                     ForEach(availableCards, id: \.self) { card in
                         HStack {

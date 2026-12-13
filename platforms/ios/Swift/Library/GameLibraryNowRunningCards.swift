@@ -59,7 +59,7 @@ struct GameLibraryNowRunningSection: View {
                                 .fontWeight(.medium)
                             Image(systemName: "chevron.right")
                                 .font(.caption)
-                                .foregroundStyle(.tertiary)
+                                .ios14TertiaryForeground()
                         }
                         .transition(.opacity.combined(with: .scale(scale: 0.9)))
                     }
@@ -69,7 +69,7 @@ struct GameLibraryNowRunningSection: View {
                     alignment: isStopping ? .center : .leading
                 )
                 .padding(.vertical, 6)
-                .background {
+                .ios14Background {
                     GameLibraryNowRunningCoverBackground(
                         coverGame: coverGame,
                         cornerRadius: 14
@@ -97,7 +97,7 @@ struct GameLibraryNowRunningSection: View {
             )
 
             if !isStopping {
-                Button(role: .destructive) {
+                IOS14RoleButton {
                     controller.showStopAlert = true
                 } label: {
                     HStack {
@@ -172,7 +172,7 @@ struct GameLibraryNowRunningCard: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .modifier(controller.nowRunningControllerFocus(.resume, controllerInput: controllerInput, menuTabIsActive: menuTabIsActive))
-                    Button(role: .destructive) {
+                    IOS14RoleButton {
                         controller.showStopAlert = true
                     } label: {
                         Image(systemName: "stop.circle")
@@ -189,7 +189,7 @@ struct GameLibraryNowRunningCard: View {
             alignment: isStopping ? .center : .leading
         )
         .padding()
-        .background {
+        .ios14Background {
             GameLibraryNowRunningCoverBackground(
                 coverGame: coverGame,
                 cornerRadius: 18
@@ -261,7 +261,7 @@ struct GameLibraryNowRunningCoverCard: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .modifier(controller.nowRunningControllerFocus(.resume, controllerInput: controllerInput, menuTabIsActive: menuTabIsActive))
-                    Button(role: .destructive) {
+                    IOS14RoleButton {
                         controller.showStopAlert = true
                     } label: {
                         Image(systemName: "stop.circle")
@@ -277,7 +277,7 @@ struct GameLibraryNowRunningCoverCard: View {
         .frame(width: metrics.statusWidth, height: metrics.statusHeight)
         .padding(.horizontal, metrics.cardHorizontalPadding)
         .padding(.vertical, metrics.cardVerticalPadding)
-        .background {
+        .ios14Background {
             GameLibraryNowRunningCoverBackground(
                 coverGame: coverGame,
                 cornerRadius: metrics.cornerRadius

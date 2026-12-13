@@ -158,7 +158,7 @@ struct UIAccentIconLabelStyle: LabelStyle {
         HStack(spacing: 8) {
             configuration.icon
                 .symbolRenderingMode(.monochrome)
-                .foregroundStyle(accentColour)
+                .ios14ForegroundColor(accentColour)
             configuration.title
         }
     }

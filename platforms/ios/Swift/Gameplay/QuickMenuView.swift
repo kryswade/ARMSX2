@@ -437,7 +437,7 @@ struct QuickMenuView: View {
                     GameplayControllerShortcutHelpOverlay(settings: settings, controllerInput: controllerInput, inCard: true)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 4)
-                        .overlay(alignment: .top) {
+                        .ios14Overlay(alignment: .top) {
                             OverlayTheme.separator
                                 .frame(height: 0.5)
                         }

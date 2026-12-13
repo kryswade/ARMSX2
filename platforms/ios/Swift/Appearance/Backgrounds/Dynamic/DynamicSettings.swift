@@ -697,11 +697,11 @@ func controlSlider(
 extension View {
     func dynamicSettingsCard() -> some View {
         padding(14)
-            .background {
+            .ios14Background {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(.gray.opacity(0.16))
             }
-            .overlay {
+            .ios14Overlay {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .stroke(.white.opacity(0.09), lineWidth: 0.7)
             }

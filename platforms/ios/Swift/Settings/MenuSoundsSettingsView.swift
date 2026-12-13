@@ -99,7 +99,7 @@ struct MenuSoundsSettingsView: View {
             if let installedPackName = audioPack.installedPackName {
                 IOS15LabeledContent(settings.localized("Installed")) {
                     Text(installedPackName)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .lineLimit(1)
                 }
 
@@ -126,7 +126,7 @@ struct MenuSoundsSettingsView: View {
                 HStack {
                     SettingsLabel("Menu Sound Volume", changed: audioPack.uiAudioVolume != 1)
                     Text(volumeDescription(audioPack.uiAudioVolume))
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .monospacedDigit()
                 }
                 Slider(
@@ -182,7 +182,7 @@ struct MenuSoundsSettingsView: View {
                     Text(settings.localized(sound.displayName))
                     Text(sound.name.rawValue)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .lineLimit(1)
                 }
 
@@ -227,7 +227,7 @@ struct MenuSoundsSettingsView: View {
                     soundText("Choose %@ Audio", sound)
                 )
 
-                Button(role: .destructive) {
+                IOS14RoleButton {
                     removeCustomSound(sound)
                 } label: {
                     Image(systemName: "trash")
@@ -247,7 +247,7 @@ struct MenuSoundsSettingsView: View {
 
             HStack(spacing: 10) {
                 Image(systemName: "speaker.wave.1")
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                 Slider(
                     value: Binding(
                         get: { audioPack.volume(for: sound) },
@@ -264,7 +264,7 @@ struct MenuSoundsSettingsView: View {
                 )
                 Text(volumeDescription(audioPack.volume(for: sound)))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                     .monospacedDigit()
                     .frame(width: 42, alignment: .trailing)
             }

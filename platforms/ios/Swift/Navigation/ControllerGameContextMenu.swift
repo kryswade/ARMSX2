@@ -170,7 +170,7 @@ struct ControllerGameContextMenu: View {
                 if !sectionTitle.isEmpty {
                     Text(sectionTitle)
                         .font((isCompact ? Font.caption2 : .caption).weight(.semibold))
-                        .foregroundStyle(secondaryTextColour)
+                        .ios14ForegroundColor(secondaryTextColour)
                         .textCase(.uppercase)
                 }
                 Text(game.displayName)
@@ -179,11 +179,11 @@ struct ControllerGameContextMenu: View {
                             ? .headline.weight(.bold)
                             : .title3.weight(.bold)
                     )
-                    .foregroundStyle(accentColour)
+                    .ios14ForegroundColor(accentColour)
                     .lineLimit(isCompact ? 1 : 2)
                 Text("\(formatLabel)  \(game.sizeLabel)")
                     .font(isCompact ? .caption2 : .caption)
-                    .foregroundStyle(secondaryTextColour)
+                    .ios14ForegroundColor(secondaryTextColour)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -205,7 +205,7 @@ struct ControllerGameContextMenu: View {
                 }
                 .foregroundStyle(isGameRunning ? criticalTextColour : accentColour)
                 .frame(width: coverWidth, height: coverHeight)
-                .background {
+                .ios14Background {
                     RoundedRectangle(cornerRadius: isCompact ? 9 : 12, style: .continuous)
                         .fill(Color.black.opacity(playOrStopSelected ? 0.32 : 0.20))
                 }
@@ -297,7 +297,7 @@ struct ControllerGameContextMenu: View {
                 if item.showsDisclosure {
                         Image(systemName: "chevron.right")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(accentColour)
+                            .ios14ForegroundColor(accentColour)
                         .accessibilityHidden(true)
                 }
             }
@@ -309,7 +309,7 @@ struct ControllerGameContextMenu: View {
             .padding(.horizontal, isCompact ? 10 : 14)
             .frame(minHeight: isCompact ? 42 : 46)
             .contentShape(Rectangle())
-            .background {
+            .ios14Background {
                 RoundedRectangle(cornerRadius: isCompact ? 11 : 14, style: .continuous)
                     .fill(isSelected ? Color.black.opacity(0.28) : .clear)
             }

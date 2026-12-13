@@ -57,7 +57,7 @@ private struct StopConfirmationSourceModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .overlay {
+            .ios14Overlay {
                 if isPresented {
                     Capsule()
                         .stroke(
@@ -68,7 +68,7 @@ private struct StopConfirmationSourceModifier: ViewModifier {
                         .allowsHitTesting(false)
                 }
             }
-            .background {
+            .ios14Background {
                 GeometryReader { proxy in
                     Color.clear.preference(
                         key: StopConfirmationAnchorKey.self,
@@ -223,7 +223,7 @@ struct StopGameConfirmation: View {
             }
         }
         .buttonStyle(.plain)
-        .overlay {
+        .ios14Overlay {
             if isSelected {
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
                     .stroke(Color.white.opacity(0.9), lineWidth: 2)

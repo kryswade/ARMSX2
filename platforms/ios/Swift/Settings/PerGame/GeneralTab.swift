@@ -34,7 +34,7 @@ struct GeneralTab: View {
             if let serial = draft.game.metadata[.serial], !serial.isEmpty {
                 Text("\(serial)  ·  CRC \(PadLayoutGameIdentity.normalizedCRC(draft.game.metadata[.crc] ?? ""))")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                     .textSelection(.enabled)
             }
             Text(settings.localized(draft.hasPendingChanges ? "Not saved yet." : "No pending changes."))

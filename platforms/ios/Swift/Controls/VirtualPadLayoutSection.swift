@@ -49,7 +49,7 @@ struct VirtualPadLayoutSection: View {
                                     systemImage: "square.and.arrow.up"
                                 )
                             }
-                            Button(role: .destructive) {
+                            IOS14RoleButton {
                                 layoutPendingDelete = preset
                             } label: {
                                 Label(

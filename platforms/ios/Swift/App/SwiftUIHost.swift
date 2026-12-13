@@ -531,7 +531,7 @@ private struct LeadingPaneOnFold: ViewModifier {
     func body(content: Content) -> some View {
         content
             .offset(x: shift)
-            .background {
+            .ios14Background {
                 GeometryReader { geo in
                     let target = geo.activeFold(book: true).map { $0.minX / 2 - geo.size.width / 2 } ?? 0
                     Color.clear.onChangeCompat(of: target, initial: true) { _, target in shift = target }

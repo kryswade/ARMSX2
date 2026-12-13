@@ -150,7 +150,7 @@ struct EmulationOnlyGameView: View {
                         accessibleMetalSurface
                             .frame(height: gameHeight)
                             .clipped()
-                            .overlay { dynamicCrosshairOverlay }
+                            .ios14Overlay { dynamicCrosshairOverlay }
                         if let fold {
                             Color.black.frame(height: fold.height)
                         }

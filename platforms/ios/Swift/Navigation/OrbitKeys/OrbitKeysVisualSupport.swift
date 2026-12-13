@@ -169,13 +169,13 @@ private struct OrbitKeysGlassStyleModifier<Surface: Shape>: ViewModifier {
         )
 
         content
-            .background {
+            .ios14Background {
                 ZStack {
                     surface.fill(.black.opacity(glass.blackOpacity))
                     surface.fill(.white.opacity(glass.highlightOpacity))
                 }
             }
-            .overlay {
+            .ios14Overlay {
                 surface.stroke(.white.opacity(glass.strokeOpacity), lineWidth: lineWidth)
             }
             .clipShape(surface)
@@ -201,7 +201,7 @@ private struct OrbitKeysThemeSurfaceModifier: ViewModifier {
                     interactive: legacyInteractive,
                     cornerRadius: cornerRadius
                 )
-                .overlay {
+                .ios14Overlay {
                     RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                         .stroke(legacyStrokeColor, lineWidth: legacyLineWidth)
                 }
@@ -224,7 +224,7 @@ private struct OrbitKeysKeySurfaceModifier: ViewModifier {
     func body(content: Content) -> some View {
         if usesLegacyTheme {
             content
-                .background {
+                .ios14Background {
                     RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                         .fill(.black.opacity(0.2))
                 }

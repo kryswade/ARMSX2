@@ -374,7 +374,7 @@ struct GameLibraryViewOptionsPanel: View {
             preferredInitialFocusLabel: targetOrder.first,
             declaredTargetOrder: targetOrder
         )
-        .background {
+        .ios14Background {
             ControllerRightStickScrollTarget(
                 controllerInput: controllerInput,
                 axes: .vertical,
@@ -411,7 +411,7 @@ struct GameLibraryViewOptionsPanel: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
                 .textCase(.uppercase)
             content()
         }
@@ -572,7 +572,7 @@ struct ExperimentalLibrarySliderRow: View {
                 Text(title)
                 Spacer()
                 Text(format(value))
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                     .monospacedDigit()
             }
             Slider(

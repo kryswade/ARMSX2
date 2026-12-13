@@ -181,10 +181,10 @@ struct MenuImportActionLabel: View {
         focusedLabel
             .padding(.horizontal, 16)
             .frame(minHeight: 44)
-            .background {
+            .ios14Background {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(accentColour.opacity(isFocused ? 0.22 : 0.12))
-                    .overlay {
+                    .ios14Overlay {
                         RoundedRectangle(
                             cornerRadius: 12,
                             style: .continuous

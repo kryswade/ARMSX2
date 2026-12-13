@@ -40,7 +40,7 @@ struct NetworkSettingsView: View {
                     Text(settings.localized("Image"))
                     Spacer()
                     Text(settings.network.dev9HddFile.isEmpty ? "DEV9hdd.raw" : settings.network.dev9HddFile)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .font(.caption)
                 }
 
@@ -85,7 +85,7 @@ struct NetworkSettingsView: View {
                             .autocorrectionDisabled()
                             .keyboardType(.numbersAndPunctuation)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
                 }
                 .onDelete { hosts.remove(atOffsets: $0) }
@@ -131,7 +131,7 @@ struct NetworkSettingsView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .keyboardType(.numbersAndPunctuation)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
         }
     }
 

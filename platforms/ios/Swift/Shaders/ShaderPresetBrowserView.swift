@@ -107,7 +107,7 @@ struct ShaderPresetBrowserView: View {
             if scanned && folders.isEmpty && presets.isEmpty {
                 Text(emptyMessage)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
             }
         }
         .navigationTitle(title)
@@ -168,7 +168,7 @@ struct ShaderPresetBrowserView: View {
         )
         // Rescanned on every appearance: packs land in Documents through the Files app
         // while ARMSX2 is running, so a tree held across presentations goes stale.
-        .task(id: folder?.url) { await rescan() }
+        .ios14Task(id: folder?.url) { await rescan() }
     }
 
     private var folders: [ShaderPresetFolder] {
@@ -268,7 +268,7 @@ struct ShaderPresetBrowserView: View {
     @ViewBuilder
     private func deleteAction(_ name: String, _ url: URL?) -> some View {
         if let url {
-            Button(role: .destructive) {
+            IOS14RoleButton {
                 pendingDelete = (name, url)
             } label: {
                 Label(localized("Delete"), systemImage: "trash")
@@ -341,12 +341,12 @@ private struct ShaderDownloadManagerView: View {
                                     Text(localized(download.kind == .pack
                                                    ? "Shader Pack" : "Shader Preset"))
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .ios14ForegroundColor(Color.secondary)
                                 }
                                 Spacer()
                                 Image(systemName: download.kind == .pack
                                       ? "folder" : "doc.text")
-                                    .foregroundStyle(.secondary)
+                                    .ios14ForegroundColor(Color.secondary)
                             }
                             .contentShape(Rectangle())
                         }
@@ -377,7 +377,7 @@ private struct ShaderDownloadManagerView: View {
                         toggleAll()
                     }
 
-                    Button(role: .destructive) {
+                    IOS14RoleButton {
                         showsDeleteConfirmation = true
                     } label: {
                         Label(deleteActionTitle, systemImage: "trash")

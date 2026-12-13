@@ -75,7 +75,7 @@ struct GameLibraryForegroundPanel<Content: View>: View {
                     .clipShape(
                         RoundedRectangle(cornerRadius: 26, style: .continuous)
                     )
-                    .overlay {
+                    .ios14Overlay {
                         RoundedRectangle(
                             cornerRadius: 26,
                             style: .continuous
@@ -123,7 +123,7 @@ struct GameInfoPanel: View {
                                 .font(.headline)
                             Text(game.name)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .ios14ForegroundColor(Color.secondary)
                                 .textSelection(.enabled)
                         }
                     }
@@ -153,7 +153,7 @@ struct GameInfoPanel: View {
                 Section(settings.localized("File")) {
                     Text(game.fileURL?.path ?? settings.localized("File path unavailable"))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                         .textSelection(.enabled)
                 }
             }
@@ -203,7 +203,7 @@ struct DiscLinkPicker: View {
                 }
                 if discs.isEmpty {
                     Text(settings.localized("No disc images found. Import an ISO first, then link it here."))
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
                 } else {
                     ForEach(discs) { disc in
                         Button {

@@ -87,14 +87,14 @@ struct PadPieceEditOverlay: View {
         Color.clear
             .frame(width: max(frame.width, 44), height: max(frame.height, 44))
             .contentShape(Rectangle())
-            .overlay {
+            .ios14Overlay {
                 if isHidden {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .stroke(Color.white.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
                         .frame(width: frame.width, height: frame.height)
                 }
             }
-            .overlay {
+            .ios14Overlay {
                 if isSelected || isPartner {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .stroke(accent.opacity(isSelected ? 1 : 0.5), style: StrokeStyle(lineWidth: 1, dash: isSelected ? [] : [4, 4]))
@@ -264,7 +264,7 @@ struct PadEditorMarks: View {
                         RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .stroke(accent.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [6, 4]))
                     )
-                    .overlay(alignment: id == "lstick" ? .topLeading : .topTrailing) {
+                    .ios14Overlay(alignment: id == "lstick" ? .topLeading : .topTrailing) {
                         Text(SettingsStore.shared.localized(labels[id] ?? id))
                             .font(.caption)
                             .foregroundStyle(OverlayTheme.textSecondary)
@@ -324,8 +324,8 @@ struct PadEditorPreview<Content: View>: View {
             .frame(width: pad.width, height: pad.height)
             .scaleEffect(scale)
             .frame(width: pad.width * scale, height: pad.height * scale)
-            .overlay { Rectangle().strokeBorder(OverlayTheme.separator, lineWidth: 1).allowsHitTesting(false) }
-            .overlay(alignment: .top) {
+            .ios14Overlay { Rectangle().strokeBorder(OverlayTheme.separator, lineWidth: 1).allowsHitTesting(false) }
+            .ios14Overlay(alignment: .top) {
                 Text(String(format: SettingsStore.shared.localized("%@ preview"), slot.title))
                     .font(.caption)
                     .foregroundStyle(OverlayTheme.textPrimary)
@@ -359,7 +359,7 @@ struct PadEditorGameArea: View {
             if outlined && backdrop != .pausedGame {
                 Rectangle()
                     .strokeBorder(OverlayTheme.separator, lineWidth: 1)
-                    .overlay(alignment: .topLeading) {
+                    .ios14Overlay(alignment: .topLeading) {
                         Text(SettingsStore.shared.localized("Game area"))
                             .font(.caption)
                             .foregroundStyle(OverlayTheme.textSecondary)
@@ -369,7 +369,7 @@ struct PadEditorGameArea: View {
             }
             if let cover {
                 Color.clear
-                    .overlay { Image(uiImage: cover).resizable().scaledToFill() }
+                    .ios14Overlay { Image(uiImage: cover).resizable().scaledToFill() }
                     .clipped()
                     .overlay(OverlayTheme.scrimBase.opacity(reduceTransparency ? 0.8 : 0.6))
                     .transition(.opacity)

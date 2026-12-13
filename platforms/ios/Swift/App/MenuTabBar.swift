@@ -152,7 +152,7 @@ struct ControllerFocusedMenuTabBar: View {
                     titles: titles,
                     onReselect: onReselect
                 )
-                .background {
+                .ios14Background {
                     ControllerTabBarOrbOverlay(
                         exactFrame: nativeControllerFocusFrame,
                         segmentIndex: controllerFocusedIndex,
@@ -174,7 +174,7 @@ struct ControllerFocusedMenuTabBar: View {
                     titles: titles,
                     onReselect: onReselect
                 )
-                .background {
+                .ios14Background {
                     ControllerTabBarOrbOverlay(
                         exactFrame: nil,
                         segmentIndex: controllerFocusedIndex,
@@ -271,12 +271,12 @@ private struct LegacyGlassMenuTabBar: View {
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(Capsule())
-                    .background {
+                    .ios14Background {
                         ZStack {
                             if selection == index {
                                 Capsule()
                                     .fill(.ultraThinMaterial)
-                                    .overlay {
+                                    .ios14Overlay {
                                         Capsule()
                                             .stroke(
                                                 Color.primary.opacity(0.14),
@@ -301,7 +301,7 @@ private struct LegacyGlassMenuTabBar: View {
         .frame(width: barWidth)
         .frame(height: layout.height)
         .background(.ultraThinMaterial, in: Capsule())
-        .overlay {
+        .ios14Overlay {
             Capsule()
                 .stroke(Color.primary.opacity(0.13), lineWidth: 0.65)
         }
@@ -379,15 +379,15 @@ private struct OriginalLegacyGlassMenuTabBar: View {
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(Capsule())
-                    .background {
+                    .ios14Background {
                         if selection == index {
                             Capsule()
                                 .fill(.ultraThinMaterial)
-                                .overlay {
+                                .ios14Overlay {
                                     Capsule()
                                         .fill(accentColour.opacity(0.075))
                                 }
-                                .overlay {
+                                .ios14Overlay {
                                     Capsule()
                                         .stroke(
                                             accentColour.opacity(0.2),
@@ -414,7 +414,7 @@ private struct OriginalLegacyGlassMenuTabBar: View {
         .frame(width: 276)
         .frame(height: layout.height)
         .background(.ultraThinMaterial, in: Capsule())
-        .overlay {
+        .ios14Overlay {
             Capsule()
                 .stroke(Color.primary.opacity(0.13), lineWidth: 0.65)
         }
@@ -461,10 +461,10 @@ struct CatalystMenuTabBar: View {
                     Text(settings.localized(tab.1))
                         .font(.callout)
                         .fontWeight(selectedTab == tab.0 ? .semibold : .regular)
-                        .foregroundStyle(.primary)
+                        .ios14ForegroundColor(Color.primary)
                         .frame(minWidth: 82)
                         .padding(.vertical, 6)
-                        .background {
+                        .ios14Background {
                             if selectedTab == tab.0 {
                                 Capsule()
                                     .fill(Color.primary.opacity(0.12))

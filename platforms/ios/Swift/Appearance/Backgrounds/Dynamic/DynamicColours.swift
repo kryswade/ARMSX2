@@ -199,13 +199,13 @@ struct ThemePaletteEditor: View {
     private var editorSurface: AnyView {
         AnyView(
             editorNavigation
-                .overlay {
+                .ios14Overlay {
                     if isShowingBackgroundOnly {
                         backgroundPreview
                             .opacity(backgroundPreviewOpacity)
                     }
                 }
-                .overlay {
+                .ios14Overlay {
                     if isShowingBackgroundOnly {
                         if let activeSliderTitle,
                             let activeSliderValue

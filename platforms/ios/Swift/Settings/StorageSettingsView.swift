@@ -331,7 +331,7 @@ struct StorageSettingsView: View {
                         ForEach(externalLibrary.directories) { location in
                             HStack(alignment: .top, spacing: 12) {
                                 Image(systemName: location.isDirectory ? "externaldrive" : "doc")
-                                    .foregroundStyle(.secondary)
+                                    .ios14ForegroundColor(Color.secondary)
                                     .frame(width: 24)
 
                                 VStack(alignment: .leading, spacing: 4) {
@@ -339,14 +339,14 @@ struct StorageSettingsView: View {
                                         .font(.body.weight(.medium))
                                     Text(location.path)
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .ios14ForegroundColor(Color.secondary)
                                         .lineLimit(2)
                                         .textSelection(.enabled)
                                 }
 
                                 Spacer()
 
-                                Button(role: .destructive) {
+                                IOS14RoleButton {
                                     externalLibrary.removeDirectory(id: location.id)
                                 } label: {
                                     Image(systemName: "trash")
@@ -420,7 +420,7 @@ struct StorageSettingsView: View {
                 // second target in that underlying Form graph.
                 .environment(\.controllerAccessibilityNavigationActive, false)
                 .environment(\.controllerAccessibilityNavigationSession, nil)
-                .overlay {
+                .ios14Overlay {
                     if let controllerInput {
                         StorageExternalGamesAlertCommandListener(
                             controllerInput: controllerInput,

@@ -67,7 +67,7 @@ struct ControllerFocusBoxArtwork: View {
                     ),
                     lineWidth: 3.5
                 )
-                .overlay {
+                .ios14Overlay {
                     shape.strokeBorder(
                         secondaryGlow.opacity(0.95),
                         lineWidth: 1
@@ -274,7 +274,7 @@ struct ControllerFocusBoxArtwork: View {
                     ),
                     lineWidth: 3
                 )
-                .overlay {
+                .ios14Overlay {
                     shape.strokeBorder(.white.opacity(0.46), lineWidth: 0.7)
                 }
                 .shadow(
@@ -288,12 +288,12 @@ struct ControllerFocusBoxArtwork: View {
         case .classicFrame:
             shape
                 .strokeBorder(primaryGlow.opacity(0.98), lineWidth: 3)
-                .overlay {
+                .ios14Overlay {
                     shape
                         .strokeBorder(secondaryGlow.opacity(0.85), lineWidth: 1)
                         .padding(4)
                 }
-                .overlay {
+                .ios14Overlay {
                     shape
                         .strokeBorder(colors.last?.opacity(0.72) ?? .clear, lineWidth: 1)
                         .padding(7)
@@ -331,7 +331,7 @@ struct ControllerFocusBoxArtwork: View {
                     ),
                     lineWidth: CGFloat(2.2 + pulse * 0.8)
                 )
-                .overlay(alignment: .top) {
+                .ios14Overlay(alignment: .top) {
                     Capsule()
                         .fill(.white.opacity(0.62))
                         .frame(height: 1.2)
@@ -370,7 +370,7 @@ struct ControllerFocusBoxArtwork: View {
             let rotation = wrapped(phase * 62, period: 360)
             shape
                 .strokeBorder(primaryGlow.opacity(0.42), lineWidth: 1.2)
-                .overlay {
+                .ios14Overlay {
                     shape.strokeBorder(
                         AngularGradient(
                             colors: [.clear, primaryGlow, secondaryGlow, .clear],
@@ -397,7 +397,7 @@ struct ControllerFocusBoxArtwork: View {
             )
             shape
                 .strokeBorder(primaryGlow.opacity(0.48 + breath * 0.44), lineWidth: 1.4)
-                .overlay {
+                .ios14Overlay {
                     shape
                         .strokeBorder(secondaryGlow.opacity(0.34 + breath * 0.38), lineWidth: 0.9)
                         .padding(4 + CGFloat(breath) * 1.5)
@@ -421,7 +421,7 @@ struct ControllerFocusBoxArtwork: View {
                         dash: [5, 3]
                     )
                 )
-                .overlay {
+                .ios14Overlay {
                     shape.strokeBorder(.white.opacity(0.24), lineWidth: 0.8)
                         .padding(4)
                 }
@@ -493,7 +493,7 @@ struct ControllerFocusBoxArtwork: View {
                         dashPhase: CGFloat(wrapped(phase * -11, period: 18))
                     )
                 )
-                .overlay {
+                .ios14Overlay {
                     shape
                         .strokeBorder(secondaryGlow.opacity(0.42), lineWidth: 1)
                         .padding(4)
@@ -513,7 +513,7 @@ struct ControllerFocusBoxArtwork: View {
                     ),
                     lineWidth: 3.4
                 )
-                .overlay {
+                .ios14Overlay {
                     shape
                         .strokeBorder(.black.opacity(0.34), lineWidth: 1.1)
                         .padding(3.8)
@@ -611,7 +611,7 @@ struct ControllerFocusBoxArtwork: View {
                     dashPhase: CGFloat(dashPhase)
                 )
             )
-            .overlay {
+            .ios14Overlay {
                 shape.strokeBorder(
                     LinearGradient(
                         colors: closedColors,
@@ -651,7 +651,7 @@ struct ControllerFocusBoxArtwork: View {
                 ),
                 lineWidth: 2.5
             )
-            .overlay {
+            .ios14Overlay {
                 shape.strokeBorder(
                     LinearGradient(
                         colors: Array(closedColors.reversed()),

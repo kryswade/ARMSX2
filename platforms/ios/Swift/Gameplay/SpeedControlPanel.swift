@@ -43,21 +43,21 @@ struct SpeedControlPanel: View {
                     Section(settings.localized("Hardcore Mode")) {
                         Text(settings.localized("Hardcore mode blocks slowdown and frame advance. Fast forward stays available; Normal Speed is locked at 100% or higher."))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
                 }
 
                 Section(settings.localized("How It Works")) {
                     Text(settings.localized("The FPS Target changes display presentation without slowing CPU, audio, or game timing. Fast Forward remains a separate emulation-speed control."))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .ios14ForegroundColor(Color.secondary)
 
                     HStack {
                         Text(settings.localized("Normal Speed"))
                         Spacer()
                         Text(Self.formatPercent(SettingsStore.normalSpeedScalar(
                             frameLimiterEnabled: settings.frameLimiterEnabled)))
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                             .font(.callout.monospacedDigit())
                     }
                 }

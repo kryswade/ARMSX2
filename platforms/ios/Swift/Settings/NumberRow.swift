@@ -362,7 +362,7 @@ struct NumberRow: View {
         if format.labelsBounds {
             Text(format.digits(value, locale: settings.numberLocale))
                 .font(rowStyle.boundsFont)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
                 .lineLimit(1)
                 .accessibilityHidden(true)
         }
@@ -429,7 +429,7 @@ struct NumberRow: View {
             // Same box, so a row you cannot type into still lines its number up with one you can.
             Text(displayText)
                 .font(rowStyle.valueFont)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
                 .frame(minWidth: rowStyle.readoutMinWidth,
                        minHeight: rowStyle.readoutMinHeight,
                        alignment: .trailing)
@@ -448,7 +448,7 @@ struct NumberRow: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
-        .foregroundStyle(.secondary)
+        .ios14ForegroundColor(Color.secondary)
         .accessibilityLabel(label)
 
         if inheritedControllerTargetID == nil {

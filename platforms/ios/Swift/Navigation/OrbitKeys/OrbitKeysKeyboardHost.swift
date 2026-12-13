@@ -229,7 +229,7 @@ struct OrbitKeysKeyboardView: View {
 
             Text(model.text.isEmpty ? game.displayName : model.text)
                 .font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))
-                .foregroundStyle(.primary)
+                .ios14ForegroundColor(Color.primary)
                 .lineLimit(compact ? 1 : 2)
                 .multilineTextAlignment(.center)
                 .frame(width: cardWidth - 12, height: titleHeight, alignment: .top)

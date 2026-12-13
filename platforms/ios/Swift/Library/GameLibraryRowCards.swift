@@ -47,7 +47,7 @@ struct GameLibraryTouchRow: View {
                                         weight: .medium
                                     )
                                 )
-                                .foregroundStyle(contentTextColour)
+                                .ios14ForegroundColor(contentTextColour)
                                 .lineLimit(style.gameNameLineLimit)
                                 .multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -55,7 +55,7 @@ struct GameLibraryTouchRow: View {
                             if running && !style.hideRunningIndicator {
                                 Image(systemName: "circle.fill")
                                     .font(.system(size: 8))
-                                    .foregroundStyle(accentColour)
+                                    .ios14ForegroundColor(accentColour)
                                     .accessibilityLabel(
                                         style.runningLabel
                                     )
@@ -83,7 +83,7 @@ struct GameLibraryTouchRow: View {
                         .font(
                             .system(size: 12 * style.resolvedGameInfoTextScale)
                         )
-                        .foregroundStyle(secondaryTextColour)
+                        .ios14ForegroundColor(secondaryTextColour)
                         .lineLimit(1)
                     }
                 }
@@ -116,7 +116,7 @@ struct GameLibraryTouchRow: View {
             }
         }
         .buttonStyle(.plain)
-        .foregroundStyle(.primary)
+        .ios14ForegroundColor(Color.primary)
         .accessibilityLabel(game.displayName)
         .accessibilityValue(game.hasOwnSettings ? style.ownSettingsLabel : "")
         .registerGameplayLaunchCard(
@@ -197,7 +197,7 @@ struct GameLibraryControllerRow: View {
                             if running && !style.hideRunningIndicator {
                                 Image(systemName: "circle.fill")
                                     .font(.system(size: 8))
-                                    .foregroundStyle(accentColour)
+                                    .ios14ForegroundColor(accentColour)
                                     .accessibilityLabel(style.runningLabel)
                                 .fixedSize()
                             }
@@ -218,7 +218,7 @@ struct GameLibraryControllerRow: View {
                         .font(
                             .system(size: 12 * style.resolvedGameInfoTextScale)
                         )
-                        .foregroundStyle(secondaryTextColour)
+                        .ios14ForegroundColor(secondaryTextColour)
                         .lineLimit(1)
                     }
                 }
@@ -257,7 +257,7 @@ struct GameLibraryControllerRow: View {
             )
         }
         .buttonStyle(.plain)
-        .foregroundStyle(.primary)
+        .ios14ForegroundColor(Color.primary)
         .accessibilityLabel(game.displayName)
         .accessibilityValue(game.hasOwnSettings ? style.ownSettingsLabel : "")
         .observeGameLibraryCardLongPress(

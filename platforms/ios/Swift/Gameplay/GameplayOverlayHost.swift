@@ -53,10 +53,10 @@ struct GameplayOverlayHost: View {
                 ReportSheet(request: $0)
                     .ios15PresentationDetents([.medium, .large])
             }
-            .overlay {
+            .ios14Overlay {
                 runtimeQuickMenuOverlay
             }
-            .overlay {
+            .ios14Overlay {
                 // The same shortcut bar under the pause menu. It goes the moment the menu closes.
                 if overlay.overlayRoute == .paused {
                     GeometryReader { geo in

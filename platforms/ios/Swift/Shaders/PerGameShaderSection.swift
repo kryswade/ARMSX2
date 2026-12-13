@@ -48,12 +48,12 @@ struct PerGameShaderSection: View {
                         Text(settings.localized("Preset"))
                         Spacer()
                         Text(presetName)
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                             .lineLimit(1)
                             .truncationMode(.middle)
                         Image(systemName: "chevron.right")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
+                            .ios14TertiaryForeground()
                     }
                 }
                 .tint(.primary)

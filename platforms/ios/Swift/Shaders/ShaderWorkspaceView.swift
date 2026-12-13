@@ -196,7 +196,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
             )
             .tint(settings.appearance.controllerNavigationAccentColor)
             .ios15ScrollContentBackground(.hidden)
-            .background {
+            .ios14Background {
                 ControllerRightStickScrollTarget(
                     controllerInput: controllerInput,
                     axes: .vertical,
@@ -252,7 +252,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                 Spacer(minLength: 8)
 
                 if !presetRef.isEmpty {
-                    Button(role: .destructive) {
+                    IOS14RoleButton {
                         performTouchAction(.activate) {
                             model.selectPreset("", host: host)
                         }
@@ -284,7 +284,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                             : "This preset does not declare any shader passes."
                     ))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                 } else {
                     ForEach(passLibrary.layers) { layer in
                         ShaderLayerCard(
@@ -351,7 +351,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                         "This shader pass does not expose adjustable parameters."
                     ))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                 } else {
                     ForEach(parameters(for: pass)) { param in
                         ShaderParameterRow(
@@ -389,7 +389,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                     }
 
                     if params.hasOverrides {
-                        Button(role: .destructive) {
+                        IOS14RoleButton {
                             params.resetAll()
                             onLivePreviewChange?(settings.localized("Defaults"))
                         } label: {
@@ -411,7 +411,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
             }
         }
         .ios15ScrollContentBackground(.hidden)
-        .background {
+        .ios14Background {
             ControllerRightStickScrollTarget(
                 controllerInput: controllerInput,
                 axes: .vertical,

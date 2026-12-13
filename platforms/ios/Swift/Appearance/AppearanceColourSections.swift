@@ -414,7 +414,7 @@ private struct NavigationFocusAnimationPreview: View {
                 Label(settings.localized("Preview Animation"), systemImage: "play.circle")
                 Text(settings.localized(animation.summary))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .ios14ForegroundColor(Color.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 GeometryReader { geometry in
                     let width = min(84, geometry.size.width * 0.25)

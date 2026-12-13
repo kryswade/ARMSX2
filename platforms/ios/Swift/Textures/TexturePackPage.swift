@@ -119,7 +119,7 @@ struct TexturePackPage: View {
         .foregroundStyle(.white)
         .padding(18)
         .frame(maxWidth: .infinity, minHeight: 120, alignment: .topLeading)
-        .background {
+        .ios14Background {
             LinearGradient(colors: [accent, accent.opacity(0.4)], startPoint: .topLeading, endPoint: .bottomTrailing)
                 .background(.black)
                 .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
@@ -168,7 +168,7 @@ struct TexturePackPage: View {
 
     private func gradient(_ colours: [Color], icon: String) -> some View {
         LinearGradient(colors: colours, startPoint: .topLeading, endPoint: .bottomTrailing)
-            .overlay(alignment: .topLeading) {
+            .ios14Overlay(alignment: .topLeading) {
                 Image(systemName: icon)
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(.white)
@@ -190,7 +190,7 @@ struct TexturePackPage: View {
     private func tileFace(title: String, subtitle: String, @ViewBuilder face: () -> some View) -> some View {
         face()
             .aspectRatio(1, contentMode: .fit)
-            .overlay(alignment: .bottomLeading) {
+            .ios14Overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: title)
                         .font(.subheadline.weight(.bold))
@@ -247,7 +247,7 @@ struct TexturePackPage: View {
         .padding(.horizontal, 16)
         .padding(.top, 10)
         .padding(.bottom, 16)
-        .overlay(alignment: .top) {
+        .ios14Overlay(alignment: .top) {
             OverlayTheme.separator.frame(height: 0.5)
         }
     }

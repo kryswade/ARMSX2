@@ -35,7 +35,7 @@ struct ARMSX2SkinMaskPressEffect: View {
                 .antialiased(true)
                 .scaledToFit()
                 .foregroundStyle(color.opacity(0.34 * opacity))
-                .overlay {
+                .ios14Overlay {
                     Image(uiImage: image)
                         .resizable()
                         .renderingMode(.template)

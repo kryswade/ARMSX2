@@ -147,8 +147,8 @@ struct SaveStatesPanel: View {
         .overlayPreferenceValue(SaveStateMoreAnchorKey.self) { anchors in
             menuOverlay(anchors)
         }
-        .overlay { renameOverlay }
-        .overlay { autoSaveOverlay }
+        .ios14Overlay { renameOverlay }
+        .ios14Overlay { autoSaveOverlay }
         .controllerAccessibilityNavigation(
             controllerInput: controllerInput,
             scopeKey: currentScope,

@@ -506,7 +506,7 @@ struct MenuTabView: View {
             }
         }
         .environment(\.menuBackgroundHost, backgroundHost)
-        .overlay {
+        .ios14Overlay {
             if activeControllerInput != nil {
                 MenuTabControllerCommandListener(
                     controllerInput: controllerInput,
@@ -514,7 +514,7 @@ struct MenuTabView: View {
                 )
             }
         }
-        .background {
+        .ios14Background {
             GeometryReader { proxy in
                 Color.clear
                     .allowsHitTesting(false)
@@ -534,7 +534,7 @@ struct MenuTabView: View {
         .controllerNavigationOrbOverlay(
             controllerInput: gameRenamePresented ? nil : activeControllerInput
         )
-        .overlay(alignment: .top) {
+        .ios14Overlay(alignment: .top) {
             // Theme Gallery observation and its modal state are unnecessary
             // while a Settings destination owns the whole content surface.
             // Remove the subtree instead of retaining it disabled.

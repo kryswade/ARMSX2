@@ -26,7 +26,7 @@ struct BIOSRow: View {
                         .font(.body)
                     Text(bios.valid ? "\(bios.regionName) BIOS" : settings.localized("Not a boot BIOS"))
                         .font(.caption)
-                        .foregroundStyle(secondaryTextColour)
+                        .ios14ForegroundColor(secondaryTextColour)
                     if bios.valid && !bios.descriptionText.isEmpty {
                         Text(bios.descriptionText)
                             .font(.caption2)
@@ -42,12 +42,12 @@ struct BIOSRow: View {
                 Spacer()
                 if isDefault {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(accentColour)
+                        .ios14ForegroundColor(accentColour)
                 }
             }
         }
         .buttonStyle(.plain)
-        .foregroundStyle(contentTextColour)
+        .ios14ForegroundColor(contentTextColour)
         .opacity(bios.valid ? 1 : 0.65)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(biosControllerLabel(for: bios))
@@ -90,7 +90,7 @@ struct BIOSRow: View {
         } else {
             Image(systemName: "globe")
                 .font(.title3)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
         }
     }
 

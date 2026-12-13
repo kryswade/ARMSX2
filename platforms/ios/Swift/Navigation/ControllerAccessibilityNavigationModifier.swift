@@ -466,7 +466,7 @@ private struct ControllerAccessibilityNavigationModifier: ViewModifier {
                     isActive: registersAutomaticTargets
                 )
             )
-            .background {
+            .ios14Background {
                 if navigationIsActive {
                     ZStack {
                         ControllerAccessibilityScopeProbe(session: session)
@@ -505,7 +505,7 @@ private struct ControllerAccessibilityNavigationModifier: ViewModifier {
                     }
                 }
             }
-            .overlay {
+            .ios14Overlay {
                 if navigationIsActive {
                     ControllerAccessibilityFocusOverlay(
                         session: session,

@@ -96,7 +96,7 @@ struct ReportSheet: View {
                         Text("\(settings.localized("Report size:")) \(size)")
                         Text(settings.localized("Saved in Files > ARMSX2 > Reports."))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .ios14ForegroundColor(Color.secondary)
                     }
                     if copied { Text(settings.localized("Summary copied.")) }
                 } footer: {

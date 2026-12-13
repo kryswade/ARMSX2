@@ -48,7 +48,7 @@ struct GameScreenStatusToastOverlay: View {
         if let message = livePreview?.status?.value ?? fallback.content {
             Text(message)
                 .font(.callout.weight(.semibold))
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(.white)
                 // The same Text remains mounted while its number rolls in the direction of the
                 // adjustment. This avoids repeatedly transitioning an entire toast in and out.
                 .ios15NumericContentTransition(
@@ -92,7 +92,7 @@ struct PerGameLivePreviewExitOverlay: View {
                 systemImage: "gamecontroller.fill"
             )
             .font(.callout.weight(.semibold))
-            .foregroundStyle(textColour)
+            .ios14ForegroundColor(textColour)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .glassSurface(

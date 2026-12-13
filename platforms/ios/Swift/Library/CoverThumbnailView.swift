@@ -41,14 +41,14 @@ struct CoverThumbnailView: View {
                         .font(.caption2)
                         .fontWeight(.bold)
                 }
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
             }
         }
         .frame(width: width, height: height)
         .clipShape(
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         )
-        .task(id: cacheID) {
+        .ios14Task(id: cacheID) {
             await loadThumbnail()
         }
         .accessibilityHidden(true)

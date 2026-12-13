@@ -293,7 +293,7 @@ struct RetroAchievementsSettingsView: View {
             Text(settings.localized(title))
             Spacer(minLength: 16)
             Text(localizeValue ? settings.localized(value) : value)
-                .foregroundStyle(.secondary)
+                .ios14ForegroundColor(Color.secondary)
                 .multilineTextAlignment(.trailing)
         }
     }
