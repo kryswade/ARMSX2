@@ -1,23 +1,54 @@
 workflows:
-  macos-build:
-    name: Build e Test su macOS
+  armsx2-ios14-unsigned:
+    name: ARMSX2 iOS 14 - unsigned diagnostic build
     instance_type: mac_mini_m2
-    max_build_duration: 60
+    max_build_duration: 120
+    environment:
+      xcode: latest
+      vars:
+        IOS_DEPLOYMENT_TARGET: "14.0"
     triggering:
       events:
         - push
-        - pull_request
       branch_patterns:
-        - pattern: 'main'
+        - pattern: ios14-compat
           include: true
+          source: true
     scripts:
-      - name: Verifica ambiente macOS
+      - name: Check toolchain and branch
         script: |
-          sw_vers
-          uname -m
-      - name: Esegui build o test
+          set -eu
+          echo "Branch: ${CM_BRANCH:-unknown}"
+          xcodebuild -version
+          cmake --version
+          ninja --version || true
+          git submodule status | head -30
+      - name: Prepare dependencies
         script: |
-          # Inserisci qui i tuoi comandi, ad esempio:
-          # swift test
-          # oppure flutter test
-          # oppure cargo test
+          set -eu
+          git submodule update --init --recursive
+          brew list ninja >/dev/null 2>&1 || brew install ninja
+          brew list cmake >/dev/null 2>&1 || brew install cmake
+      - name: Build unsigned iOS app and preserve diagnostics
+        script: |
+          set -u
+          mkdir -p "$CM_BUILD_DIR/codemagic-output"
+          cd "$CM_BUILD_DIR/platforms/ios"
+          if [ ! -f scripts/build-ios-ipa.sh ]; then
+            echo "ERROR: platforms/ios/scripts/build-ios-ipa.sh not found. Adapt this step to the iOS build commands in your GitHub Actions workflow." | tee "$CM_BUILD_DIR/codemagic-output/errors.txt"
+            exit 1
+          fi
+          chmod +x scripts/build-ios-ipa.sh
+          set +e
+          bash scripts/build-ios-ipa.sh > "$CM_BUILD_DIR/codemagic-output/build.log" 2>&1
+          result=$?
+          set -e
+          grep -nE '(^|[[:space:]])error:|fatal error:|CMake Error|BUILD FAILED|FAILED:' "$CM_BUILD_DIR/codemagic-output/build.log" > "$CM_BUILD_DIR/codemagic-output/errors.txt" || true
+          tail -n 100 "$CM_BUILD_DIR/codemagic-output/build.log"
+          find "$CM_BUILD_DIR/platforms/ios" -type f \( -name '*.ipa' -o -name '*.app' \) -print > "$CM_BUILD_DIR/codemagic-output/artifact-paths.txt" || true
+          exit "$result"
+    artifacts:
+      - codemagic-output/*.log
+      - codemagic-output/*.txt
+      - platforms/ios/build-ios-xcode/**/*.ipa
+      - platforms/ios/build-ios-xcode/**/*.dSYM
