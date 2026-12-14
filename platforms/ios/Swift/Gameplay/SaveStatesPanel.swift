@@ -295,7 +295,7 @@ struct SaveStatesPanel: View {
             .padding(.vertical, 12)
         }
         // An inset, not an overlay: the focus corridor leaves it out, so the focused row stays clear.
-        .safeAreaInset(edge: .bottom) {
+        .ios14BottomBarInset(spacing: 0) {
             if undo.item != nil {
                 SaveStateUndoToast(undo: undo, settings: settings, hint: undoHint) { undoLast() }
                     .padding(.horizontal, 14)

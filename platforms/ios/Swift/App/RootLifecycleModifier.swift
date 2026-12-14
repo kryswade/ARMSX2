@@ -60,7 +60,9 @@ struct RootLifecycleModifier: ViewModifier {
             scheduleGameplayControllerHelpIfReady()
         }
         .ios14Task {
-            session.startAutomaticGameIfNeeded()
+            await MainActor.run {
+    session.startAutomaticGameIfNeeded()
+}
         }
         .onChangeCompat(of: session.automaticGameStartupPending) { _, pending in
             // Update the destination before releasing the startup music gate;

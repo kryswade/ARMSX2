@@ -163,7 +163,7 @@ struct PadEditorView: View {
             if focused { _ = controllerInput?.requestNavigationSessionEntry(preferLast: false, matchingScopePrefix: "pad.editor.panel") }
         }
         // A sheet's swipe-down would skip the question Cancel asks.
-        .interactiveDismissDisabled(editor.isDirty)
+        .ios14InteractiveDismissDisabled(editor.isDirty)
         .onChangeCompat(of: preferences.snap, initial: true) { editor.snapEnabled = preferences.snap }
         .onChangeCompat(of: preferences.mirror, initial: true) { editor.mirrorEnabled = preferences.mirror }
         .preferredColorScheme(.dark)

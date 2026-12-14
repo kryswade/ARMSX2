@@ -127,9 +127,7 @@ struct PerGameSettingsPanel: View {
                     saveCancelFooter(compact: layout.usesSplitView)
                 }
             // Inside the reader, so a keyboard cannot flip the layout picked above.
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                Color.clear.frame(height: keyboardOverlap)
-            }
+            .ios14SafeAreaBottomSpacing(keyboardOverlap)
             // Portrait and landscape are different focus graphs, so a rotation rebuilds the probes
             // and the navigation scope at once and Cross cannot activate a control from the old tree.
             .id(layout)
@@ -268,7 +266,7 @@ struct PerGameSettingsPanel: View {
         .onDisappear {
             livePreview.panelDisappeared()
         }
-        .interactiveDismissDisabled(draft.hasPendingChanges)
+        .ios14InteractiveDismissDisabled(draft.hasPendingChanges)
         .fullScreenCover(isPresented: $showPadLayoutEditor) {
             PadEditorView(context: perGamePadLayoutEditorContext, backdrop: .cover(game.coverURL)) { showPadLayoutEditor = false }
                 .appStatusBarHidden()

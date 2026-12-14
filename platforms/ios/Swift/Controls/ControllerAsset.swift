@@ -187,7 +187,7 @@ enum ControllerAsset {
             ) else {
                 continue
             }
-            let prepared = source.preparingForDisplay() ?? source
+            let prepared = source.ios14PreparingForDisplay()
             imageCache.images.setObject(
                 prepared,
                 forKey: descriptorImageCacheKey(

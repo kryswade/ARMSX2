@@ -37,7 +37,7 @@ struct CheatsInstalledSection: View {
                                     controllerFocus(.installed(entry.id))
                                 )
                                 .id(ControllerTarget.installed(entry.id))
-                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                .ios14SwipeActions(allowsFullSwipe: false) {
                                     if !entry.isLegacy && !entry.name.isEmpty {
                                         IOS14RoleButton {
                                             pendingEntryRemoval = entry

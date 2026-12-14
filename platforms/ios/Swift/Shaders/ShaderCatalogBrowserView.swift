@@ -29,7 +29,7 @@ struct ShaderCatalogBrowserView: View {
         List {
             if catalog.isStale, let updated = catalog.lastUpdated {
                 Text(String(format: localized("Last updated %@"),
-                            updated.formatted(.relative(presentation: .named))))
+                            IOS14RelativeDate.string(from: updated)))
                     .font(.caption)
                     .ios14ForegroundColor(Color.secondary)
             }
@@ -117,11 +117,7 @@ struct ShaderCatalogBrowserView: View {
                 }
             }
         }
-        .searchable(
-            text: $searchText,
-            placement: .navigationBarDrawer(displayMode: .always),
-            prompt: localized("Search shaders")
-        )
+        .ios14Searchable(text: $searchText, prompt: localized("Search shaders"))
         .navigationTitle(localized("Download Shaders"))
         .navigationBarTitleDisplayMode(.inline)
         .controllerAccessibilityTargetOrder(controllerTargetOrder)
@@ -141,7 +137,7 @@ struct ShaderCatalogBrowserView: View {
             declaredTargetOrder: controllerTargetOrder
         )
         .ios14Task { await catalog.load() }
-        .refreshable { await catalog.load(force: true) }
+        .ios14Refreshable { await catalog.load(force: true) }
         .onDisappear {
             catalog.cancelPresentationWork()
             downloadAllTask?.cancel()
@@ -177,7 +173,7 @@ struct ShaderCatalogBrowserView: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.name).font(.body)
-                Text(Int64(entry.zip.bytes).formatted(.byteCount(style: .file)))
+                Text(IOS14ByteCount.string(from: Int64(entry.zip.bytes)))
                     .font(.caption).ios14ForegroundColor(Color.secondary)
                 if let failure = installer.errors[entry.id] {
                     Text(localized(failure)).font(.caption2).ios14ForegroundColor(Color.orange)

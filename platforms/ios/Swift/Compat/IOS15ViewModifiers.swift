@@ -308,11 +308,24 @@ extension View {
 }
 
 
+enum IOS14ControlSize {
+    case small
+    case regular
+    case large
+}
+
 extension View {
     @ViewBuilder
-    func ios14ControlSize(_ size: ControlSize) -> some View {
+    func ios14ControlSize(_ size: IOS14ControlSize) -> some View {
         if #available(iOS 15.0, *) {
-            self.controlSize(size)
+            switch size {
+            case .small:
+                self.controlSize(.small)
+            case .regular:
+                self.controlSize(.regular)
+            case .large:
+                self.controlSize(.large)
+            }
         } else {
             self
         }

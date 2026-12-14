@@ -68,7 +68,7 @@ struct TextureCatalogCard: View {
     }
 
     private func counts(_ packs: Int, _ creators: Int) -> String {
-        String(format: settings.localized("%@ packs · %@ creators"), packs.formatted(), creators.formatted())
+        String(format: settings.localized("%@ packs · %@ creators"), packs.ios14Formatted(), creators.ios14Formatted())
     }
 
     private func strip(_ packs: [TextureCatalogPack]) -> some View {

@@ -376,12 +376,9 @@ struct MenuTabView: View {
                             }
                             // Keep the page-owned Games/BIOS title in the same
                             // content coordinate space as Settings.
-                            .safeAreaInset(edge: .top) {
-                                Color.clear.frame(
-                                    height:
-                                        usesPageOwnedLibraryLargeTitle ? 6 : 0
-                                )
-                            }
+                            .ios14SafeAreaTopSpacing(
+                                usesPageOwnedLibraryLargeTitle ? 6 : 0
+                            )
                             .navigationTitle(
                                 settings.localized(
                                     usesPageOwnedLibraryLargeTitle
@@ -472,7 +469,7 @@ struct MenuTabView: View {
                     for: .scrollContent
                 )
                 .environment(\.menuTabBarContentMargin, settingsTabBarContentMargin)
-                .safeAreaInset(edge: .bottom, spacing: tabBarContentSpacing) {
+                .ios14BottomBarInset(spacing: tabBarContentSpacing) {
                     ControllerFocusedMenuTabBar(
                         selection: tabSelection,
                         focusState: controllerTabFocusState,

@@ -416,10 +416,10 @@ private struct RetroAchievementsLoginSheet: View {
             Form {
                 Section {
                     TextField(settings.localized("Username"), text: $username)
-                        .textInputAutocapitalization(.never)
+                        .ios14TextInputAutocapitalizationNever()
                         .autocorrectionDisabled()
                         .textContentType(.username)
-                        .submitLabel(.next)
+                        .ios14SubmitLabel(.next)
                         .controllerAccessibilityActionTarget(
                             id: "achievements.login.username",
                             label: settings.localized("Username")
@@ -427,8 +427,8 @@ private struct RetroAchievementsLoginSheet: View {
 
                     SecureField(settings.localized("Password"), text: $password)
                         .textContentType(.password)
-                        .submitLabel(.go)
-                        .onSubmit {
+                        .ios14SubmitLabel(.go)
+                        .ios14OnSubmit {
                             if canSubmit {
                                 onLogin(username, password)
                             }
@@ -499,7 +499,7 @@ private struct RetroAchievementsLoginSheet: View {
             .presentationBackgroundCompat(.clear)
             .appStatusBarHidden()
         }
-        .interactiveDismissDisabled(loggingIn)
+        .ios14InteractiveDismissDisabled(loggingIn)
         .ios15PresentationDetents([.medium])
     }
 }

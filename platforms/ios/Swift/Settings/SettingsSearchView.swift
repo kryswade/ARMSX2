@@ -36,8 +36,8 @@ struct SettingsSearchField: View {
                         .foregroundColor(textColour.opacity(SettingsCardBackground.quietText))
                 )
                 .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .submitLabel(.search)
+                .ios14TextInputAutocapitalizationNever()
+                .ios14SubmitLabel(.search)
             }
             if !query.isEmpty {
                 Button {

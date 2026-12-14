@@ -58,7 +58,7 @@ struct DiagnosticsView: View {
     private func sessionLabel(_ row: SessionRow) -> some View {
         let name = row.isNow ? "Now" : (row.title.isEmpty ? "Menu" : row.title)
         let ending = row.isNow ? "Running" : (row.ending?.label ?? "Unknown")
-        let detail = [row.started?.formatted(date: .abbreviated, time: .shortened),
+        let detail = [row.started.map { IOS14DateTimeFormat.string(from: $0) },
                       pending.contains(row.id) ? nil : settings.localized(ending)]
         return HStack {
             VStack(alignment: .leading) {

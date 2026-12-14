@@ -175,54 +175,56 @@ struct CheatsPatchesManagerView: View {
                     }
                 }
             }
-            .confirmationDialog(
-                removalTitle,
-                isPresented: Binding(
-                    get: {
-                        pendingRemoval != nil
-                            && controllerInput?.hasConnectedController != true
-                    },
-                    set: { presented in
-                        if !presented,
-                           controllerInput?.hasConnectedController != true {
-                            pendingRemoval = nil
-                        }
-                    }
-                ),
-                titleVisibility: .visible
-            ) {
-                Button(removalActionTitle) { performPendingRemoval() }
-                Button(settings.localized("Cancel"), role: .cancel) { pendingRemoval = nil }
-            } message: {
-                Text(removalMessage)
-            }
-            .confirmationDialog(
-                settings.localized("Remove this entry?"),
-                isPresented: Binding(
-                    get: {
-                        pendingEntryRemoval != nil
-                            && controllerInput?.hasConnectedController != true
-                    },
-                    set: { presented in
-                        if !presented,
-                           controllerInput?.hasConnectedController != true {
-                            pendingEntryRemoval = nil
-                        }
-                    }
-                ),
-                titleVisibility: .visible
-            ) {
-                Button(settings.localized("Remove Entry"), role: .destructive) {
-                    if let entry = pendingEntryRemoval {
-                        store.removeEntry(entry)
-                    }
-                    pendingEntryRemoval = nil
-                }
-                Button(settings.localized("Cancel"), role: .cancel) { pendingEntryRemoval = nil }
-            } message: {
-                Text(settings.localized("This removes only this entry from its file. All other entries are kept."))
-            }
-            .accessibilityHidden(controllerConfirmationActive)
+        .ios14RemovalConfirmation(
+        title: removalTitle,
+        message: removalMessage,
+        actionTitle: removalActionTitle,
+        cancelTitle: settings.localized("Cancel"),
+        isPresented: Binding(
+        get: {
+        pendingRemoval != nil
+        && controllerInput?.hasConnectedController != true
+        },
+        set: { presented in
+        if !presented,
+        controllerInput?.hasConnectedController != true {
+        pendingRemoval = nil
+        }
+        }
+        ),
+        destructive: false,
+        onConfirm: { performPendingRemoval() },
+        onCancel: { pendingRemoval = nil }
+        )
+        .ios14RemovalConfirmation(
+        title: settings.localized("Remove this entry?"),
+        message: settings.localized(
+        "This removes only this entry from its file. All other entries are kept."
+        ),
+        actionTitle: settings.localized("Remove Entry"),
+        cancelTitle: settings.localized("Cancel"),
+        isPresented: Binding(
+        get: {
+        pendingEntryRemoval != nil
+        && controllerInput?.hasConnectedController != true
+        },
+        set: { presented in
+        if !presented,
+        controllerInput?.hasConnectedController != true {
+        pendingEntryRemoval = nil
+        }
+        }
+        ),
+        destructive: true,
+        onConfirm: {
+        if let entry = pendingEntryRemoval {
+        store.removeEntry(entry)
+        }
+        pendingEntryRemoval = nil
+        },
+        onCancel: { pendingEntryRemoval = nil }
+        )
+        .accessibilityHidden(controllerConfirmationActive)
         }
         .background(Color.clear)
         .glassSurface(clear: false, cornerRadius: 26)

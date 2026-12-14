@@ -124,7 +124,7 @@ struct ReportSheet: View {
                 }
             }
         }
-        .interactiveDismissDisabled(working)
+        .ios14InteractiveDismissDisabled(working)
         .ios15PresentationDetents([.medium, .large])
         .sheet(item: $sharing) { ActivityShareSheet(activityItems: [$0.url]) }
         .fullScreenCover(item: $keyboardField) { field in

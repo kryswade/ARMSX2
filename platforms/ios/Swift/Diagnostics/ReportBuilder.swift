@@ -214,7 +214,7 @@ enum ReportBuilder {
     }
 
     private static func started(_ id: String, _ documents: URL) -> String {
-        SessionStore.startedDate(of: id, documents: documents).map { $0.formatted(.iso8601) } ?? id
+        SessionStore.startedDate(of: id, documents: documents).map { IOS14ISO8601.string(from: $0) } ?? id
     }
 
     // A settings INI is a few KiB; anything that is not a small regular file reads as absent.

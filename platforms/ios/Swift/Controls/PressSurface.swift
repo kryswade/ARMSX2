@@ -82,7 +82,7 @@ enum ARMSX2VirtualPadMaskImageCache {
         }
 
         // preparingForDisplay decodes/prepares the bitmap outside the first real press path when prewarmed.
-        let prepared = image.preparingForDisplay() ?? image
+        let prepared = image.ios14PreparingForDisplay()
         cachedImages[cacheKey] = prepared
         return prepared
     }

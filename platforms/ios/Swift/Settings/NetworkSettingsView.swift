@@ -76,12 +76,12 @@ struct NetworkSettingsView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             TextField(settings.localized("Hostname"), text: hostBinding(host).url)
-                                .textInputAutocapitalization(.never)
+                                .ios14TextInputAutocapitalizationNever()
                                 .autocorrectionDisabled()
                             Toggle("", isOn: hostBinding(host).enabled).labelsHidden()
                         }
                         TextField("0.0.0.0", text: hostBinding(host).address)
-                            .textInputAutocapitalization(.never)
+                            .ios14TextInputAutocapitalizationNever()
                             .autocorrectionDisabled()
                             .keyboardType(.numbersAndPunctuation)
                             .font(.caption)
@@ -128,7 +128,7 @@ struct NetworkSettingsView: View {
             Spacer()
             TextField("0.0.0.0", text: value)
                 .multilineTextAlignment(.trailing)
-                .textInputAutocapitalization(.never)
+                .ios14TextInputAutocapitalizationNever()
                 .autocorrectionDisabled()
                 .keyboardType(.numbersAndPunctuation)
                 .ios14ForegroundColor(Color.secondary)

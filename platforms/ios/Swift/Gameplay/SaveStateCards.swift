@@ -53,8 +53,8 @@ struct SaveStateRenameCard: View {
                 TextField(placeholder, text: $text)
                     .font(.callout)
                     .ios14ForegroundColor(OverlayTheme.textPrimary)
-                    .submitLabel(.done)
-                    .onSubmit(onConfirm)
+                    .ios14SubmitLabel(.done)
+                    .ios14OnSubmit(onConfirm)
                     .onChangeCompat(of: text) { _, value in
                         if value.count > SaveStateSlot.nameLimit {
                             text = String(value.prefix(SaveStateSlot.nameLimit))

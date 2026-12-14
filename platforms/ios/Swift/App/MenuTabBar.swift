@@ -275,7 +275,7 @@ private struct LegacyGlassMenuTabBar: View {
                         ZStack {
                             if selection == index {
                                 Capsule()
-                                    .fill(.ultraThinMaterial)
+                                    .ios14UltraThinMaterial()
                                     .ios14Overlay {
                                         Capsule()
                                             .stroke(
@@ -382,7 +382,7 @@ private struct OriginalLegacyGlassMenuTabBar: View {
                     .ios14Background {
                         if selection == index {
                             Capsule()
-                                .fill(.ultraThinMaterial)
+                                .ios14UltraThinMaterial()
                                 .ios14Overlay {
                                     Capsule()
                                         .fill(accentColour.opacity(0.075))

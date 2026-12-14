@@ -76,7 +76,7 @@ enum SessionStore {
     static func writeSessionJSON(id: String, started: Date = Date(), documents: URL = URL.ios15DocumentsDirectory) {
         guard let folder = url(for: id, documents: documents) else { return }
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let json = "{\"schema\":1,\"started\":\"\(started.formatted(.iso8601))\"}"
+        let json = "{\"schema\":1,\"started\":\"\(IOS14ISO8601.string(from: started))\"}"
         try? Data(json.utf8).write(to: folder.appendingPathComponent("session.json"), options: .atomic)
     }
 
@@ -120,7 +120,7 @@ enum SessionStore {
            let data = try? Data(contentsOf: folder.appendingPathComponent("session.json")),
            let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
            let text = json["started"] as? String,
-           let date = try? Date(text, strategy: .iso8601) { return date }
+           let date = IOS14ISO8601.date(from: text) { return date }
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.timeZone = TimeZone(identifier: "UTC")

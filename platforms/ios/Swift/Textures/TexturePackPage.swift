@@ -280,7 +280,7 @@ struct TexturePackPage: View {
 
     private var sizeLine: String {
         TextureCatalog.sizeText(pack.bytes)
-            + (pack.fileCount.map { " · " + String(format: settings.localized("%@ files"), $0.formatted()) } ?? "")
+            + (pack.fileCount.map { " · " + String(format: settings.localized("%@ files"), $0.ios14Formatted()) } ?? "")
     }
 
     private func host(_ url: URL) -> String {

@@ -188,7 +188,7 @@ enum EndingParser {
         if segment.tailDead && rendered { return .freeze }
         if !rendered && facts.lastT - segment.startT < EndingThresholds.stuckBootSeconds { return .leftBoot }
         if !rendered && (segment.tailDead || segment.tail.isEmpty) { return .stuckBoot }
-        if let last = segment.last, last.state == 3 || last.ios14Background { return .endedPaused }
+        if let last = segment.last, last.state == 3 || last.background { return .endedPaused }
         if segment.backgrounded { return .endedPaused }
         return .killedRunning
     }

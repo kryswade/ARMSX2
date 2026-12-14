@@ -386,7 +386,7 @@ struct GameListView: View {
             .accentColor(accentColour)
             .alert(settings.localized("Cover Source"), isPresented: $controller.showCoverTemplateEditor) {
                 TextField("https://.../${serial}.jpg", text: $controller.coverTemplateDraft)
-                    .textInputAutocapitalization(.never)
+                    .ios14TextInputAutocapitalizationNever()
                     .autocorrectionDisabled()
                 Button(settings.localized("Cancel"), role: .cancel) {}
                 Button(settings.localized("Save")) {

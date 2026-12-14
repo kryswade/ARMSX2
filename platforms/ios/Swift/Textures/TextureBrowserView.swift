@@ -63,11 +63,7 @@ struct TextureBrowserView: View {
             .frame(minWidth: 0, maxWidth: .infinity)
             .ios15OnGeometryChange(for: CGFloat.self) { $0.size.width - 32 } action: { width = $0 }
             // Automatic in controller mode, where the Search Packs row stands in for it.
-            .searchable(
-                text: $query,
-                placement: .navigationBarDrawer(displayMode: usesController ? .automatic : .always),
-                prompt: Text(settings.localized("Search packs…"))
-            )
+            .ios14Searchable(text: $query, prompt: settings.localized("Search packs…"), alwaysVisible: !usesController)
             .navigationTitle(settings.localized("Download Texture Packs"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -93,7 +89,7 @@ struct TextureBrowserView: View {
             declaredTargetOrder: headerTargets(inCreator: shown.group != nil, toolbar: true) + shown.items.map(\.id)
         )
         // Closing mid-install would hide the only place that shows the install and can cancel it.
-        .interactiveDismissDisabled(model.active != nil)
+        .ios14InteractiveDismissDisabled(model.active != nil)
         .modifier(PageSizedOnPad())
         .sheet(item: $openPack) { pack in
             TexturePackPage(pack: pack, model: model, controllerInput: controllerInput)
@@ -181,8 +177,8 @@ struct TextureBrowserView: View {
     }
 
     private var counts: String {
-        String(format: settings.localized("%@ packs · %@ creators"), (model.packs?.count ?? 0).formatted(),
-               model.creatorCount.formatted())
+        String(format: settings.localized("%@ packs · %@ creators"), (model.packs?.count ?? 0).ios14Formatted(),
+               model.creatorCount.ios14Formatted())
             + " · " + settings.localized("Links from the Texture Packs Archive by Sad Origami")
     }
 
@@ -348,7 +344,7 @@ struct TextureBrowserView: View {
     }
 
     private func packCount(_ count: Int) -> String {
-        count == 1 ? settings.localized("1 pack") : String(format: settings.localized("%@ packs"), count.formatted())
+        count == 1 ? settings.localized("1 pack") : String(format: settings.localized("%@ packs"), count.ios14Formatted())
     }
 
     private func title(_ sort: TextureSort) -> String {

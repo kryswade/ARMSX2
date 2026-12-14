@@ -105,7 +105,7 @@ struct CheatsSourceURLsSection: View {
     ) -> some View {
         HStack(spacing: 8) {
             IOS15MultilineTextField(placeholder, text: text)
-                .textInputAutocapitalization(.never)
+                .ios14TextInputAutocapitalizationNever()
                 .autocorrectionDisabled()
                 .font(.caption.monospaced())
                 .accessibilityLabel(label)

@@ -74,7 +74,7 @@ struct ShaderPresetBrowserView: View {
                         controllerDeleteButton(name: child.name, url: url)
                     }
                 }
-                .swipeActions(edge: .trailing) {
+                .ios14SwipeActions() {
                     deleteAction(child.name, folder == nil ? ShaderPresetLibrary.deletableURL(for: child) : nil)
                 }
             }
@@ -99,7 +99,7 @@ struct ShaderPresetBrowserView: View {
                         controllerDeleteButton(name: preset.name, url: url)
                     }
                 }
-                .swipeActions(edge: .trailing) {
+                .ios14SwipeActions() {
                     deleteAction(preset.name, ShaderPresetLibrary.deletableURL(for: preset))
                 }
             }
@@ -135,11 +135,7 @@ struct ShaderPresetBrowserView: View {
                 )
             }
         }
-        .searchable(
-            text: $searchText,
-            placement: .navigationBarDrawer(displayMode: .always),
-            prompt: localized("Search this folder")
-        )
+        .ios14Searchable(text: $searchText, prompt: localized("Search this folder"))
         .controllerPrompt(
             String(format: localized("Delete %@?"), pendingDelete?.name ?? ""),
             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),

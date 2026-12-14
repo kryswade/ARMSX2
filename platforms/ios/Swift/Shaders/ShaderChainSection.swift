@@ -410,7 +410,7 @@ struct ShaderChainSection: View {
 
     private var basePackLabel: some View {
         Label {
-            Text(localized("RetroArch Slang Shaders") + " (" + ShaderPackImporter.basePackBytes.formatted(.byteCount(style: .file)) + ")")
+            Text(localized("RetroArch Slang Shaders") + " (" + IOS14ByteCount.string(from: ShaderPackImporter.basePackBytes) + ")")
         } icon: {
             Image(systemName: ShaderPresetLibrary.hasBasePack ? "checkmark.circle" : "arrow.down.circle")
         }

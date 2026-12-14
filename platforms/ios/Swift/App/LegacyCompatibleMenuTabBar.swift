@@ -141,7 +141,9 @@ final class LegacyCompatibleMenuTabBar: UITabBar {
                uniqueSemanticControls.count == expectedCount {
                 if controllerNavigationEnabled {
                     for control in semanticControls {
-                        control.focusEffect = nil
+                        if #available(iOS 15.0, *) {
+                            control.focusEffect = nil
+                        }
                     }
                 }
                 return semanticControls
@@ -183,7 +185,9 @@ final class LegacyCompatibleMenuTabBar: UITabBar {
             : sortedControls
         if controllerNavigationEnabled {
             for control in resolvedControls {
-                control.focusEffect = nil
+                if #available(iOS 15.0, *) {
+                    control.focusEffect = nil
+                }
             }
         }
         return resolvedControls

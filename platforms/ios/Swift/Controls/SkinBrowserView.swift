@@ -96,14 +96,7 @@ struct SkinBrowserView: View {
         // Pinned to the drawer, since iOS 26 otherwise puts it at the bottom under our tab bar.
         // Always for touch, so it needs no pull down; automatic in controller mode, where the
         // Search skins row replaces it and a pad can't pull it down.
-        .searchable(
-            text: $searchText,
-            placement: .navigationBarDrawer(
-                displayMode: controllerInput?.isControllerNavigationEnabled == true
-                    ? .automatic : .always
-            ),
-            prompt: Text(settings.localized("Search skins"))
-        )
+        .ios14Searchable(text: $searchText, prompt: settings.localized("Search skins"), alwaysVisible: controllerInput?.isControllerNavigationEnabled != true)
         .navigationTitle(settings.localized("Skins"))
         .navigationBarTitleDisplayMode(.inline)
         .controllerAccessibilityTargetOrder(
@@ -111,7 +104,7 @@ struct SkinBrowserView: View {
             links: controllerColumns.links
         )
         .ios14Task { await catalog.fetch() }
-        .refreshable { await catalog.fetch(force: true) }
+        .ios14Refreshable { await catalog.fetch(force: true) }
         .controllerPrompt(
             settings.localized("Skin Install"),
             isPresented: isDetailAlertPresented,
@@ -170,7 +163,7 @@ struct SkinBrowserView: View {
         let locale = settings.appLanguage == .system
             ? Locale.autoupdatingCurrent
             : Locale(identifier: settings.appLanguage.bcp47Code)
-        let relative: String = updated.formatted(.relative(presentation: .named).locale(locale))
+        let relative: String = IOS14RelativeDate.string(from: updated, locale: locale)
         return String(format: settings.localized("Last updated %@"), relative)
     }
 
@@ -271,7 +264,7 @@ struct SkinBrowserView: View {
             parts.append(author)
         }
         if let size = skin.sizeBytes, size > 0 {
-            parts.append(Int64(size).formatted(.byteCount(style: .file)))
+            parts.append(IOS14ByteCount.string(from: Int64(size)))
         }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
@@ -403,7 +396,7 @@ struct SkinBrowserView: View {
                 }
             }
         }
-        .swipeActions(edge: .trailing) {
+        .ios14SwipeActions() {
             if isInstalled {
                 IOS14RoleButton {
                     skinPendingRemoval = skin

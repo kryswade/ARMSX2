@@ -124,7 +124,7 @@ struct NumberRow: View {
     @State private var isTyping = false
     @State private var draft = ""
     @State private var seededDraft = ""
-    @FocusState private var fieldFocused: Bool
+    @State private var fieldFocused = false
 
     /// What a settings screen writes. The row is named by its setting and nothing else, because
     /// anything descriptive here would be a second opinion about a setting that already has one.
@@ -371,11 +371,23 @@ struct NumberRow: View {
     @ViewBuilder
     private var readout: some View {
         if isTyping {
-            TextField("", text: $draft)
-                .focused($fieldFocused)
-                .keyboardType(keyboardType)
-                .submitLabel(.done)
-                .onSubmit { commitAndDismissKeyboard() }
+            Group {
+    if #available(iOS 15.0, *) {
+        IOS15FocusedNumberField(
+            text: $draft,
+            isFocused: $fieldFocused,
+            keyboardType: keyboardType,
+            onSubmit: commitAndDismissKeyboard
+        )
+    } else {
+        IOS14NumberTextField(
+            text: $draft,
+            isFocused: $fieldFocused,
+            keyboardType: keyboardType,
+            onSubmit: commitAndDismissKeyboard
+        )
+    }
+}
                 .multilineTextAlignment(.trailing)
                 .textFieldStyle(.plain)
                 .font(rowStyle.valueFont)

@@ -51,7 +51,7 @@ struct MemoryCardSettingsView: View {
 
             SettingsGroup("Create Memory Card") {
                 TextField(settings.localized("Card name"), text: $newCardName)
-                    .textInputAutocapitalization(.never)
+                    .ios14TextInputAutocapitalizationNever()
                     .autocorrectionDisabled()
 
                 SettingsToggle("Folder Memory Card", id: "settings.memory-cards.folder", isOn: $createFolderCard,

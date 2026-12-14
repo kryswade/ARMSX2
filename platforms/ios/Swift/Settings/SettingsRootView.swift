@@ -212,9 +212,7 @@ struct SettingsRootView: View {
             for: .navigationBar
         )
         .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .top) {
-            Color.clear.frame(height: 6)
-        }
+        .ios14SafeAreaTopSpacing(6)
         } detail: { pane in
             presentedSettingsDetail(for: pane)
                 // The safe area spacer already clears the tab bar.
@@ -438,12 +436,7 @@ struct SettingsRootView: View {
         SettingsDestination(pane: pane)
             // One inset for every page instead of a spacer in each; the nested scroll view
             // reads it, so the last row settles above the tab bar.
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                Color.clear
-                    .frame(height: tabBarContentMargin)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
+            .ios14SafeAreaBottomSpacing(tabBarContentMargin)
             .settingsPageSurface()
             .environment(\.openSettingsPane, openPane)
     }

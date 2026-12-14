@@ -69,26 +69,36 @@ struct NumberFormat {
     /// Digits only: what the keyboard edits and the unit template takes. Normally exactly
     /// `decimals` decimals so readouts stay aligned; compact formats keep only meaningful ones.
     func digits(_ value: Double, locale: Locale) -> String {
-        if trimsTrailingZeros {
-            return (value * scale).formatted(
-                .number
+        if #available(iOS 15.0, *) {
+            if trimsTrailingZeros {
+                return (value * scale).formatted(
+                    .number
                     .precision(.fractionLength(0...decimals))
                     .rounded(rule: .toNearestOrAwayFromZero)
                     .sign(strategy: showsSign ? .always(includingZero: false) : .automatic)
                     .grouping(.never)
                     .locale(locale)
-            )
-        }
-        return (value * scale).formatted(
-            .number
+                )
+            }
+
+            return (value * scale).formatted(
+                .number
                 .precision(.fractionLength(decimals))
                 .rounded(rule: .toNearestOrAwayFromZero)
                 .sign(strategy: showsSign ? .always(includingZero: false) : .automatic)
                 .grouping(.never)
                 .locale(locale)
+            )
+        }
+
+        return IOS14DecimalFormat.string(
+            value: value * scale,
+            decimals: decimals,
+            trimsTrailingZeros: trimsTrailingZeros,
+            showsSign: showsSign,
+            locale: locale
         )
     }
-
     @MainActor
     func text(_ value: Double, settings: SettingsStore) -> String {
         if let literal { return literal }
