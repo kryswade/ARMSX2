@@ -280,7 +280,7 @@ struct ShaderChainSection: View {
             ForEach(importer.errors.sorted { $0.key < $1.key }, id: \.key) { entry in
                 Text(localized(entry.value))
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .ios14ForegroundColor(Color.orange)
             }
 
             if showsClearPresetAction, !presetRef.isEmpty {
@@ -297,7 +297,7 @@ struct ShaderChainSection: View {
                 ) {
                     selectPreset("")
                 }
-                .foregroundStyle(.red)
+                .ios14ForegroundColor(Color.red)
             }
         }
     }
@@ -354,7 +354,7 @@ struct ShaderChainSection: View {
             if let failure = params.errorText {
                 Text(localized(failure))
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .ios14ForegroundColor(Color.orange)
             }
         }
     }
@@ -422,17 +422,17 @@ struct ShaderChainSection: View {
         case .needsBasePack:
             Text(localized("It needs RetroArch Slang Shaders."))
                 .font(.caption)
-                .foregroundStyle(.orange)
+                .ios14ForegroundColor(Color.orange)
             Button(action: getBasePack) { basePackLabel }
                 .disabled(importer.isBusy)
         case .missing(let file):
             Text(String(format: localized("It can't load because %@ is missing or broken."), file))
                 .font(.caption)
-                .foregroundStyle(.orange)
+                .ios14ForegroundColor(Color.orange)
         case .needsReimport:
             Text(localized("It needs its shader pack installed again."))
                 .font(.caption)
-                .foregroundStyle(.orange)
+                .ios14ForegroundColor(Color.orange)
         }
     }
 

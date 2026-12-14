@@ -73,9 +73,18 @@ struct TexturePackCover: View {
         .padding(6)
         .frame(width: width, height: height)
         .background(
-            LinearGradient(colors: [Color(.tertiarySystemFill), Color(.secondarySystemGroupedBackground)],
-                           startPoint: .top, endPoint: .bottom),
-            in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        .fill(
+            LinearGradient(
+                colors: [
+                    Color(.tertiarySystemFill),
+                    Color(.secondarySystemGroupedBackground)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        )
+)
     }
 }
 
@@ -98,7 +107,7 @@ struct CreatorAvatar: View {
             Color.creator(name)
             Text(verbatim: String(TextureCatalog.initials(name.isEmpty ? "?" : name).prefix(letters)))
                 .font(.system(size: size * (letters == 1 ? 0.5 : 0.36), weight: .bold))
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
             if let avatar {
                 AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
             }

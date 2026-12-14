@@ -13,20 +13,28 @@ struct PaletteGradientField: View {
     let curvature: Double
 
     var body: some View {
-        if abs(curvature) < 0.001 {
-            LinearGradient(
-                colors: colors,
-                startPoint: startPoint,
-                endPoint: endPoint
-            )
-        } else {
-            Canvas(opaque: false, colorMode: .linear) { context, size in
-                drawCurvedGradient(context: &context, size: size)
-            }
+        if #available(iOS 15.0, *) {
+    if abs(curvature) < 0.001 {
+        LinearGradient(
+            colors: colors,
+            startPoint: startPoint,
+            endPoint: endPoint
+        )
+    } else {
+        Canvas(opaque: false, colorMode: .linear) { context, size in
+            drawCurvedGradient(context: &context, size: size)
         }
     }
+} else {
+    LinearGradient(
+        colors: colors,
+        startPoint: startPoint,
+        endPoint: endPoint
+    )
+}
 
-    private func drawCurvedGradient(
+    @available(iOS 15.0, *)
+private func drawCurvedGradient(
         context: inout GraphicsContext,
         size: CGSize
     ) {

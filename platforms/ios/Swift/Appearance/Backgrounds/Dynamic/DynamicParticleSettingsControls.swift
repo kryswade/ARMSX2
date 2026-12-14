@@ -445,7 +445,7 @@ struct DynamicParticleSettingsControls: View {
         } label: {
             Text(SettingsStore.shared.localized(title))
                 .font(.headline)
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
         }
         .dynamicSettingsCard()
     }

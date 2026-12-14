@@ -55,7 +55,7 @@ struct ExternalGameDisplayView: View {
             } else {
                 Text(settings.localized("Please select a game"))
                     .font(.title2)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .ios14ForegroundColor(Color.white.opacity(0.75))
             }
         }
         .ignoresSafeArea()

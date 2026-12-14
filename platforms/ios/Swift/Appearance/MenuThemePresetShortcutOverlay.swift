@@ -82,14 +82,14 @@ struct MenuThemePresetShortcutOverlay: View {
                 HStack(spacing: 12) {
                     Image(systemName: "paintpalette.fill")
                         .font(.title2)
-                        .foregroundStyle(.white)
+                        .ios14ForegroundColor(Color.white)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(settings.localized("Theme Preset"))
                             .font(.caption2.weight(.medium))
-                            .foregroundStyle(.white.opacity(0.8))
+                            .ios14ForegroundColor(Color.white.opacity(0.8))
                         Text(settings.localized(presentation.title))
                             .font(.headline)
-                            .foregroundStyle(.white)
+                            .ios14ForegroundColor(Color.white)
                             .lineLimit(2)
                             .id(presentation.title)
                             .transition(.opacity.combined(with: .offset(
@@ -98,7 +98,7 @@ struct MenuThemePresetShortcutOverlay: View {
                     }
                     Image(systemName: presentation.step > 0 ? "chevron.right" : "chevron.left")
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.white.opacity(0.8))
+                        .ios14ForegroundColor(Color.white.opacity(0.8))
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 12)

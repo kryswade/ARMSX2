@@ -59,7 +59,7 @@ struct PadEditorPieces: View {
         return Text(verbatim: "W \(Int((p.scaleX * 100).rounded()))% · H \(Int((p.scaleY * 100).rounded()))%")
             .font(.caption)
             .monospacedDigit()
-            .foregroundStyle(OverlayTheme.textPrimary)
+            .ios14ForegroundColor(OverlayTheme.textPrimary)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(OverlayFrostBackground().clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)))
@@ -267,7 +267,7 @@ struct PadEditorMarks: View {
                     .ios14Overlay(alignment: id == "lstick" ? .topLeading : .topTrailing) {
                         Text(SettingsStore.shared.localized(labels[id] ?? id))
                             .font(.caption)
-                            .foregroundStyle(OverlayTheme.textSecondary)
+                            .ios14ForegroundColor(OverlayTheme.textSecondary)
                             .padding(8)
                     }
                     .frame(width: zone.width, height: zone.height)
@@ -328,7 +328,7 @@ struct PadEditorPreview<Content: View>: View {
             .ios14Overlay(alignment: .top) {
                 Text(String(format: SettingsStore.shared.localized("%@ preview"), slot.title))
                     .font(.caption)
-                    .foregroundStyle(OverlayTheme.textPrimary)
+                    .ios14ForegroundColor(OverlayTheme.textPrimary)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(OverlayFrostBackground().clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)))
@@ -362,7 +362,7 @@ struct PadEditorGameArea: View {
                     .ios14Overlay(alignment: .topLeading) {
                         Text(SettingsStore.shared.localized("Game area"))
                             .font(.caption)
-                            .foregroundStyle(OverlayTheme.textSecondary)
+                            .ios14ForegroundColor(OverlayTheme.textSecondary)
                             .padding(8)
                             .padding(.top, labelTop)
                     }

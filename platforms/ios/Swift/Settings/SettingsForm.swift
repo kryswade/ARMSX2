@@ -99,7 +99,7 @@ struct SettingsNote: View {
     var body: some View {
         Text(SettingsStore.shared.localized(text))
             .font(.footnote)
-            .foregroundStyle(warning ? AnyShapeStyle(Color.orange) : AnyShapeStyle(.primary))
+            .ios14ForegroundColor(warning ? Color.orange : Color.primary)
             .opacity(warning ? 1 : SettingsCardBackground.quietText)
             .fixedSize(horizontal: false, vertical: true)
             .settingsRowBackground(isPlain: !warning)

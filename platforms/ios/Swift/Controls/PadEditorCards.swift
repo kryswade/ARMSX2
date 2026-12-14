@@ -13,10 +13,7 @@ struct PadEditorSurface: ViewModifier {
         content
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .tint(accent)
-            .background(
-                LinearGradient(colors: [OverlayTheme.shellGradientTop, OverlayTheme.shell], startPoint: .top, endPoint: .bottom),
-                in: shape
-            )
+            .background(shape.fill(LinearGradient(colors: [OverlayTheme.shellGradientTop, OverlayTheme.shell], startPoint: .top, endPoint: .bottom)))
             .overlay(shape.stroke(OverlayTheme.cardTopHighlight, lineWidth: 1))
             .clipShape(shape)
             .shadow(color: .black.opacity(0.28), radius: 22, y: 12)
@@ -141,7 +138,7 @@ struct PadEditorControllerHint: View {
             }
         }
         .font(.subheadline)
-        .foregroundStyle(OverlayTheme.textPrimary)
+        .ios14ForegroundColor(OverlayTheme.textPrimary)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -276,7 +273,7 @@ struct PadEditorLayoutsCard: View {
     private func footer(_ text: String) -> some View {
         Text(text)
             .font(.subheadline)
-            .foregroundStyle(OverlayTheme.textSecondary)
+            .ios14ForegroundColor(OverlayTheme.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -392,13 +389,13 @@ struct PadEditorSaveCard: View {
                 Button(action: onBack) {
                     Text(settings.localized("Back")).font(.body).foregroundStyle(accent)
                         .padding(.horizontal, 16).frame(height: 44)
-                        .background(accent.opacity(0.16), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .ios14Background(accent.opacity(0.16), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
                 .controllerAccessibilityActionTarget(label: settings.localized("Back"), action: onBack)
                 Button(action: onSave) {
-                    Text(settings.localized("Save Layout")).font(.headline).foregroundStyle(.white)
+                    Text(settings.localized("Save Layout")).font(.headline).ios14ForegroundColor(Color.white)
                         .frame(maxWidth: .infinity).frame(height: 44)
-                        .background(accent, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .ios14Background(accent, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
                 .controllerAccessibilityActionTarget(label: settings.localized("Save Layout"), action: onSave)
                 .disabled(readOnly)
@@ -425,7 +422,7 @@ struct PadEditorSaveCard: View {
     private func footer(_ text: String) -> some View {
         Text(text)
             .font(.subheadline)
-            .foregroundStyle(OverlayTheme.textSecondary)
+            .ios14ForegroundColor(OverlayTheme.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -507,7 +504,7 @@ struct PadEditorBar: View {
 
     private var cancel: some View {
         Button(action: onCancel) {
-            Text(settings.localized("Cancel")).font(.body).foregroundStyle(OverlayTheme.textPrimary)
+            Text(settings.localized("Cancel")).font(.body).ios14ForegroundColor(OverlayTheme.textPrimary)
                 .padding(.horizontal, 16).frame(height: 44).fixedSize().contentShape(Rectangle())
         }
     }
@@ -524,7 +521,7 @@ struct PadEditorBar: View {
 
     private func glyph(_ name: String, label: String, enabled: Bool = true, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: name).font(.body).foregroundStyle(OverlayTheme.textPrimary.opacity(enabled ? 1 : 0.35))
+            Image(systemName: name).font(.body).ios14ForegroundColor(OverlayTheme.textPrimary.opacity(enabled ? 1 : 0.35))
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .disabled(!enabled)
@@ -534,7 +531,7 @@ struct PadEditorBar: View {
     @ViewBuilder private var heading: some View {
         if editor.trying {
             HStack(spacing: 8) {
-                Text(settings.localized("Press buttons to try them.")).font(.subheadline).foregroundStyle(OverlayTheme.textPrimary)
+                Text(settings.localized("Press buttons to try them.")).font(.subheadline).ios14ForegroundColor(OverlayTheme.textPrimary)
                 Button(action: onStopTrying) {
                     Text(settings.localized("Stop Trying")).font(.body).foregroundStyle(accent)
                         .frame(minHeight: 44).contentShape(Rectangle())
@@ -549,10 +546,10 @@ struct PadEditorBar: View {
     private var titleButton: some View {
         Button(action: onTitle) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(title).font(.headline).foregroundStyle(OverlayTheme.textPrimary)
+                Text(title).font(.headline).ios14ForegroundColor(OverlayTheme.textPrimary)
                     .lineLimit(1).truncationMode(.middle)
-                Image(systemName: "chevron.down").font(.caption).foregroundStyle(OverlayTheme.textSecondary)
-                Text(subtitle).font(.subheadline).foregroundStyle(OverlayTheme.textSecondary).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption).ios14ForegroundColor(OverlayTheme.textSecondary)
+                Text(subtitle).font(.subheadline).ios14ForegroundColor(OverlayTheme.textSecondary).lineLimit(1)
             }
             .padding(.horizontal, 8)
             .frame(minHeight: 44)
@@ -564,9 +561,9 @@ struct PadEditorBar: View {
 
     private var done: some View {
         Button(action: onDone) {
-            Text(settings.localized("Done")).font(.headline).foregroundStyle(.white)
+            Text(settings.localized("Done")).font(.headline).ios14ForegroundColor(Color.white)
                 .padding(.horizontal, 16).frame(height: 44).fixedSize()
-                .background(accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .ios14Background(accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         }
     }
 }

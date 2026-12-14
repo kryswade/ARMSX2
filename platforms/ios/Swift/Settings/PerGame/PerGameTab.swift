@@ -79,7 +79,7 @@ struct PerGameNote: View {
     var body: some View {
         Text(SettingsStore.shared.localized(text))
             .font(.caption)
-            .foregroundStyle(warning ? AnyShapeStyle(OverlayTheme.warm) : AnyShapeStyle(.secondary))
+            .ios14ForegroundColor(warning ? OverlayTheme.warm : Color.secondary)
     }
 }
 

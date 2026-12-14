@@ -69,7 +69,7 @@ struct PlayStation4WavesBackground: View {
                         )
                 }
 
-                if settings.showsParticles {
+                if #available(iOS 15.0, *), settings.showsParticles {
                     DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                         drawParticles(
                             context: &context,
@@ -80,7 +80,7 @@ struct PlayStation4WavesBackground: View {
                     }
                 }
 
-                if showsWaves && settings.showsWaves {
+                if #available(iOS 15.0, *), showsWaves && settings.showsWaves {
                     DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                         drawWaves(
                             context: &context,
@@ -110,7 +110,8 @@ struct PlayStation4WavesBackground: View {
     }
 
     // Draws slow background particles colored by the ribbon palette.
-    private func drawParticles(
+    @available(iOS 15.0, *)
+private func drawParticles(
         context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval,
@@ -150,7 +151,8 @@ struct PlayStation4WavesBackground: View {
     }
 
     // Draws the PS4 wave ribbons with a blurred glow and a sharp front stroke.
-    private func drawWaves(
+    @available(iOS 15.0, *)
+private func drawWaves(
         context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval,

@@ -90,7 +90,8 @@ struct FaceButtonsBackground: View {
                 // Keep the full-screen path pass off the main display transaction so
                 // native Game Library scrolling is not serialized behind the animated
                 // wallpaper.
-                DynamicWallpaperCanvas(
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(
                     rendersAsynchronously: true,
                     // The complete face-button layer is rasterized once by its dedicated
                     // render surface. Avoid multiplying it by the wallpaper scale again.
@@ -113,6 +114,7 @@ struct FaceButtonsBackground: View {
                         paletteProgress: paletteProgress
                     )
                 }
+}
 
                 if showsBackdrop {
                     LinearGradient(
@@ -140,7 +142,8 @@ struct FaceButtonsBackground: View {
     }
 
     // Draws soft sine-wave paths that the face symbols appear to weave through.
-    private func drawWeavingLightBands(
+    @available(iOS 15.0, *)
+private func drawWeavingLightBands(
         context: inout GraphicsContext,
         size: CGSize,
         motionTime: TimeInterval,
@@ -195,7 +198,8 @@ struct FaceButtonsBackground: View {
     }
 
     // Draws face-button symbols with falling, weaving, looping, and drifting motion.
-    private func drawFaceButtonField(
+    @available(iOS 15.0, *)
+private func drawFaceButtonField(
         context: inout GraphicsContext,
         size: CGSize,
         motionTime: TimeInterval,

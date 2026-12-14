@@ -58,7 +58,8 @@ private struct DynamicAimCrosshairView: View {
             domain: .touchNavigation,
             paused: !isAnimating
         ) { timeline in
-            Canvas(rendersAsynchronously: true) { context, canvasSize in
+            if #available(iOS 15.0, *) {
+Canvas(rendersAsynchronously: true) { context, canvasSize in
                 let metrics = animationMetrics(at: timeline.date.timeIntervalSinceReferenceDate)
                 var transformed = context
                 transformed.translateBy(
@@ -81,6 +82,35 @@ private struct DynamicAimCrosshairView: View {
                     motion: metrics.motion
                 )
             }
+} else {
+    ZStack {
+        Circle()
+            .stroke(Color.white, lineWidth: 1.5)
+            .frame(
+                width: configuredSize * 0.55,
+                height: configuredSize * 0.55
+            )
+
+        Rectangle()
+            .fill(Color.white)
+            .frame(
+                width: configuredSize * 0.9,
+                height: 1.5
+            )
+
+        Rectangle()
+            .fill(Color.white)
+            .frame(
+                width: 1.5,
+                height: configuredSize * 0.9
+            )
+    }
+    .opacity(min(max(configuredOpacity, 0), 1))
+    .frame(
+        maxWidth: .infinity,
+        maxHeight: .infinity
+    )
+}
         }
         .frame(width: configuredSize * 2.2, height: configuredSize * 2.2)
     }
@@ -266,6 +296,7 @@ private struct DynamicAimCrosshairView: View {
         return result
     }
 
+    @available(iOS 15.0, *)
     private func drawCrosshair(
         in context: inout GraphicsContext,
         radius: CGFloat,
@@ -610,6 +641,7 @@ private struct DynamicAimCrosshairView: View {
         return path
     }
 
+    @available(iOS 15.0, *)
     private func motionTrailDots(
         motion: DynamicThumbstickVector,
         radius: CGFloat,
@@ -652,6 +684,7 @@ private struct DynamicAimCrosshairView: View {
         Path(ellipseIn: CGRect(x: -radius, y: -radius, width: radius * 2, height: radius * 2))
     }
 
+    @available(iOS 15.0, *)
     private func stroke(
         _ path: Path,
         in context: inout GraphicsContext,
@@ -663,6 +696,7 @@ private struct DynamicAimCrosshairView: View {
         context.stroke(path, with: .color(foreground.opacity(0.96 * Double(opacity))), lineWidth: lineWidth)
     }
 
+    @available(iOS 15.0, *)
     private func dot(
         at center: CGPoint,
         radius: CGFloat,
@@ -683,6 +717,7 @@ private struct DynamicAimCrosshairView: View {
         context.fill(Path(ellipseIn: rect), with: .color(foreground.opacity(0.96 * Double(opacity))))
     }
 
+    @available(iOS 15.0, *)
     private func square(
         at center: CGPoint,
         halfSide: CGFloat,
@@ -703,6 +738,7 @@ private struct DynamicAimCrosshairView: View {
         context.fill(Path(rect), with: .color(foreground.opacity(0.96 * Double(opacity))))
     }
 
+    @available(iOS 15.0, *)
     private func fill(
         _ path: Path,
         in context: inout GraphicsContext,

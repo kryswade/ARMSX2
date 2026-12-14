@@ -98,9 +98,9 @@ struct ThemePaletteEditorSliderReadout: View {
                 Spacer()
                 HStack(spacing: 8) {
                     Text(title)
-                        .foregroundStyle(.white.opacity(0.72))
+                        .ios14ForegroundColor(Color.white.opacity(0.72))
                     Text(value)
-                        .foregroundStyle(.white)
+                        .ios14ForegroundColor(Color.white)
                         .monospacedDigit()
                 }
                 .font(.caption.weight(.semibold))

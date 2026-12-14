@@ -597,7 +597,7 @@ struct BackgroundSettingsResetHeader: View {
         HStack {
             Text("Advanced controls")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.white.opacity(0.62))
+                .ios14ForegroundColor(Color.white.opacity(0.62))
             Spacer()
             Button(action: action) {
                 Label("Reset all", systemImage: "arrow.counterclockwise")
@@ -620,7 +620,7 @@ struct DynamicSettingsResetButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
-        .foregroundStyle(.white.opacity(0.7))
+        .ios14ForegroundColor(Color.white.opacity(0.7))
         .accessibilityLabel("Reset \(title)")
     }
 }
@@ -639,7 +639,7 @@ struct BackgroundControlSection<Content: View>: View {
         VStack(alignment: .leading, spacing: 10) {
             Label(SettingsStore.shared.localized(title), systemImage: sectionIcon)
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.white.opacity(0.78))
+                .ios14ForegroundColor(Color.white.opacity(0.78))
             content
         }
         .padding(.vertical, 4)

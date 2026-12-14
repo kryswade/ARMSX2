@@ -216,7 +216,7 @@ struct StopGameConfirmation: View {
                     cornerRadius: radius
                 )
             } else {
-                label.background(
+                label.ios14Background(
                     isStop ? Self.stopRed : Color.white.opacity(0.12),
                     in: RoundedRectangle(cornerRadius: radius, style: .continuous)
                 )

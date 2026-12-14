@@ -218,13 +218,15 @@ struct ControllerNavigationOrbField: View {
                         ?? timeline.date.timeIntervalSinceReferenceDate)
 
                 ZStack {
-                    Canvas { context, size in
+                    if #available(iOS 15.0, *) {
+Canvas { context, size in
                         drawTrails(
                             in: &context,
                             size: size,
                             time: time
                         )
                     }
+}
 
                     orbLayer(time: time, size: proxy.size)
                 }
@@ -339,7 +341,8 @@ struct ControllerNavigationOrbField: View {
         .animation(.easeInOut(duration: 0.22), value: accentColor)
     }
 
-    private func drawTrails(
+    @available(iOS 15.0, *)
+private func drawTrails(
         in context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval
@@ -546,7 +549,7 @@ private struct ControllerNavigationGlassOrb: View {
                 .opacity(0.9)
         } else {
             core
-                .background(.ultraThinMaterial, in: Circle())
+                .ios14MaterialBackground(in: Circle())
                 .ios14Overlay {
                     Circle().fill(color.opacity(0.2))
                 }

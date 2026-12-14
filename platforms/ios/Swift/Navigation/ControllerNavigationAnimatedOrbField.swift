@@ -183,9 +183,11 @@ struct ControllerNavigationAnimatedOrbField: View {
             let phaseTime = orbitSpeedState(at: time).phaseTime
             let reactionState = reactionState(at: time)
             ZStack(alignment: .topLeading) {
-                Canvas { context, _ in
+                if #available(iOS 15.0, *) {
+Canvas { context, _ in
                     drawOrbTrails(in: &context, time: time)
                 }
+}
 
                 ControllerNavigationOrbField(
                     primaryColor: primaryColor,
@@ -411,7 +413,8 @@ struct ControllerNavigationAnimatedOrbField: View {
         }
     }
 
-    private func drawOrbTrails(
+    @available(iOS 15.0, *)
+private func drawOrbTrails(
         in context: inout GraphicsContext,
         time: TimeInterval
     ) {

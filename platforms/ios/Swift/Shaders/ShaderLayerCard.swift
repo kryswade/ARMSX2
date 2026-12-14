@@ -36,18 +36,18 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(layer.name)
                                 .font(.body.weight(.semibold))
-                                .foregroundStyle(panelTextColour)
+                                .ios14ForegroundColor(panelTextColour)
                             if showsFilenames {
                                 Text(model.displayName(for: layer.token))
                                     .font(.caption)
-                                    .foregroundStyle(panelSecondaryTextColour)
+                                    .ios14ForegroundColor(panelSecondaryTextColour)
                                     .lineLimit(1)
                             }
                         }
 
                         Image(systemName: "chevron.right")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(panelSecondaryTextColour)
+                            .ios14ForegroundColor(panelSecondaryTextColour)
                             .rotationEffect(
                                 .degrees(
                                     model.expandedLayerIDs.contains(layer.id)
@@ -140,11 +140,11 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
                         .frame(width: 24)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(pass.name)
-                            .foregroundStyle(panelTextColour)
+                            .ios14ForegroundColor(panelTextColour)
                         if showsFilenames {
                             Text(pass.fileName)
                                 .font(.caption)
-                                .foregroundStyle(panelSecondaryTextColour)
+                                .ios14ForegroundColor(panelSecondaryTextColour)
                                 .lineLimit(1)
                         }
                     }
@@ -153,7 +153,7 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
                     if count > 0 {
                         Text("\(count)")
                             .font(.caption.monospacedDigit())
-                            .foregroundStyle(panelSecondaryTextColour)
+                            .ios14ForegroundColor(panelSecondaryTextColour)
                     }
                     Image(systemName: model.expandedPassIDs.contains(pass.id)
                         ? "chevron.down" : "chevron.right")
@@ -191,7 +191,7 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
         } else if parameters(pass).isEmpty {
             Text(settings.localized("No adjustable parameters"))
                 .font(.caption)
-                .foregroundStyle(panelSecondaryTextColour)
+                .ios14ForegroundColor(panelSecondaryTextColour)
                 .padding(.leading, leadingPadding + 34)
         } else {
             ForEach(parameters(pass)) { param in

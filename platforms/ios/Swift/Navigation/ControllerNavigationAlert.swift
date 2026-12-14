@@ -41,7 +41,7 @@ private struct ControllerNavigationAlertDetailRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: isCompact ? 8 : 12) {
             Text(detail.label)
-                .foregroundStyle(secondaryContentColour)
+                .ios14ForegroundColor(secondaryContentColour)
                 .lineLimit(2)
             Spacer(minLength: 8)
             if detail.isOn == nil
@@ -63,7 +63,7 @@ private struct ControllerNavigationAlertDetailRow: View {
                 .accessibilityLabel("Previous \(detail.label)")
 
                 Text(detail.value)
-                    .foregroundStyle(valueColour)
+                    .ios14ForegroundColor(valueColour)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.72)
@@ -109,7 +109,7 @@ private struct ControllerNavigationAlertDetailRow: View {
                 .accessibilityValue(isOn ? "On" : "Off")
             } else {
                 Text(detail.value)
-                    .foregroundStyle(valueColour)
+                    .ios14ForegroundColor(valueColour)
                     .multilineTextAlignment(.trailing)
                     .lineLimit(2)
             }
@@ -361,7 +361,7 @@ struct ControllerNavigationAlert: View {
                         ? .title2.weight(.bold)
                         : (isCompact ? .headline : .title3.weight(.semibold))
                 )
-                .foregroundStyle(
+                .ios14ForegroundColor(
                     titleColour ?? contentColour ?? Color.white
                 )
             if usesWidePreviewLayout {
@@ -417,7 +417,7 @@ struct ControllerNavigationAlert: View {
                         ? preferredHeight
                         : (isCompact ? 82 : 132)
                 )
-                .background(
+                .ios14Background(
                     Color.black.opacity(0.18),
                     in: RoundedRectangle(cornerRadius: 14, style: .continuous)
                 )
@@ -449,7 +449,7 @@ struct ControllerNavigationAlert: View {
                     ? preferredHeight
                     : (isCompact ? 82 : 132)
             )
-            .background(
+            .ios14Background(
                 Color.black.opacity(0.18),
                 in: RoundedRectangle(cornerRadius: 14, style: .continuous)
             )
@@ -461,7 +461,7 @@ struct ControllerNavigationAlert: View {
             controllerSkinPreviewFallback(isCompact: isCompact)
                 .frame(maxWidth: .infinity)
                 .frame(height: preferredHeight)
-                .background(
+                .ios14Background(
                     Color.black.opacity(0.18),
                     in: RoundedRectangle(
                         cornerRadius: 14,
@@ -512,7 +512,7 @@ struct ControllerNavigationAlert: View {
                     }
                 }
                 .padding(isDense ? 4 : (isCompact ? 5 : 7))
-                .background(
+                .ios14Background(
                     Color.black.opacity(0.16),
                     in: RoundedRectangle(cornerRadius: 13, style: .continuous)
                 )
@@ -524,7 +524,7 @@ struct ControllerNavigationAlert: View {
                             ? .body
                             : (isCompact ? .caption : .callout)
                     )
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         secondaryContentColour
                             ?? (contentColour ?? Color.white).opacity(0.84)
                     )
@@ -571,7 +571,7 @@ struct ControllerNavigationAlert: View {
                             if let systemImage = action.systemImage {
                                 Image(systemName: systemImage)
                                     .font(.body.weight(.semibold))
-                                    .foregroundStyle(
+                                    .ios14ForegroundColor(
                                         action.isDestructive
                                             ? criticalTextColour
                                             : accentColour

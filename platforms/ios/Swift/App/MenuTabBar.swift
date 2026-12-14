@@ -300,7 +300,7 @@ private struct LegacyGlassMenuTabBar: View {
         .padding(4)
         .frame(width: barWidth)
         .frame(height: layout.height)
-        .background(.ultraThinMaterial, in: Capsule())
+        .ios14MaterialBackground(in: Capsule())
         .ios14Overlay {
             Capsule()
                 .stroke(Color.primary.opacity(0.13), lineWidth: 0.65)
@@ -413,7 +413,7 @@ private struct OriginalLegacyGlassMenuTabBar: View {
         .padding(4)
         .frame(width: 276)
         .frame(height: layout.height)
-        .background(.ultraThinMaterial, in: Capsule())
+        .ios14MaterialBackground(in: Capsule())
         .ios14Overlay {
             Capsule()
                 .stroke(Color.primary.opacity(0.13), lineWidth: 0.65)
@@ -480,7 +480,7 @@ struct CatalystMenuTabBar: View {
             }
         }
         .padding(4)
-        .background(.regularMaterial, in: Capsule())
+        .ios14MaterialBackground(regular: true, in: Capsule())
         .shadow(color: .black.opacity(0.08), radius: 18, y: 8)
     }
 }

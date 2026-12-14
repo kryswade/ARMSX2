@@ -23,7 +23,7 @@ struct SaveStateRenameCard: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(OverlayTheme.textPrimary)
+                .ios14ForegroundColor(OverlayTheme.textPrimary)
                 .lineLimit(1)
             if wide {
                 HStack(alignment: .top, spacing: 10) {
@@ -37,7 +37,7 @@ struct SaveStateRenameCard: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(OverlayTheme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .ios14Background(OverlayTheme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.white.opacity(0.14)))
         .shadow(color: .black.opacity(0.5), radius: 25, y: 20)
         .accessibilityElement(children: .contain)
@@ -48,11 +48,11 @@ struct SaveStateRenameCard: View {
         VStack(alignment: .leading, spacing: 5) {
             Text(settings.localized("Name"))
                 .font(.caption)
-                .foregroundStyle(OverlayTheme.textSecondary)
+                .ios14ForegroundColor(OverlayTheme.textSecondary)
             HStack(spacing: 0) {
                 TextField(placeholder, text: $text)
                     .font(.callout)
-                    .foregroundStyle(OverlayTheme.textPrimary)
+                    .ios14ForegroundColor(OverlayTheme.textPrimary)
                     .submitLabel(.done)
                     .onSubmit(onConfirm)
                     .onChangeCompat(of: text) { _, value in
@@ -70,7 +70,7 @@ struct SaveStateRenameCard: View {
                     )
                 Button { text = "" } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(OverlayTheme.textSecondary)
+                        .ios14ForegroundColor(OverlayTheme.textSecondary)
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(.plain)
@@ -81,7 +81,7 @@ struct SaveStateRenameCard: View {
                     focusedNeonCornerRadius: 22
                 ) { text = "" }
             }
-            .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+            .ios14Background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(accentColour, lineWidth: 2))
             HStack {
                 Text(String(format: settings.localized("Empty shows “%@”. Saving over keeps the name."), placeholder))
@@ -90,7 +90,7 @@ struct SaveStateRenameCard: View {
                     .monospacedDigit()
             }
             .font(.caption)
-            .foregroundStyle(OverlayTheme.textSecondary)
+            .ios14ForegroundColor(OverlayTheme.textSecondary)
         }
     }
 
@@ -128,7 +128,7 @@ struct SaveStateAutoSaveCard: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(settings.localized("Save every"))
                         .font(.caption)
-                        .foregroundStyle(OverlayTheme.textSecondary)
+                        .ios14ForegroundColor(OverlayTheme.textSecondary)
                         .padding(.horizontal, 8)
                     Picker(settings.localized("Save every"), selection: $settings.autoSaveIntervalMinutes) {
                         ForEach(SettingsStore.autoSaveIntervals, id: \.self) { minutes in
@@ -159,11 +159,11 @@ struct SaveStateAutoSaveCard: View {
                 .controllerAccessibilityActionTarget(id: ids.done, label: ids.done, action: onDone)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .foregroundStyle(OverlayTheme.textPrimary)
+        .ios14ForegroundColor(OverlayTheme.textPrimary)
         .tint(accentColour)
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(OverlayTheme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .ios14Background(OverlayTheme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.white.opacity(0.14)))
         .shadow(color: .black.opacity(0.5), radius: 25, y: 20)
         .accessibilityElement(children: .contain)
@@ -204,24 +204,24 @@ struct SaveStateUndoToast: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.caption)
                         .font(.caption)
-                        .foregroundStyle(OverlayTheme.textSecondary)
+                        .ios14ForegroundColor(OverlayTheme.textSecondary)
                     Text(item.name)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(OverlayTheme.textPrimary)
+                        .ios14ForegroundColor(OverlayTheme.textPrimary)
                         .lineLimit(2)
                     if let hint {
                         hint
                             .font(.caption)
-                            .foregroundStyle(OverlayTheme.textSecondary)
+                            .ios14ForegroundColor(OverlayTheme.textSecondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button(action: onUndo) {
                     Label(settings.localized("Undo"), systemImage: "arrow.uturn.backward")
                         .font(.callout.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .ios14ForegroundColor(Color.white)
                         .frame(width: 104, height: 44)
-                        .background(Color.white.opacity(0.14), in: Capsule())
+                        .ios14Background(Color.white.opacity(0.14), in: Capsule())
                         .overlay(Capsule().stroke(Color.white.opacity(0.2)))
                 }
                 .buttonStyle(.plain)
@@ -244,7 +244,7 @@ struct SaveStateUndoToast: View {
                     .accessibilityHidden(true)
                 }
             }
-            .background(Color(red: 0.133, green: 0.149, blue: 0.180), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .ios14Background(Color(red: 0.133, green: 0.149, blue: 0.180), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.white.opacity(0.14)))
             .shadow(color: .black.opacity(0.5), radius: 18, y: 14)
             .frame(maxWidth: 460)

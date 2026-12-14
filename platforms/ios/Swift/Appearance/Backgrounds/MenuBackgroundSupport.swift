@@ -102,7 +102,7 @@ struct EmbeddedMenuLargeTitle: View {
         } else {
             Text(title)
                 .font(.system(size: 38, weight: .bold))
-                .foregroundStyle(titleTextColour)
+                .ios14ForegroundColor(titleTextColour)
                 .ios15InterpolateContentTransition()
                 .accessibilityAddTraits(.isHeader)
         }
@@ -147,7 +147,7 @@ struct EmbeddedMenuCompactTitle: View {
         } else {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(titleTextColour)
+                .ios14ForegroundColor(titleTextColour)
                 .lineLimit(1)
                 .ios15InterpolateContentTransition()
         }
@@ -173,7 +173,7 @@ struct MenuImportActionLabel: View {
     var body: some View {
         let focusedLabel = Label(title, systemImage: "plus")
             .font(.body.weight(isFocused ? .semibold : .regular))
-            .foregroundStyle(isFocused ? accentColour : contentTextColour)
+            .ios14ForegroundColor(isFocused ? accentColour : contentTextColour)
             .animation(
                 ControllerFocusVisualAnimation.textFade,
                 value: isFocused
@@ -340,7 +340,7 @@ struct MenuBackgroundListRowModifier: ViewModifier {
             content
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(reduceTransparency ? AnyShapeStyle(.background) : AnyShapeStyle(.regularMaterial), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .ios14Background(reduceTransparency ? Color(.systemBackground) : Color(.secondarySystemBackground).opacity(0.94), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)

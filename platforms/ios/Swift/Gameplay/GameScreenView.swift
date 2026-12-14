@@ -395,7 +395,7 @@ struct GameScreenView: View {
                 .uiCriticalForegroundStyle()
                 .padding(.horizontal, 9)
                 .padding(.vertical, 6)
-                .background(.black.opacity(0.40), in: Capsule())
+                .ios14Background(.black.opacity(0.40), in: Capsule())
                 .allowsHitTesting(false)
                 .accessibilityLabel(settings.localized("No JIT mode"))
         }
@@ -459,10 +459,10 @@ struct GameScreenView: View {
         Image(systemName: "pause.circle.fill")
             .font(.system(size: 22, weight: .semibold))
             .symbolRenderingMode(.hierarchical)
-            .foregroundStyle(.white)
+            .ios14ForegroundColor(Color.white)
             .frame(width: 30, height: 30)
             .padding(7)
-            .background(.black.opacity(0.40), in: Circle())
+            .ios14Background(.black.opacity(0.40), in: Circle())
     }
 
     private func applyControllerSkin(_ skin: VPadSkinDescriptor) {

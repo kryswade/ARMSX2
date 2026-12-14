@@ -252,8 +252,7 @@ struct GameLibraryControllerGridCard: View {
                                             weight: .semibold
                                         )
                                     )
-                                    .foregroundStyle(
-                                        controllerFocused
+                                    .ios14ForegroundColor(controllerFocused
                                             ? style.cardFocusedColor
                                             : contentTextColour
                                     )
@@ -413,7 +412,7 @@ struct GameLibraryFavoriteButton: View {
     var body: some View {
         let icon = Image(systemName: game.isFavorite ? "star.fill" : "star")
             .font(font)
-            .foregroundStyle(foreground)
+            .ios14ForegroundColor(foreground)
             .padding(padding)
             .ios14Background {
                 if let backgroundOpacity {

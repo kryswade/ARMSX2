@@ -74,7 +74,7 @@ struct BIOSRow: View {
         } else {
             badgeContent(for: bios)
                 .frame(width: 44, height: 44)
-                .background(
+                .ios14Background(
                     Color(.secondarySystemGroupedBackground),
                     in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                 )

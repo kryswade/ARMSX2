@@ -46,7 +46,7 @@ struct ConfirmedSettingsResetButton: View {
                 if showsCompletion {
                     Label(completionMessage, systemImage: "checkmark.circle.fill")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.green)
+                        .ios14ForegroundColor(Color.green)
                         .lineLimit(1)
                         .transition(
                             .opacity.combined(with: .scale(scale: 0.92))

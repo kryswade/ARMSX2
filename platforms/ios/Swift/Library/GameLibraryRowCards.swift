@@ -106,8 +106,7 @@ struct GameLibraryTouchRow: View {
                         ? "play.fill"
                         : "chevron.right"
                 )
-                    .foregroundStyle(
-                        running && !style.hideRunningIndicator
+                    .ios14ForegroundColor(running && !style.hideRunningIndicator
                             ? accentColour
                             : .secondary
                     )
@@ -181,8 +180,7 @@ struct GameLibraryControllerRow: View {
                                         weight: .medium
                                     )
                                 )
-                                .foregroundStyle(
-                                    controllerFocused
+                                .ios14ForegroundColor(controllerFocused
                                         ? style.cardFocusedColor
                                         : contentTextColour
                                 )
@@ -243,8 +241,7 @@ struct GameLibraryControllerRow: View {
                         ? "play.fill"
                         : "chevron.right"
                 )
-                    .foregroundStyle(
-                        running && !style.hideRunningIndicator
+                    .ios14ForegroundColor(running && !style.hideRunningIndicator
                             ? accentColour
                             : (controllerFocused ? accentColour : Color.secondary)
                     )

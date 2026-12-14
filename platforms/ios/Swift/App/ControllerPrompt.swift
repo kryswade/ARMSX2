@@ -92,7 +92,7 @@ struct ControllerButtonGlyph: View {
                 .font(chipFont)
                 .padding(.horizontal, 7)
                 .padding(.vertical, 3)
-                .background(tint.opacity(0.10), in: Capsule(style: .continuous))
+                .ios14Background(tint.opacity(0.10), in: Capsule(style: .continuous))
                 .ios14Overlay {
                     Capsule(style: .continuous)
                         .stroke(tint.opacity(0.22), lineWidth: 0.65)

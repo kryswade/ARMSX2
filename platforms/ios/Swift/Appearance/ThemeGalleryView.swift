@@ -338,7 +338,7 @@ struct ThemeGalleryView: View {
             Text(name).font(.subheadline.weight(.semibold)).lineLimit(2)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .foregroundStyle(.white)
+        .ios14ForegroundColor(Color.white)
         .contentShape(Rectangle())
     }
 

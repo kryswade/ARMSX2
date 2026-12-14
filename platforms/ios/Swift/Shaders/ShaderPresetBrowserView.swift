@@ -241,7 +241,7 @@ struct ShaderPresetBrowserView: View {
             Text(preset.name)
             Spacer()
             if preset.token == selectedToken {
-                Image(systemName: "checkmark").foregroundStyle(.tint)
+                Image(systemName: "checkmark").ios14ForegroundColor(Color.accentColor)
             }
         }
         .contentShape(Rectangle())
@@ -252,7 +252,7 @@ struct ShaderPresetBrowserView: View {
             pendingDelete = (name, url)
         } label: {
             Image(systemName: "trash")
-                .foregroundStyle(.red)
+                .ios14ForegroundColor(Color.red)
                 .frame(width: 36, height: 36)
                 .contentShape(Rectangle())
         }
@@ -273,7 +273,7 @@ struct ShaderPresetBrowserView: View {
             } label: {
                 Label(localized("Delete"), systemImage: "trash")
             }
-            .foregroundStyle(.red)
+            .ios14ForegroundColor(Color.red)
         }
     }
 
@@ -389,12 +389,12 @@ private struct ShaderDownloadManagerView: View {
                         showsDeleteConfirmation = true
                     }
                     .disabled(selected.isEmpty || isDeleting)
-                    .foregroundStyle(.red)
+                    .ios14ForegroundColor(Color.red)
 
                     if let completionText {
                         Label(completionText, systemImage: "checkmark.circle.fill")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.green)
+                            .ios14ForegroundColor(Color.green)
                     }
                 }
             }

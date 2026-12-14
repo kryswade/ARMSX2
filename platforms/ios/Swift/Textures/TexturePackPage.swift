@@ -116,7 +116,7 @@ struct TexturePackPage: View {
                 CreatorAvatar(name: pack.lead?.name ?? "", avatar: pack.lead?.avatar, size: 64, letters: 2)
             }
         }
-        .foregroundStyle(.white)
+        .ios14ForegroundColor(Color.white)
         .padding(18)
         .frame(maxWidth: .infinity, minHeight: 120, alignment: .topLeading)
         .ios14Background {
@@ -159,7 +159,7 @@ struct TexturePackPage: View {
                 .background(.black)
             Text(verbatim: TextureCatalog.initials(lead?.name ?? ""))
                 .font(.system(size: 44, weight: .black))
-                .foregroundStyle(.white.opacity(0.85))
+                .ios14ForegroundColor(Color.white.opacity(0.85))
             if let avatar = lead?.avatar {
                 AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
             }
@@ -171,7 +171,7 @@ struct TexturePackPage: View {
             .ios14Overlay(alignment: .topLeading) {
                 Image(systemName: icon)
                     .font(.title2.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .ios14ForegroundColor(Color.white)
                     .padding(14)
             }
     }
@@ -200,7 +200,7 @@ struct TexturePackPage: View {
                         .opacity(0.85)
                         .lineLimit(1)
                 }
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .top, endPoint: .bottom))

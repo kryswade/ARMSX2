@@ -83,9 +83,9 @@ struct BackgroundAssetRow: View {
         VStack {
             HStack {
                 Spacer()
-                Image(systemName: kindGlyph).font(.system(size: 9)).foregroundStyle(.white)
+                Image(systemName: kindGlyph).font(.system(size: 9)).ios14ForegroundColor(Color.white)
                     .padding(3)
-                    .background(.black.opacity(0.45), in: Circle())
+                    .ios14Background(.black.opacity(0.45), in: Circle())
                     .padding(3)
             }
             Spacer()

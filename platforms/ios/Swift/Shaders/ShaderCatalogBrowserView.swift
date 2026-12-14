@@ -180,7 +180,7 @@ struct ShaderCatalogBrowserView: View {
                 Text(Int64(entry.zip.bytes).formatted(.byteCount(style: .file)))
                     .font(.caption).ios14ForegroundColor(Color.secondary)
                 if let failure = installer.errors[entry.id] {
-                    Text(localized(failure)).font(.caption2).foregroundStyle(.orange)
+                    Text(localized(failure)).font(.caption2).ios14ForegroundColor(Color.orange)
                 }
             }
 

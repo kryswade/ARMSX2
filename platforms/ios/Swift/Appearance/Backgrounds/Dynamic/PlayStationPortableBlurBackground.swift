@@ -62,7 +62,7 @@ struct PlayStationPortableBlurBackground: View {
                     endRadius: 430 * settings.ambientGlowScale
                 )
 
-                if settings.showsRibbons {
+                if #available(iOS 15.0, *), settings.showsRibbons {
                     DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                         let ribbonCount = frameRates.scaledDynamicGeometryCount(
                             settings.ribbonCount
@@ -97,7 +97,8 @@ struct PlayStationPortableBlurBackground: View {
     }
 
     // Draws one XMB ribbon with a blurred glow and a thin bright core.
-    private func drawRibbon(
+    @available(iOS 15.0, *)
+private func drawRibbon(
         context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval,

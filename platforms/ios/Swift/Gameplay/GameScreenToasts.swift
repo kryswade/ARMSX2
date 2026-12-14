@@ -57,7 +57,7 @@ struct GameScreenStatusToastOverlay: View {
                 .animation(.easeOut(duration: 0.14), value: message)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
-                .background(.black.opacity(0.72), in: Capsule())
+                .ios14Background(.black.opacity(0.72), in: Capsule())
                 .padding(.bottom, bottomPadding)
                 .padding(.horizontal, horizontalPadding)
                 .transition(.opacity.combined(with: .move(edge: .bottom)))

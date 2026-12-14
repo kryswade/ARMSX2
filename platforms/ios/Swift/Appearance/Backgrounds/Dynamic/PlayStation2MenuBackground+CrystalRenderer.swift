@@ -7,7 +7,8 @@ import SwiftUI
 // MARK: - PlayStation2MenuCrystalRenderer
 
 extension PlayStation2MenuBackground {
-    func drawCrystals(
+    @available(iOS 15.0, *)
+func drawCrystals(
         context: inout GraphicsContext,
         camera: PlayStation2MenuCamera,
         time: TimeInterval,
@@ -28,7 +29,8 @@ extension PlayStation2MenuBackground {
         }
     }
 
-    func drawCrystal(
+    @available(iOS 15.0, *)
+func drawCrystal(
         context: inout GraphicsContext,
         camera: PlayStation2MenuCamera,
         configuration: PlayStation2MenuCrystalConfiguration,
@@ -149,7 +151,8 @@ extension PlayStation2MenuBackground {
         }
     }
 
-    func drawCrystalCloudReflection(
+    @available(iOS 15.0, *)
+func drawCrystalCloudReflection(
         context: inout GraphicsContext,
         clippingPath: Path,
         bounds: CGRect,
@@ -183,7 +186,8 @@ extension PlayStation2MenuBackground {
         }
     }
 
-    func drawCrystalOrbReflections(
+    @available(iOS 15.0, *)
+func drawCrystalOrbReflections(
         context: inout GraphicsContext,
         clippingPath: Path,
         bounds: CGRect,

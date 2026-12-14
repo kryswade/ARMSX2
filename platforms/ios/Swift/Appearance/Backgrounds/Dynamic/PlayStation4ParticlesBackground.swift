@@ -62,7 +62,8 @@ struct PlayStation4ParticlesBackground: View {
                     endRadius: 520
                 )
 
-                DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                     if settings.showsParticles {
                         drawParticles(
                             context: &context,
@@ -81,6 +82,7 @@ struct PlayStation4ParticlesBackground: View {
                         )
                     }
                 }
+}
 
                 LinearGradient(
                     colors: [
@@ -101,7 +103,8 @@ struct PlayStation4ParticlesBackground: View {
     }
 
     // Draws the original XMB3 particles centered on the PS4 wave band.
-    private func drawParticles(
+    @available(iOS 15.0, *)
+private func drawParticles(
         context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval,
@@ -163,7 +166,8 @@ struct PlayStation4ParticlesBackground: View {
     }
 
     // Draws PS4 wave paths on top of the XMB3 background.
-    private func drawPlayStationWaves(
+    @available(iOS 15.0, *)
+private func drawPlayStationWaves(
         context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval,

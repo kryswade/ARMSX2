@@ -172,7 +172,7 @@ struct SettingsPresetsView: View {
                         SettingsLabel(preset.rawValue, line: preset.summary)
                         if isActive {
                             Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(.green)
+                                .ios14ForegroundColor(Color.green)
                                 .accessibilityHidden(true)
                         }
                     }

@@ -285,7 +285,7 @@ struct GamepadSettingsView: View {
                     Text(settings.localized("Press a button..."))
                         .font(.body)
                         .fontWeight(.medium)
-                        .foregroundStyle(.orange)
+                        .ios14ForegroundColor(Color.orange)
                 } else {
                     Text(settings.localized(sdlButtonName(currentSDL)))
                         .font(.body)

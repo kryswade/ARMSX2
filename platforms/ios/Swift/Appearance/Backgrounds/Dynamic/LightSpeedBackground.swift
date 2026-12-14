@@ -38,7 +38,8 @@ struct LightSpeedBackground: View {
                     curvature: theme.sharedPaletteGradientCurvature
                 )
 
-                DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                     let vanishingPoint = vanishingPoint(size: size, time: time)
 
                     drawBackgroundNebulas(
@@ -58,6 +59,8 @@ struct LightSpeedBackground: View {
                         vanishingPoint: vanishingPoint
                     )
                 }
+}
+
 
                 LinearGradient(
                     colors: [
@@ -87,7 +90,8 @@ struct LightSpeedBackground: View {
         theme.particleSettings
     }
 
-    private func drawLightSpeedStreaks(
+    @available(iOS 15.0, *)
+private func drawLightSpeedStreaks(
         context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval,
@@ -168,7 +172,8 @@ struct LightSpeedBackground: View {
         }
     }
 
-    private func drawBackgroundNebulas(
+    @available(iOS 15.0, *)
+private func drawBackgroundNebulas(
         context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval
@@ -204,7 +209,8 @@ struct LightSpeedBackground: View {
         }
     }
 
-    private func drawStarParticles(
+    @available(iOS 15.0, *)
+private func drawStarParticles(
         context: inout GraphicsContext,
         size: CGSize,
         time: TimeInterval
@@ -260,7 +266,8 @@ struct LightSpeedBackground: View {
         }
     }
 
-    private func drawWarpStreak(
+    @available(iOS 15.0, *)
+private func drawWarpStreak(
         context: inout GraphicsContext,
         start: CGPoint,
         end: CGPoint,

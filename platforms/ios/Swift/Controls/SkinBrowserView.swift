@@ -338,7 +338,7 @@ struct SkinBrowserView: View {
                     }
                 } label: {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
+                        .ios14ForegroundColor(Color.green)
                 }
                 .accessibilityLabel(String(format: settings.localized("%@ is installed. Reinstall or remove it."), skin.name))
             } else {
@@ -357,7 +357,7 @@ struct SkinBrowserView: View {
                     detailAlert = error
                 } label: {
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
+                        .ios14ForegroundColor(Color.orange)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(
@@ -380,7 +380,7 @@ struct SkinBrowserView: View {
                     detailAlert = notice
                 } label: {
                     Image(systemName: "exclamationmark.circle")
-                        .foregroundStyle(.yellow)
+                        .ios14ForegroundColor(Color.yellow)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(

@@ -33,8 +33,7 @@ struct PerGameSettingsPanel: View {
                 )
                 .padding(.horizontal, 18)
                 .frame(minHeight: compact ? 36 : 44)
-                .background(
-                    (confirmsSave ? Color.green : accentColour)
+                .ios14Background((confirmsSave ? Color.green : accentColour)
                         .opacity(isEnabled || confirmsSave ? 1 : 0.28),
                     in: Capsule()
                 )
@@ -435,10 +434,10 @@ struct PerGameSettingsPanel: View {
                 .ios14ForegroundColor(accentColour)
             Text(settings.localized(panelTitleKey))
                 .font(.callout.weight(.semibold))
-                .foregroundStyle(panelTextColour)
+                .ios14ForegroundColor(panelTextColour)
             Text(draft.displayName)
                 .font(.caption)
-                .foregroundStyle(panelSecondaryTextColour)
+                .ios14ForegroundColor(panelSecondaryTextColour)
                 .lineLimit(1)
                 .truncationMode(.middle)
             Spacer(minLength: 8)

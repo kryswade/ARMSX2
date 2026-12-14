@@ -31,7 +31,7 @@ struct TextureCatalogCard: View {
             } else if model.failed {
                 Text(settings.localized("Could not reach the texture catalog. Check your connection and try again."))
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .ios14ForegroundColor(Color.red)
             } else {
                 HStack(spacing: 8) {
                     ProgressView()

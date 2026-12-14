@@ -39,7 +39,7 @@ struct GeneralTab: View {
             }
             Text(settings.localized(draft.hasPendingChanges ? "Not saved yet." : "No pending changes."))
                 .font(.caption)
-                .foregroundStyle(draft.hasPendingChanges ? AnyShapeStyle(accentColour) : AnyShapeStyle(.secondary))
+                .ios14ForegroundColor(draft.hasPendingChanges ? accentColour : Color.secondary)
         }
         .padding(.vertical, 4)
     }

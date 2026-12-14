@@ -224,7 +224,7 @@ private struct ShoulderGlyph: View {
 
                 Text(label)
                     .font(.system(size: max(11, geo.size.height * 0.42), weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.76))
+                    .ios14ForegroundColor(Color.white.opacity(0.76))
                     .minimumScaleFactor(0.55)
             }
         }
@@ -252,7 +252,7 @@ private struct CapsuleGlyph: View {
                 } else {
                     Text(label)
                         .font(.system(size: max(8, geo.size.height * 0.42), weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.72))
+                        .ios14ForegroundColor(Color.white.opacity(0.72))
                         .minimumScaleFactor(0.45)
                 }
             }
@@ -289,7 +289,7 @@ private struct CircleLabelGlyph: View {
 
                 Text(label)
                     .font(.system(size: max(6, side * 0.32), weight: .bold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.54))
+                    .ios14ForegroundColor(Color.white.opacity(0.54))
                     .minimumScaleFactor(0.4)
             }
             .frame(width: geo.size.width, height: geo.size.height)

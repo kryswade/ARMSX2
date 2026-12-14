@@ -65,13 +65,13 @@ struct LandscapeCommandBar: View {
                 Button(action: onResume) {
                     if iconOnly {
                         Image(systemName: resumeImage)
-                            .foregroundStyle(.white)
+                            .ios14ForegroundColor(Color.white)
                     } else {
                         Label {
                             Text(resumeTitle ?? settings.localized("Resume"))
                         } icon: {
                             Image(systemName: resumeImage)
-                                .foregroundStyle(.white)
+                                .ios14ForegroundColor(Color.white)
                         }
                     }
                 }
@@ -166,7 +166,7 @@ struct QuickMenuFooter: View {
             if let hint {
                 hint
                     .font(.footnote)
-                    .foregroundStyle(OverlayTheme.textSecondary)
+                    .ios14ForegroundColor(OverlayTheme.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             Button(action: onResume) {
@@ -174,7 +174,7 @@ struct QuickMenuFooter: View {
                     Text(resumeTitle ?? settings.localized("Resume"))
                 } icon: {
                     Image(systemName: resumeImage)
-                        .foregroundStyle(.white)
+                        .ios14ForegroundColor(Color.white)
                 }
                     .frame(maxWidth: .infinity)
             }
@@ -211,9 +211,9 @@ private struct QuickMenuStopButton: View {
         Button(action: action) {
             Image(systemName: ejects ? "eject.fill" : "stop.fill")
                 .font(.system(size: compact ? 13 : 16, weight: .bold))
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
                 .frame(width: diameter, height: diameter)
-                .background(ejects ? OverlayTheme.separator : Color.red, in: Circle())
+                .ios14Background(ejects ? OverlayTheme.separator : Color.red, in: Circle())
         }
         .buttonStyle(.plain)
         .contentShape(Circle())

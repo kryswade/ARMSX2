@@ -61,13 +61,13 @@ struct PadPiecePanel: View {
             HStack {
                 Text(padPieceName(id))
                     .font(.headline)
-                    .foregroundStyle(OverlayTheme.textPrimary)
+                    .ios14ForegroundColor(OverlayTheme.textPrimary)
                     .lineLimit(1)
                 Spacer(minLength: 8)
                 Button { editor.selection = nil } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.title3)
-                        .foregroundStyle(OverlayTheme.textSecondary)
+                        .ios14ForegroundColor(OverlayTheme.textSecondary)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
@@ -279,7 +279,7 @@ struct PadPiecePanel: View {
     private func caption(_ text: String) -> some View {
         Text(settings.localized(text))
             .font(.caption)
-            .foregroundStyle(OverlayTheme.textSecondary)
+            .ios14ForegroundColor(OverlayTheme.textSecondary)
             .padding(.leading, 4)
             .accessibilityHidden(true)
     }
@@ -312,12 +312,12 @@ struct PadPiecePanel: View {
         return VStack(alignment: .leading, spacing: 0) {
             Text(settings.localized(label))
                 .font(.caption)
-                .foregroundStyle(OverlayTheme.textSecondary)
+                .ios14ForegroundColor(OverlayTheme.textSecondary)
                 .lineLimit(1)
                 .padding(.leading, 4)
             HStack(spacing: 4) {
                 Text(verbatim: percent)
-                    .foregroundStyle(OverlayTheme.textPrimary)
+                    .ios14ForegroundColor(OverlayTheme.textPrimary)
                     .monospacedDigit()
                     .frame(minWidth: 52, alignment: .leading)
                     .padding(.leading, 4)
@@ -384,7 +384,7 @@ struct PadPiecePanel: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .font(.subheadline)
-        .foregroundStyle(OverlayTheme.textSecondary)
+        .ios14ForegroundColor(OverlayTheme.textSecondary)
         .padding(.horizontal, 4)
     }
 }

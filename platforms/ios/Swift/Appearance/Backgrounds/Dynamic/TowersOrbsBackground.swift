@@ -37,7 +37,8 @@ struct TowersOrbsBackground: View {
                     curvature: theme.sharedPaletteGradientCurvature
                 )
 
-                DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                     drawOrbitingOrbs(
                         context: &context,
                         size: size,
@@ -52,6 +53,7 @@ struct TowersOrbsBackground: View {
                         drawsFront: true
                     )
                 }
+}
 
                 RadialGradient(
                     colors: [secondaryColor.opacity(0.24), .clear],
@@ -65,6 +67,7 @@ struct TowersOrbsBackground: View {
     }
 
     // Draws layered PS2-style towers with ribbon-colored faces and edges.
+    @available(iOS 15.0, *)
     private func drawTowers(
         context: inout GraphicsContext,
         size: CGSize,
@@ -166,6 +169,7 @@ struct TowersOrbsBackground: View {
     }
 
     // Draws orbital trails in back and front passes so each orb appears to wrap around.
+    @available(iOS 15.0, *)
     private func drawOrbitingOrbs(
         context: inout GraphicsContext,
         size: CGSize,

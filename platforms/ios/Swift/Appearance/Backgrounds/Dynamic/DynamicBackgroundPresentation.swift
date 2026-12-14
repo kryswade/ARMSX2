@@ -456,6 +456,7 @@ extension View {
 /// actual backing surface follows Live Wallpaper Resolution. This avoids the
 /// independent full-resolution Canvas allocation that can otherwise survive
 /// inside an outer drawing group.
+@available(iOS 15.0, *)
 struct DynamicWallpaperCanvas: View {
     @ObservedObject var observationHub = ObservationHub.shared
     var opaque = false
@@ -526,12 +527,16 @@ struct DynamicBackgroundContentView: View {
 
     @ViewBuilder
     var body: some View {
-        if reduceMotion {
-            StaticDynamicBackgroundView(theme: theme)
-        } else {
-            style.makeBackground(theme: theme)
-                .id(style.id)
-        }
+        if #available(iOS 15.0, *) {
+    if reduceMotion {
+        StaticDynamicBackgroundView(theme: theme)
+    } else {
+        style.makeBackground(theme: theme)
+            .id(style.id)
+    }
+} else {
+    StaticDynamicBackgroundView(theme: theme)
+}
     }
 }
 
@@ -545,7 +550,7 @@ private struct StaticDynamicBackgroundView: View {
         let gradient = theme.sharedGradientPoints(from: .topLeading, to: .bottomTrailing)
 
         ZStack {
-            PaletteGradientField(
+            LinearGradient(
                 colors: [
                     theme.paletteBackgroundColor(deep, darkness: 0.96),
                     theme.paletteBackgroundColor(middle, darkness: 0.72),
@@ -553,8 +558,7 @@ private struct StaticDynamicBackgroundView: View {
                     theme.paletteBackgroundColor(deep, darkness: 1),
                 ],
                 startPoint: gradient.start,
-                endPoint: gradient.end,
-                curvature: theme.sharedPaletteGradientCurvature
+                endPoint: gradient.end
             )
 
             Circle()

@@ -197,7 +197,7 @@ struct DynamicBackgroundSettingsControls: View {
         } label: {
             Label(background.title, systemImage: background.systemImage)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
         }
     }
 

@@ -177,8 +177,7 @@ enum DynamicBackgroundStyle: String, CaseIterable, Identifiable, Codable {
                     .dynamicWallpaperSwiftUIRenderSurface(opaque: true)
             }
 
-            if theme.particleSettings.isEnabled
-                    || theme.particleSettings.isARMSX2LogoEnabled {
+            if #available(iOS 15.0, *), (theme.particleSettings.isEnabled || theme.particleSettings.isARMSX2LogoEnabled) {
                 DynamicParticleOverlay(theme: theme)
                     // Keep the particle/logo presentation above UIKit- and
                     // Metal-backed dynamic renderers, while remaining below menu UI.

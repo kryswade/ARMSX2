@@ -268,3 +268,41 @@ extension View {
         }
     }
 }
+
+extension View {
+    @ViewBuilder
+    func ios14Background<S: Shape>(
+        _ color: Color,
+        in shape: S
+    ) -> some View {
+        if #available(iOS 15.0, *) {
+            self.background(color, in: shape)
+        } else {
+            self.background(shape.fill(color))
+        }
+    }
+}
+
+
+extension View {
+    @ViewBuilder
+    func ios14MaterialBackground<S: Shape>(
+        regular: Bool = false,
+        in shape: S
+    ) -> some View {
+        if #available(iOS 15.0, *) {
+            if regular {
+                self.background(.regularMaterial, in: shape)
+            } else {
+                self.background(.ultraThinMaterial, in: shape)
+            }
+        } else {
+            self.background(
+                shape.fill(
+                    Color(.secondarySystemBackground)
+                        .opacity(regular ? 0.94 : 0.78)
+                )
+            )
+        }
+    }
+}

@@ -68,7 +68,8 @@ struct PlayStation3SplinesBackground: View {
                     endRadius: 520
                 )
 
-                DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                     if settings.showsParticles {
                         drawParticles(
                             context: &context,
@@ -87,6 +88,7 @@ struct PlayStation3SplinesBackground: View {
                         )
                     }
                 }
+}
 
                 LinearGradient(
                     colors: [
@@ -107,6 +109,7 @@ struct PlayStation3SplinesBackground: View {
     }
 
     // Draws the XMB3 ribbon bundle; XMB4 reuses it with PS4-sized stroke widths.
+    @available(iOS 15.0, *)
     private func drawSplineBundle(
         context: inout GraphicsContext,
         size: CGSize,
@@ -161,6 +164,7 @@ struct PlayStation3SplinesBackground: View {
     }
 
     // Draws small twinkling particles around the spline bundle.
+    @available(iOS 15.0, *)
     private func drawParticles(
         context: inout GraphicsContext,
         size: CGSize,

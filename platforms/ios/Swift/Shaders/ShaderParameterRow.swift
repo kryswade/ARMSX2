@@ -49,7 +49,7 @@ struct ShaderParameterRow: View, ShaderWorkspaceTargetIDs {
         } else {
             Text(param.label)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(panelSecondaryTextColour)
+                .ios14ForegroundColor(panelSecondaryTextColour)
         }
     }
 

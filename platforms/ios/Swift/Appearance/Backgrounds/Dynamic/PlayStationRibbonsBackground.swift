@@ -50,7 +50,8 @@ struct PlayStationRibbonsBackground: View {
                         y: CGFloat(sin(time * 0.06)) * 120 - 120
                     )
 
-                DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                     if settings.showsPanels {
                         drawLuminousPanels(
                             context: &context,
@@ -67,6 +68,7 @@ struct PlayStationRibbonsBackground: View {
                         )
                     }
                 }
+}
 
                 LinearGradient(
                     colors: [
@@ -87,6 +89,7 @@ struct PlayStationRibbonsBackground: View {
 
 extension PlayStationRibbonsBackground {
     // Draws broad luminous panels whose fill color comes from the ribbon palette.
+    @available(iOS 15.0, *)
     private func drawLuminousPanels(
         context: inout GraphicsContext,
         size: CGSize,
@@ -143,6 +146,7 @@ extension PlayStationRibbonsBackground {
     }
 
     // Draws slow floating points over the PS5 panels.
+    @available(iOS 15.0, *)
     private func drawFloatingLight(
         context: inout GraphicsContext,
         size: CGSize,

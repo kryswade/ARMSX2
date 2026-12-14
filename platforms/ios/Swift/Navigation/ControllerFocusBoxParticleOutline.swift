@@ -48,13 +48,15 @@ struct ControllerFocusBoxParticleOutline: View {
         ZStack {
             presetBorder(preset)
 
-            Canvas { context, size in
+            if #available(iOS 15.0, *) {
+Canvas { context, size in
                 drawPresetParticles(
                     preset,
                     in: &context,
                     size: size
                 )
             }
+}
         }
         .shadow(
             color: primaryGlow.opacity(0.76 * reducedGlow),
@@ -136,7 +138,8 @@ struct ControllerFocusBoxParticleOutline: View {
         }
     }
 
-    private func drawPresetParticles(
+    @available(iOS 15.0, *)
+private func drawPresetParticles(
         _ preset: ParticlePreset,
         in context: inout GraphicsContext,
         size: CGSize

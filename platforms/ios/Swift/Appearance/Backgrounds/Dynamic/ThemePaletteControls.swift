@@ -99,7 +99,7 @@ struct ThemePaletteControls: View {
 
                         Text(SettingsStore.shared.localized(palette.title))
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(.white.opacity(0.86))
+                            .ios14ForegroundColor(Color.white.opacity(0.86))
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
@@ -140,7 +140,7 @@ struct ThemePaletteControls: View {
             if let number = multiColorNumber(for: palette) {
                 Text("\(number)")
                     .font(.caption.weight(.black))
-                    .foregroundStyle(.black)
+                    .ios14ForegroundColor(Color.black)
                     .frame(width: 24, height: 24)
                     .background(Circle().fill(.white.opacity(0.94)))
                     .shadow(radius: 4)
@@ -148,7 +148,7 @@ struct ThemePaletteControls: View {
         } else if isSelected(palette) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.title3)
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
                 .shadow(radius: 4)
         }
     }
@@ -202,7 +202,7 @@ struct ThemePaletteControls: View {
                                 .ios14Overlay {
                                     if isSelected(savedColor) {
                                         Image(systemName: "checkmark.circle.fill")
-                                            .foregroundStyle(.white)
+                                            .ios14ForegroundColor(Color.white)
                                     }
                                 }
                         }
@@ -283,7 +283,7 @@ struct ThemePaletteControls: View {
                                 .ios14Overlay {
                                     if isSelected(palette) {
                                         Image(systemName: "checkmark.circle.fill")
-                                            .foregroundStyle(.white)
+                                            .ios14ForegroundColor(Color.white)
                                             .shadow(radius: 4)
                                     }
                                 }
@@ -348,7 +348,7 @@ struct ThemePaletteControls: View {
             if let reason = darkGradientInertReason {
                 Text(SettingsStore.shared.localized(reason))
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .ios14ForegroundColor(Color.orange)
             }
 
             if target == .shared {

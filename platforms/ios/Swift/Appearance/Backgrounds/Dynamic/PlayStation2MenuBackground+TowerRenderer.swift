@@ -7,7 +7,8 @@ import SwiftUI
 // MARK: - PlayStation2MenuTowerRenderer
 
 extension PlayStation2MenuBackground {
-    func drawTowers(
+    @available(iOS 15.0, *)
+func drawTowers(
         context: inout GraphicsContext,
         camera: PlayStation2MenuCamera,
         time: TimeInterval,
@@ -37,7 +38,8 @@ extension PlayStation2MenuBackground {
         }
     }
 
-    func drawTower(
+    @available(iOS 15.0, *)
+func drawTower(
         context: inout GraphicsContext,
         camera: PlayStation2MenuCamera,
         configuration: PlayStation2MenuTowerConfiguration,
@@ -246,7 +248,8 @@ extension PlayStation2MenuBackground {
         projections.reduce(0) { $0 + $1.depth } / Double(projections.count)
     }
 
-    func drawTowerBaseClouds(
+    @available(iOS 15.0, *)
+func drawTowerBaseClouds(
         context: inout GraphicsContext,
         camera: PlayStation2MenuCamera,
         time: TimeInterval,

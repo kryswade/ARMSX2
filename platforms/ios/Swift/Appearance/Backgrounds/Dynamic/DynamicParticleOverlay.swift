@@ -5,6 +5,7 @@ import SwiftUI
 
 // MARK: - DynamicParticleOverlay
 
+@available(iOS 15.0, *)
 struct DynamicParticleOverlay: View {
     @ObservedObject var observationHub = ObservationHub.shared
     let theme: DynamicBackgroundTheme

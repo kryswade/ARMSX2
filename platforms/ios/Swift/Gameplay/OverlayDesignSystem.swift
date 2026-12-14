@@ -191,7 +191,7 @@ struct OverlaySectionCard<Content: View>: View {
             if let title {
                 Text(title)
                     .font(compact ? .caption2 : .caption)
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         textAppearance.secondaryColor
                             ?? OverlayTheme.textSecondary
                     )
@@ -205,7 +205,7 @@ struct OverlaySectionCard<Content: View>: View {
         }
         .padding(compact ? 8 : 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
+        .ios14Background(
             OverlayTheme.card.opacity(accessible ? 1.0 : OverlayTheme.cardGlassTint),
             in: RoundedRectangle(cornerRadius: 14, style: .continuous)
         )
@@ -248,7 +248,7 @@ struct OverlayHeader: View {
                 Text(title)
                     .font(compact ? .headline : .title3)
                     .fontWeight(.semibold)
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         textAppearance.normalColor
                             ?? OverlayTheme.textPrimary
                     )
@@ -256,7 +256,7 @@ struct OverlayHeader: View {
                 if let subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(.subheadline)
-                        .foregroundStyle(
+                        .ios14ForegroundColor(
                             textAppearance.secondaryColor
                                 ?? OverlayTheme.textSecondary
                         )
@@ -317,7 +317,7 @@ struct OverlayActionRow: View {
                 if let systemImage {
                     Image(systemName: systemImage)
                         .frame(width: OverlayTheme.rowIconWidth)
-                        .foregroundStyle(
+                        .ios14ForegroundColor(
                             isDestructive
                                 ? criticalTextColour
                                 : accentColour
@@ -336,7 +336,7 @@ struct OverlayActionRow: View {
                 Spacer(minLength: 0)
                 if let trailingValue {
                     Text(trailingValue)
-                        .foregroundStyle(
+                        .ios14ForegroundColor(
                             textAppearance.secondaryColor
                                 ?? OverlayTheme.textSecondary
                         )

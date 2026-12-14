@@ -16,7 +16,7 @@ struct CheatsControllerFocusModifier: ViewModifier {
         content
             .focusEffectDisabledCompat()
             .padding(.horizontal, 7)
-            .foregroundStyle(isFocused ? accentColour : Color.primary)
+            .ios14ForegroundColor(isFocused ? accentColour : Color.primary)
             .ios14Background {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .fill(isFocused ? Color.black.opacity(0.2) : .clear)

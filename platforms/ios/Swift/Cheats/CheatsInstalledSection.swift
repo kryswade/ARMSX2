@@ -153,7 +153,7 @@ struct CheatsInstalledSection: View {
                     } label: {
                         Label(settings.localized("Suppressed by Hardcore"), systemImage: "lock.fill")
                             .font(.caption2.weight(.medium))
-                            .foregroundStyle(.orange)
+                            .ios14ForegroundColor(Color.orange)
                     }
                     .buttonStyle(.plain)
                     .accessibilityHint(settings.localized("Turns this entry off. It can’t be turned back on while Hardcore is active."))
@@ -172,7 +172,7 @@ struct CheatsInstalledSection: View {
                         if PatchStore.hardcoreAllowsPatch(entry) {
                             Image(systemName: "checkmark.shield.fill")
                                 .font(.caption2)
-                                .foregroundStyle(.green)
+                                .ios14ForegroundColor(Color.green)
                                 .accessibilityLabel(settings.localized("Hardcore-safe"))
                         }
                     }
@@ -193,14 +193,14 @@ struct CheatsInstalledSection: View {
                     .font(.caption2.weight(.medium))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
-                    .background(Color.secondary.opacity(0.15), in: Capsule())
+                    .ios14Background(Color.secondary.opacity(0.15), in: Capsule())
                 Text(entry.sourceDisplayName)
                     .font(.caption2)
                     .ios14ForegroundColor(Color.secondary)
                 if entry.isLegacy {
                     Text(settings.localized("Legacy"))
                         .font(.caption2)
-                        .foregroundStyle(.orange)
+                        .ios14ForegroundColor(Color.orange)
                 }
                 Spacer(minLength: 4)
             }

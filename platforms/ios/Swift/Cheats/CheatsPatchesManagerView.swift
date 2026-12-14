@@ -359,7 +359,7 @@ struct CheatsPatchesManagerView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     Image(systemName: "lock.fill")
-                        .foregroundStyle(.orange)
+                        .ios14ForegroundColor(Color.orange)
                 }
             }
         } else if PatchStore.hardcorePendingRestart() {
@@ -371,7 +371,7 @@ struct CheatsPatchesManagerView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     Image(systemName: "clock.badge.exclamationmark")
-                        .foregroundStyle(.orange)
+                        .ios14ForegroundColor(Color.orange)
                 }
             }
         }

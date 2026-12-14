@@ -184,7 +184,7 @@ struct OrbitKeysEditorPanel: View {
         .foregroundStyle(isActive ? .black : color)
         .frame(maxWidth: .infinity)
         .frame(height: usesExpandedMetrics ? 42 : 28)
-        .background(isActive ? color : color.opacity(0.08), in: Capsule())
+        .ios14Background(isActive ? color : color.opacity(0.08), in: Capsule())
         .ios14Overlay {
             Capsule().stroke(color.opacity(isActive ? 0 : 0.3), lineWidth: 0.8)
         }

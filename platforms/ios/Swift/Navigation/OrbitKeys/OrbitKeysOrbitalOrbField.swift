@@ -46,7 +46,8 @@ struct OrbitKeysOrbitalOrbField: View {
                     : timeline.date.timeIntervalSinceReferenceDate
 
                 ZStack {
-                    Canvas(rendersAsynchronously: true) { context, size in
+                    if #available(iOS 15.0, *) {
+Canvas(rendersAsynchronously: true) { context, size in
                         let trailCount = reduceMotion || isPaused ? 1 : 7
                         let trailOpacity = trailVisibility(at: time)
                         let earliestSampleTime = trailEarliestSampleTime(at: time)
@@ -85,6 +86,7 @@ struct OrbitKeysOrbitalOrbField: View {
                             }
                         }
                     }
+}
 
                     glassOrbLayer(time: time, size: proxy.size)
                 }
@@ -657,7 +659,7 @@ private struct OrbitKeysGlassOrb: View {
                 .opacity(0.75)
         } else {
             core
-                .background(.ultraThinMaterial, in: Circle())
+                .ios14MaterialBackground(in: Circle())
                 .ios14Overlay {
                     Circle().fill(color.opacity(0.2))
                 }

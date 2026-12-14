@@ -67,7 +67,8 @@ struct PlayStation2MenuBackground: View {
                     endRadius: 700
                 )
 
-                DynamicWallpaperCanvas(
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(
                     opaque: false,
                     colorMode: .nonLinear,
                     rendersAsynchronously: true
@@ -166,6 +167,7 @@ struct PlayStation2MenuBackground: View {
                         pass: .near
                     )
                 }
+}
 
                 LinearGradient(
                     colors: [
@@ -196,7 +198,8 @@ struct PlayStation2MenuBackground: View {
 // MARK: - PlayStation2MenuRenderer
 
 extension PlayStation2MenuBackground {
-    func drawFog(
+    @available(iOS 15.0, *)
+func drawFog(
         context: inout GraphicsContext,
         camera: PlayStation2MenuCamera,
         time: TimeInterval,
@@ -256,7 +259,8 @@ extension PlayStation2MenuBackground {
 // MARK: - PlayStation2MenuOrbRenderer
 
 extension PlayStation2MenuBackground {
-    func drawOrbTrails(
+    @available(iOS 15.0, *)
+func drawOrbTrails(
         context: inout GraphicsContext,
         camera: PlayStation2MenuCamera,
         time: TimeInterval,

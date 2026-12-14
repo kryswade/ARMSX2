@@ -167,7 +167,7 @@ struct RetroAchievementsGamePanel: View {
         } else {
             Image(systemName: "trophy.fill")
                 .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(.yellow)
+                .ios14ForegroundColor(Color.yellow)
                 .frame(width: 54, height: 54)
                 .background(.yellow.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         }
@@ -262,7 +262,7 @@ private struct RetroAchievementRow: View {
                     Spacer(minLength: 8)
                     Text("\(entry.points) pts")
                         .font(.caption.monospacedDigit().weight(.semibold))
-                        .foregroundStyle(.yellow)
+                        .ios14ForegroundColor(Color.yellow)
                 }
 
                 if !entry.description.isEmpty {

@@ -23,7 +23,7 @@ private struct ContextMenuPanelTextAppearance: ViewModifier {
             .environment(\.uiTitleTextColour, primary)
             .environment(\.uiContentTextColour, primary)
             .environment(\.uiSecondaryTextColour, secondary)
-            .foregroundStyle(primary, secondary)
+            .ios14ForegroundColor(primary)
     }
 }
 

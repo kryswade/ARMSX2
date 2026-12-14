@@ -71,7 +71,7 @@ struct DiagnosticsView: View {
             Spacer()
             let attention = row.ending?.needsAttention == true
             Image(systemName: attention ? "exclamationmark.triangle.fill" : "doc.text")
-                .foregroundStyle(attention ? Color.red : Color.secondary)
+                .ios14ForegroundColor(attention ? Color.red : Color.secondary)
         }
     }
 

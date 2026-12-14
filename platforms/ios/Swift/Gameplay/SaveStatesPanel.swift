@@ -243,7 +243,7 @@ struct SaveStatesPanel: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(OverlayTheme.warm.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
+            .ios14Background(OverlayTheme.warm.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(OverlayTheme.warm.opacity(0.35)))
             .padding(.horizontal, 14)
             .padding(.top, 8)
@@ -254,10 +254,10 @@ struct SaveStatesPanel: View {
                     .font(.headline)
                 Text(settings.localized("Wait until the game has fully identified, then try again."))
                     .font(.caption)
-                    .foregroundStyle(OverlayTheme.textSecondary)
+                    .ios14ForegroundColor(OverlayTheme.textSecondary)
             }
             .multilineTextAlignment(.center)
-            .foregroundStyle(OverlayTheme.textPrimary)
+            .ios14ForegroundColor(OverlayTheme.textPrimary)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(24)
         } else {
@@ -322,7 +322,7 @@ struct SaveStatesPanel: View {
                 if let detail { Text(detail) }
             }
             .font(.caption2)
-            .foregroundStyle(OverlayTheme.textSecondary)
+            .ios14ForegroundColor(OverlayTheme.textSecondary)
             .padding(.horizontal, 4)
             ForEach(rows) { row in
                 SaveStateRowView(
@@ -718,7 +718,7 @@ private struct SaveStateMenuView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text([title, subtitle].compactMap { $0 }.joined(separator: " · "))
                 .font(.caption)
-                .foregroundStyle(OverlayTheme.textSecondary)
+                .ios14ForegroundColor(OverlayTheme.textSecondary)
                 .lineLimit(1)
                 .padding(.horizontal, 12)
                 .padding(.top, 8)
@@ -749,7 +749,7 @@ private struct SaveStateMenuView: View {
             }
         }
         .padding(4)
-        .background(OverlayTheme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .ios14Background(OverlayTheme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.12)))
         .shadow(color: .black.opacity(0.55), radius: 24, y: 18)
         .accessibilityElement(children: .contain)

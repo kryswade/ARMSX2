@@ -259,7 +259,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                     } label: {
                         Text(settings.localized("Clear Preset"))
                     }
-                    .foregroundStyle(.red)
+                    .ios14ForegroundColor(Color.red)
                     .controllerAccessibilityActionTarget(
                         id: clearPresetTargetID,
                         label: settings.localized("Clear Preset")
@@ -398,7 +398,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                                 systemImage: "arrow.counterclockwise"
                             )
                         }
-                        .foregroundStyle(.red)
+                        .ios14ForegroundColor(Color.red)
                         .controllerAccessibilityActionTarget(
                             id: passResetTargetID(pass),
                             label: settings.localized("Reset All Parameters")

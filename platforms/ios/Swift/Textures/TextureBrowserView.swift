@@ -255,7 +255,7 @@ struct TextureBrowserView: View {
                             .lineLimit(1)
                     }
                 }
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
                 .multilineTextAlignment(.leading)
                 .padding(8)
             }
@@ -269,7 +269,7 @@ struct TextureBrowserView: View {
                         .controlSize(.large)
                         .tint(.white)
                         .padding(12)
-                        .background(.black.opacity(0.55), in: Circle())
+                        .ios14Background(.black.opacity(0.55), in: Circle())
                 }
             }
         }
@@ -282,9 +282,9 @@ struct TextureBrowserView: View {
         if action != .download {
             Image(systemName: action == .installed ? "checkmark" : "arrow.up")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
                 .frame(width: 24, height: 24)
-                .background(action == .installed ? Color(red: 0.18, green: 0.62, blue: 0.39)
+                .ios14Background(action == .installed ? Color(red: 0.18, green: 0.62, blue: 0.39)
                             : Color(red: 0.79, green: 0.54, blue: 0.07), in: Circle())
                 .padding(6)
                 .accessibilityLabel(settings.localized(action == .installed ? "Installed" : "Update"))
@@ -319,7 +319,7 @@ struct TextureBrowserView: View {
                     .background(.black)
                 Text(verbatim: TextureCatalog.initials(group.key))
                     .font(.system(size: width * 0.32, weight: .black))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .ios14ForegroundColor(Color.white.opacity(0.85))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 if let avatar = group.avatar {
                     AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
@@ -333,7 +333,7 @@ struct TextureBrowserView: View {
                     Text(packCount(group.packs.count))
                         .font(.caption)
                 }
-                .foregroundStyle(.white)
+                .ios14ForegroundColor(Color.white)
                 .padding(8)
             }
             .frame(width: width, height: width * 1.1)

@@ -518,7 +518,7 @@ struct PadEditorView: View {
         let top = editor.geometries().map { onScreen($0.visibleFrame).minY }.min() ?? padFrame.midY
         return Text(settings.localized("Drag to move. Pinch or drag the corner to resize."))
             .font(.subheadline)
-            .foregroundStyle(OverlayTheme.textPrimary)
+            .ios14ForegroundColor(OverlayTheme.textPrimary)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 12)
@@ -745,7 +745,7 @@ private struct PadEditorSkinBanner: View {
                 .accessibilityHidden(true)
             Text(String(format: settings.localized("“%@” sets its own layout in game. You're editing the layout underneath it."), name))
                 .font(.subheadline)
-                .foregroundStyle(OverlayTheme.textPrimary)
+                .ios14ForegroundColor(OverlayTheme.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: onUseDefault) {

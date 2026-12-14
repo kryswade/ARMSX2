@@ -96,7 +96,7 @@ struct SaveStateRowView: View {
             }
         }
         .font(.footnote.weight(.semibold))
-        .foregroundStyle(OverlayTheme.textSecondary)
+        .ios14ForegroundColor(OverlayTheme.textSecondary)
         .frame(width: 18)
         .accessibilityHidden(true)
     }
@@ -135,7 +135,7 @@ struct SaveStateRowView: View {
                 if row.isLocked {
                     Image(systemName: "lock.fill")
                         .font(.caption2)
-                        .foregroundStyle(OverlayTheme.textSecondary)
+                        .ios14ForegroundColor(OverlayTheme.textSecondary)
                         .accessibilityLabel(settings.localized("Locked"))
                 }
             }
@@ -151,12 +151,12 @@ struct SaveStateRowView: View {
             if let chip {
                 Text(chip)
                     .font(.caption2)
-                    .foregroundStyle(OverlayTheme.textSecondary)
+                    .ios14ForegroundColor(OverlayTheme.textSecondary)
             }
             if row.kind == .quick, let quickSaveLine {
                 quickSaveLine
                     .font(.caption2)
-                    .foregroundStyle(OverlayTheme.textSecondary)
+                    .ios14ForegroundColor(OverlayTheme.textSecondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -252,9 +252,9 @@ struct SaveStateRowView: View {
             Button(action: onMore) {
                 Image(systemName: "ellipsis")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(OverlayTheme.textPrimary)
+                    .ios14ForegroundColor(OverlayTheme.textPrimary)
                     .frame(width: 44, height: 44)
-                    .background(Color.white.opacity(0.10), in: Circle())
+                    .ios14Background(Color.white.opacity(0.10), in: Circle())
                     .overlay(Circle().stroke(Color.white.opacity(0.14), lineWidth: 1))
                     .contentShape(Circle())
             }
@@ -285,7 +285,7 @@ struct SaveStateRowView: View {
 private extension View {
     func saveStateMeta(_ layout: SaveStateRowLayout) -> some View {
         font(layout == .stacked ? .footnote : .caption)
-            .foregroundStyle(OverlayTheme.textSecondary)
+            .ios14ForegroundColor(OverlayTheme.textSecondary)
             .lineLimit(layout == .line || layout == .wideLine ? 1 : 2)
     }
 }

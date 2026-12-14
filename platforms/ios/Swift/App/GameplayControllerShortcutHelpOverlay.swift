@@ -152,11 +152,11 @@ struct GameplayControllerShortcutHelpOverlay: View {
             HStack(spacing: 5) {
                 content()
             }
-            .foregroundStyle(themedAccentColor)
+            .ios14ForegroundColor(themedAccentColor)
 
             Text(title)
                 .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(themedSecondaryTextColor)
+                .ios14ForegroundColor(themedSecondaryTextColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }

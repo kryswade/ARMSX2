@@ -140,8 +140,7 @@ private struct CategoryRailLabel: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(minHeight: 40)
         .padding(.horizontal, 12)
-        .background(
-            selected ? accentColour.opacity(0.16) : Color.clear,
+        .ios14Background(selected ? accentColour.opacity(0.16) : Color.clear,
             in: RoundedRectangle(cornerRadius: 8, style: .continuous)
         )
     }

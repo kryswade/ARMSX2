@@ -46,7 +46,8 @@ struct SpatialRetroBackground: View {
                         y: CGFloat(cos(time * 0.07)) * 80
                     )
 
-                DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                     drawPerspectiveGrid(
                         context: &context,
                         size: size,
@@ -65,6 +66,7 @@ struct SpatialRetroBackground: View {
                         time: time
                     )
                 }
+}
 
                 LinearGradient(
                     colors: [
@@ -81,6 +83,7 @@ struct SpatialRetroBackground: View {
     }
 
     // Draws a moving perspective grid from the horizon to the bottom edge.
+    @available(iOS 15.0, *)
     private func drawPerspectiveGrid(
         context: inout GraphicsContext,
         size: CGSize,
@@ -129,6 +132,7 @@ struct SpatialRetroBackground: View {
     }
 
     // Draws small pixels that drift upward over the PS1-style grid.
+    @available(iOS 15.0, *)
     private func drawPixelDust(
         context: inout GraphicsContext,
         size: CGSize,
@@ -158,6 +162,7 @@ struct SpatialRetroBackground: View {
     }
 
     // Draws rotating faceted shapes and colors their facets from the ribbon palette.
+    @available(iOS 15.0, *)
     private func drawPolyhedra(
         context: inout GraphicsContext,
         size: CGSize,

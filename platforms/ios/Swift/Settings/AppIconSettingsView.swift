@@ -168,7 +168,7 @@ struct AppIconSettingsView: View {
                     Spacer()
 
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
+                        .ios14ForegroundColor(Color.green)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -255,11 +255,11 @@ struct AppIconSettingsView: View {
     private func trailingAccessory(for option: AppIconOption) -> some View {
         if inExportMode {
             Image(systemName: "square.and.arrow.up")
-                .foregroundStyle(.tint)
+                .ios14ForegroundColor(Color.accentColor)
                 .accessibilityHidden(true)
         } else if currentIcon == option.id {
             Image(systemName: "checkmark")
-                .foregroundStyle(.tint)
+                .ios14ForegroundColor(Color.accentColor)
                 .accessibilityHidden(true)
         }
     }

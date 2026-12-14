@@ -74,15 +74,15 @@ struct GameplayToastOverlays: View {
                         Text(retroAchievementsToast.categoryTitle)
                     }
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.yellow)
+                    .ios14ForegroundColor(Color.yellow)
                     Text(retroAchievementsToast.title)
                         .font(.callout.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .ios14ForegroundColor(Color.white)
                         .lineLimit(1)
                     if !retroAchievementsToast.message.isEmpty {
                         Text(retroAchievementsToast.message)
                             .font(.caption)
-                            .foregroundStyle(.white.opacity(0.82))
+                            .ios14ForegroundColor(Color.white.opacity(0.82))
                             .lineLimit(2)
                     }
                 }
@@ -92,7 +92,7 @@ struct GameplayToastOverlays: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .frame(maxWidth: 390)
-            .background(.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .ios14Background(.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .ios14Overlay {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .stroke(.white.opacity(0.12), lineWidth: 1)
@@ -127,9 +127,9 @@ struct GameplayToastOverlays: View {
         } else {
             Image(systemName: fallbackSystemImage)
                 .font(.system(size: 22, weight: .semibold))
-                .foregroundStyle(.yellow)
+                .ios14ForegroundColor(Color.yellow)
                 .frame(width: 42, height: 42)
-                .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .ios14Background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
     }
 }
