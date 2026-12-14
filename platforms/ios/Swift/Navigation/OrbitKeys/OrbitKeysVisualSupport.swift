@@ -139,10 +139,7 @@ private struct OrbitKeysGlassSurfaceModifier: ViewModifier {
                 )
         } else {
             content
-                .background(
-                    .ultraThinMaterial,
-                    in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                )
+                .ios14GlassBackground(clear: true, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         }
     }
 }

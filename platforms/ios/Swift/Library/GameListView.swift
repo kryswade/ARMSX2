@@ -388,7 +388,7 @@ struct GameListView: View {
                 TextField("https://.../${serial}.jpg", text: $controller.coverTemplateDraft)
                     .ios14TextInputAutocapitalizationNever()
                     .autocorrectionDisabled()
-                Button(settings.localized("Cancel"), role: .cancel) {}
+                IOS14TitledRoleButton(settings.localized("Cancel"), role: .cancel) {}
                 Button(settings.localized("Save")) {
                     if coverStore.saveCoverURLTemplate(
                         controller.coverTemplateDraft,

@@ -35,7 +35,7 @@ struct GeneralTab: View {
                 Text("\(serial)  ·  CRC \(PadLayoutGameIdentity.normalizedCRC(draft.game.metadata[.crc] ?? ""))")
                     .font(.caption)
                     .ios14ForegroundColor(Color.secondary)
-                    .textSelection(.enabled)
+                    .ios14TextSelectionEnabled()
             }
             Text(settings.localized(draft.hasPendingChanges ? "Not saved yet." : "No pending changes."))
                 .font(.caption)

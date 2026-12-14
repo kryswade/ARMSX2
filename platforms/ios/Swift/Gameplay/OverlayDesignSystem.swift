@@ -86,7 +86,7 @@ struct OverlayFrostBackground: View {
             gradient
         } else {
             ZStack {
-                Rectangle().fill(.regularMaterial)
+                Rectangle().ios14GlassBackground(clear: false, in: Rectangle())
                 gradient.opacity(OverlayTheme.shellGlassTint)
             }
             .ios14Overlay(alignment: .top) {

@@ -186,7 +186,7 @@ extension View {
 
     @ViewBuilder
     func buttonBorderShapeCircleCompat() -> some View {
-        if #available(iOS 17.0, *) { buttonBorderShape(.circle) } else { buttonBorderShape(.capsule) }
+        if #available(iOS 17.0, *) { buttonBorderShape(.circle) } else if #available(iOS 15.0, *) { buttonBorderShape(.capsule) } else { self }
     }
 
     @ViewBuilder
@@ -243,8 +243,8 @@ extension View {
                 }
             }
         } else {
-            background {
-                NavigationLink(
+            ios14Background {
+            NavigationLink(
                     destination: Group {
                         if let value = item.wrappedValue {
                             destination(value)

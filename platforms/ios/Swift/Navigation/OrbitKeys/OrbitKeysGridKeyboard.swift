@@ -138,10 +138,7 @@ struct OrbitKeysGridView: View {
                             }
                     } else {
                         content
-                            .background(
-                                .ultraThinMaterial,
-                                in: RoundedRectangle(cornerRadius: 22, style: .continuous)
-                            )
+                            .ios14GlassBackground(clear: true, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                             .ios14Overlay {
                                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                                     .stroke(.white.opacity(0.08), lineWidth: 0.7)

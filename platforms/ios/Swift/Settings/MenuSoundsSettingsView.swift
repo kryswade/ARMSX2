@@ -104,7 +104,7 @@ struct MenuSoundsSettingsView: View {
                 }
 
                 if !audioPack.usesBundledDefault {
-                    Button(settings.localized("Remove Audio Pack"), role: .destructive) {
+                    IOS14TitledRoleButton(settings.localized("Remove Audio Pack"), role: .destructive) {
                         presentRemoveAudioPackConfirmation()
                     }
                     .controllerAccessibilityActionTarget(

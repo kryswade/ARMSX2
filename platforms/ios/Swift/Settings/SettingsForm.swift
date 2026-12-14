@@ -155,7 +155,7 @@ struct SettingsCardBackground: View {
         } else if #available(iOS 26.0, *) {
             SettingsRowGlass(isClear: clearGlass)
         } else {
-            Rectangle().fill(clearGlass ? .ultraThinMaterial : .regularMaterial)
+            Rectangle().ios14GlassBackground(clear: clearGlass, in: Rectangle())
         }
     }
 

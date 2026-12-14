@@ -75,35 +75,36 @@ struct VirtualPadSkinsPage: View {
             message: layoutImportMessage,
             actions: [.ok]
         )
-        .alert(
-            settings.localized("Rename Layout"),
-            isPresented: Binding<Bool>(
-                get: { layoutPendingRename != nil },
-                set: { if !$0 { layoutPendingRename = nil } }
-            )
-        ) {
-            TextField(settings.localized("Name"), text: $layoutRenameDraft)
-            Button(settings.localized("Rename")) {
-                if let preset = layoutPendingRename {
-                    do {
-                        try layoutPresets.renamePreset(
-                            id: preset.id,
-                            to: layoutRenameDraft
-                        )
-                    } catch {
-                        layoutImportMessage =
-                            "Layout rename failed: \(error.localizedDescription)"
-                        showLayoutImportAlert = true
-                    }
-                }
-                layoutPendingRename = nil
+        .ios14TextInputAlert(
+    title: settings.localized("Rename Layout"),
+    isPresented: Binding(
+        get: { layoutPendingRename != nil },
+        set: { if !$0 { layoutPendingRename = nil } }
+    ),
+    text: $layoutRenameDraft,
+    placeholder: settings.localized("Name"),
+    confirmTitle: settings.localized("Rename"),
+    cancelTitle: settings.localized("Cancel"),
+    message: settings.localized("Choose a new name for this layout."),
+    onConfirm: {
+        if let preset = layoutPendingRename {
+            do {
+                try layoutPresets.renamePreset(
+                    id: preset.id,
+                    to: layoutRenameDraft
+                )
+            } catch {
+                layoutImportMessage =
+                    "Layout rename failed: \(error.localizedDescription)"
+                showLayoutImportAlert = true
             }
-            Button(settings.localized("Cancel"), role: .cancel) {
-                layoutPendingRename = nil
-            }
-        } message: {
-            Text(settings.localized("Choose a new name for this layout."))
         }
+        layoutPendingRename = nil
+    },
+    onCancel: {
+        layoutPendingRename = nil
+    }
+)
         .controllerPrompt(
             settings.localized("Delete Layout?"),
             isPresented: Binding<Bool>(
@@ -165,23 +166,30 @@ struct VirtualPadSkinsPage: View {
             message: skinImportMessage,
             actions: skinImportActions
         )
-        .alert(settings.localized("Rename Skin"), isPresented: Binding<Bool>(
-            get: { skinPendingRename != nil },
-            set: { if !$0 { skinPendingRename = nil } }
-        )) {
-            TextField(settings.localized("Name"), text: $skinRenameDraft)
-            Button(settings.localized("Save")) {
-                if let skin = skinPendingRename {
-                    try? skinLibrary.renameImportedSkin(id: skin.id, to: skinRenameDraft)
-                }
-                skinPendingRename = nil
-            }
-            Button(settings.localized("Cancel"), role: .cancel) {
-                skinPendingRename = nil
-            }
-        } message: {
-            Text(settings.localized("Choose a display name for this imported skin."))
+        .ios14TextInputAlert(
+    title: settings.localized("Rename Skin"),
+    isPresented: Binding(
+        get: { skinPendingRename != nil },
+        set: { if !$0 { skinPendingRename = nil } }
+    ),
+    text: $skinRenameDraft,
+    placeholder: settings.localized("Name"),
+    confirmTitle: settings.localized("Save"),
+    cancelTitle: settings.localized("Cancel"),
+    message: settings.localized("Choose a display name for this imported skin."),
+    onConfirm: {
+        if let skin = skinPendingRename {
+            try? skinLibrary.renameImportedSkin(
+                id: skin.id,
+                to: skinRenameDraft
+            )
         }
+        skinPendingRename = nil
+    },
+    onCancel: {
+        skinPendingRename = nil
+    }
+)
         .controllerPrompt(
             settings.localized("Delete Skin?"),
             isPresented: Binding<Bool>(

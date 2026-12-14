@@ -11,9 +11,7 @@ extension View {
                 content()
             }
         } else {
-            self.overlay(alignment: .bottom) {
-                content()
-            }
+            self.overlay(content(), alignment: .bottom)
         }
     }
 }

@@ -104,8 +104,23 @@ private final class LoopingVideoView: UIView {
         }
         // The output hands frames over as stored; the layer applies the track transform.
         Task { @MainActor [weak self] in
-            let track = try? await AVURLAsset(url: url).loadTracks(withMediaType: .video).first
-            guard let transform = try? await track?.load(.preferredTransform),
+            let asset = AVURLAsset(url: url)
+let transform: CGAffineTransform?
+
+if #available(iOS 15.0, *) {
+    let tracks = try? await asset.loadTracks(withMediaType: .video)
+
+    if let track = tracks?.first {
+        transform = try? await track.load(.preferredTransform)
+    } else {
+        transform = nil
+    }
+} else {
+    transform = asset.tracks(withMediaType: .video)
+        .first?.preferredTransform
+}
+
+guard let transform,
                   let self, currentURL == url else { return }
             inactiveFrameOrientation = switch (transform.a, transform.b) {
             case (_, 1): .right

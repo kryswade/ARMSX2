@@ -174,7 +174,11 @@ struct PadEditorView: View {
         .statusColumnDisabled()
         .ios15PersistentSystemOverlays(.hidden)
         // SwiftUI has no item-only alert that holds a text field, so the request drives isPresented.
-        .alert(
+        .ios14TextInputAlert(
+    title: nameRequest?.title ?? "",
+    isPresented: Binding(
+        get: { nameRequest != nil },
+        set: { if !.alert(
             nameRequest?.title ?? "",
             isPresented: Binding(get: { nameRequest != nil }, set: { if !$0 { nameRequest = nil } }),
             presenting: nameRequest
@@ -183,7 +187,22 @@ struct PadEditorView: View {
             Button(request.confirm) { named(request.purpose) }
                 .disabled(nameDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             Button(request.cancel) {}
+        } { nameRequest = nil } }
+    ),
+    text: $nameDraft,
+    placeholder: nameRequest?.field ?? "",
+    confirmTitle: nameRequest?.confirm ?? "",
+    cancelTitle: nameRequest?.cancel ?? "",
+    requiresNonEmptyText: true,
+    onConfirm: {
+        if let request = nameRequest {
+            named(request.purpose)
         }
+    },
+    onCancel: {
+        nameRequest = nil
+    }
+)
         .fullScreenCover(item: $keyboardRequest, onDismiss: {
             // After the keyboard has gone, since saving can close the editor's own cover.
             if let purpose = typedName { named(purpose) }

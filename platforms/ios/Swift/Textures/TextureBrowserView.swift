@@ -162,7 +162,7 @@ struct TextureBrowserView: View {
                 Toggle(isOn: $shuffles) {
                     Label(settings.localized("Shuffle"), systemImage: "shuffle")
                 }
-                .toggleStyle(.button)
+                .ios14ButtonToggleStyle()
                 .labelStyle(.iconOnly)
                 .controllerAccessibilityToggleTarget(
                     id: "texture-browser.shuffle", label: settings.localized("Shuffle"), isOn: $shuffles)

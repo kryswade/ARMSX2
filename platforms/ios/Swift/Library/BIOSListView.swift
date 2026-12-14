@@ -378,10 +378,10 @@ struct BIOSListView: View {
                     set: { if !$0 { showBIOSReplacementAlert = false } }
                 )
             ) {
-                Button(settings.localized("Cancel"), role: .cancel) {
+                IOS14TitledRoleButton(settings.localized("Cancel"), role: .cancel) {
                     clearPendingBIOSImport()
                 }
-                Button(settings.localized("Replace"), role: .destructive) {
+                IOS14TitledRoleButton(settings.localized("Replace"), role: .destructive) {
                     importBIOSFiles(pendingBIOSImportURLs, allowReplacingExistingFiles: true)
                     clearPendingBIOSImport()
                 }
@@ -395,8 +395,8 @@ struct BIOSListView: View {
                     set: { if !$0 { showRestartAlert = false } }
                 )
             ) {
-                Button(settings.localized("Cancel"), role: .cancel) {}
-                Button(settings.localized("Restart"), role: .destructive) {
+                IOS14TitledRoleButton(settings.localized("Cancel"), role: .cancel) {}
+                IOS14TitledRoleButton(settings.localized("Restart"), role: .destructive) {
                     session.shutdownAndBootBIOS()
                 }
             } message: {

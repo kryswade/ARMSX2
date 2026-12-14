@@ -341,7 +341,7 @@ struct StorageSettingsView: View {
                                         .font(.caption)
                                         .ios14ForegroundColor(Color.secondary)
                                         .lineLimit(2)
-                                        .textSelection(.enabled)
+                                        .ios14TextSelectionEnabled()
                                 }
 
                                 Spacer()
@@ -434,7 +434,7 @@ struct StorageSettingsView: View {
         .navigationTitle(settings.localized("Storage"))
         .navigationBarTitleDisplayMode(.inline)
         .ios14Task {
-            externalLibrary.reload()
+            await externalLibrary.reload()
             await refreshReport()
         }
         .onChangeCompat(of: externalActionMessage) { _, _ in
@@ -515,22 +515,25 @@ struct StorageSettingsView: View {
             message: resultMessage ?? "",
             actions: [.ok]
         )
-        .alert(
-            settings.localized("External Games"),
-            isPresented: Binding(
-                get: {
-                    externalActionMessage != nil
-                        && !showsExternalGamesControllerAlert
-                },
-                set: { if !$0 { externalActionMessage = nil } }
-            )
-        ) {
-            Button(settings.localized("OK")) {
+        .ios14InfoAlert(
+    title: settings.localized("External Games"),
+    message: externalActionMessage ?? "",
+    isPresented: Binding(
+        get: {
+            externalActionMessage != nil
+            && !showsExternalGamesControllerAlert
+        },
+        set: {
+            if !$0 {
                 externalActionMessage = nil
             }
-        } message: {
-            Text(externalActionMessage ?? "")
         }
+    ),
+    okTitle: settings.localized("OK"),
+    onDismiss: {
+        externalActionMessage = nil
+    }
+)
     }
 
     private var showsExternalGamesControllerAlert: Bool {

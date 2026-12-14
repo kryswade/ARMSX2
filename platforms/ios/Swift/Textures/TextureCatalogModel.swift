@@ -192,8 +192,18 @@ final class TextureCatalogModel: Identifiable, ObservableObject {
         let file: URL
         let response: URLResponse
         do {
-            (file, response) = try await URLSession.shared.download(
-                from: pack.download, delegate: TaskTap { tracker.addChild($0.progress, withPendingUnitCount: 1) })
+            if #available(iOS 15.0, *) {
+    (file, response) = try await URLSession.shared.download(
+        from: pack.download,
+        delegate: TaskTap {
+            tracker.addChild($0.progress, withPendingUnitCount: 1)
+        }
+    )
+} else {
+    (file, response) = try await URLSession.shared.ios14Download(
+        from: pack.download
+    )
+}
         } catch {
             try Task.checkCancellation()
             throw TextureDownloadError.unreachable

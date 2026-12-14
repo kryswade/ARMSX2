@@ -107,7 +107,7 @@ struct CheatsSourceURLsSection: View {
             IOS15MultilineTextField(placeholder, text: text)
                 .ios14TextInputAutocapitalizationNever()
                 .autocorrectionDisabled()
-                .font(.caption.monospaced())
+                .font(.system(.caption, design: .monospaced))
                 .accessibilityLabel(label)
             Button(action: onRemove) {
                 Image(systemName: "minus.circle.fill")
