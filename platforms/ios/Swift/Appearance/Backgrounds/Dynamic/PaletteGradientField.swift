@@ -33,6 +33,7 @@ struct PaletteGradientField: View {
     )
 }
 
+    }
     @available(iOS 15.0, *)
 private func drawCurvedGradient(
         context: inout GraphicsContext,
