@@ -51,7 +51,7 @@ struct CheatsPatchesManagerView: View {
     @State private var controllerTarget: ControllerTarget = .done
     @State private var controllerConfirmationIndex = 0
     @State private var instance = UUID()
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
 
     init(
         isoName: String,
@@ -191,7 +191,7 @@ struct CheatsPatchesManagerView: View {
                 ),
                 titleVisibility: .visible
             ) {
-                Button(removalActionTitle, role: .destructive) { performPendingRemoval() }
+                Button(removalActionTitle) { performPendingRemoval() }
                 Button(settings.localized("Cancel"), role: .cancel) { pendingRemoval = nil }
             } message: {
                 Text(removalMessage)
@@ -312,7 +312,7 @@ struct CheatsPatchesManagerView: View {
         Section {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: feedbackIcon)
-                    .foregroundStyle(feedbackColor)
+                    .ios14ForegroundColor(feedbackColor)
                     .accessibilityHidden(true)
                 Text(store.lastMessage ?? "")
                     .font(.callout)
@@ -751,6 +751,6 @@ struct CheatsPatchesManagerView: View {
     }
 
     private func close() {
-        if let onClose { onClose() } else { dismiss() }
+        if let onClose { onClose() } else { presentationMode.wrappedValue.dismiss() }
     }
 }

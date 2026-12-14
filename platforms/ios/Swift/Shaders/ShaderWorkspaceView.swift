@@ -68,7 +68,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .transition(.opacity)
         .animation(.smoothCompat(duration: 0.28), value: detailPresented)
-        .task(id: activePresetToken) {
+        .ios14Task(id: activePresetToken) {
             await model.loadChain(token: activePresetToken, host: host)
             normalizeSelection()
             publishControllerOrder()
@@ -191,10 +191,10 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                     )
                 }
             }
-            .foregroundStyle(
+            .ios14ForegroundColor(
                 settings.appearance.controllerTextAppearance.contentColor ?? .white
             )
-            .tint(settings.appearance.controllerNavigationAccentColor)
+            .accentColor(settings.appearance.controllerNavigationAccentColor)
             .ios15ScrollContentBackground(.hidden)
             .ios14Background {
                 ControllerRightStickScrollTarget(

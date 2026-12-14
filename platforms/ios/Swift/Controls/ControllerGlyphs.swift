@@ -39,7 +39,7 @@ struct ControllerAssetImage: View {
         } else {
             Text(fallback)
                 .font(.system(size: fallbackFontSize, weight: .semibold))
-                .foregroundStyle(fallbackColor)
+                .ios14ForegroundColor(fallbackColor)
                 .minimumScaleFactor(0.5)
         }
     }
@@ -75,7 +75,7 @@ private struct ControllerVectorGlyph: View {
             } else {
                 Text(fallback)
                     .font(.system(size: fallbackFontSize, weight: .semibold))
-                    .foregroundStyle(fallbackColor)
+                    .ios14ForegroundColor(fallbackColor)
                     .minimumScaleFactor(0.5)
             }
         }

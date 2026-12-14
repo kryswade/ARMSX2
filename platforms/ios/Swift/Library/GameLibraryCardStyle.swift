@@ -100,7 +100,7 @@ struct GameCoverThemeGlowModifier: ViewModifier {
                 x: -phase.x * 0.7,
                 y: -phase.y * 0.7
             )
-            .task {
+            .ios14Task {
                 while !Task.isCancelled {
                     let duration = Double.random(in: 0.8...1.35)
                     withAnimation(.easeInOut(duration: duration)) {

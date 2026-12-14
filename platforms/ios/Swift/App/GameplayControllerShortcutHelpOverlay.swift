@@ -168,6 +168,6 @@ struct GameplayControllerShortcutHelpOverlay: View {
     private var plusSymbol: some View {
         Image(systemName: "plus")
             .font(.system(size: 7, weight: .black))
-            .foregroundStyle(themedSecondaryTextColor.opacity(0.72))
+            .ios14ForegroundColor(themedSecondaryTextColor.opacity(0.72))
     }
 }

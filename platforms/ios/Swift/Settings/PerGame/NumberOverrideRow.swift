@@ -75,11 +75,11 @@ struct NumberOverrideRow: View {
             Spacer()
             SettingsInfoButton(title: setting.title, text: SettingsHelp.info(setting.title))
             Text(PerGameText.same(globalText))
-                .font(.callout.monospacedDigit())
+                .font(.callout)
                 .ios14ForegroundColor(Color.secondary)
             Button(settings.localized("Change"), action: change)
                 .buttonStyle(.bordered)
-                .controlSize(.small)
+                .ios14ControlSize(.small)
                 .accessibilityLabel(changeLabel)
         }
         .contentShape(Rectangle())

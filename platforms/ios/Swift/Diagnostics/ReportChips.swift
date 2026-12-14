@@ -92,7 +92,7 @@ struct ReportChips: View {
                     .font(.subheadline)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         isSelected ? Color.white : Color.primary
                     )
                     .background(

@@ -15,7 +15,7 @@ struct ThemeGalleryView: View {
     }
 
     let controllerInput: MenuControllerInputRouter?
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @State private var settings = SettingsStore.shared
     @State private var gallery = ThemeGalleryStore.shared
     @State private var page: Page = .themes
@@ -87,7 +87,7 @@ struct ThemeGalleryView: View {
                     Spacer()
                     Text(settings.localized(previewTitle))
                         .font(.headline)
-                        .foregroundStyle(settings.appearance.controllerTextAppearance.focusedColor)
+                        .ios14ForegroundColor(settings.appearance.controllerTextAppearance.focusedColor)
                         .padding(.horizontal, 22)
                         .padding(.vertical, 12)
                         .glassSurface(clear: true, forceClear: true, cornerRadius: 30)
@@ -380,7 +380,7 @@ struct ThemeGalleryView: View {
         if let customPreviewSnapshot { gallery.preserveCustomSnapshot(customPreviewSnapshot) }
         gallery.preserveCustomTheme(settings.appearance)
         endPreview()
-        dismiss()
+        presentationMode.wrappedValue.dismiss()
     }
 
     private func selectSavedTheme(_ theme: SavedAppearanceTheme) {
@@ -447,7 +447,7 @@ struct ThemeGalleryView: View {
         endPreview()
         restoreOriginalTheme()
         didApply = true
-        dismiss()
+        presentationMode.wrappedValue.dismiss()
     }
 
     private func restoreOriginalTheme() {

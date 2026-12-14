@@ -22,7 +22,7 @@ struct OrbitKeysSettingsPanel: View {
                     Button(action: onClose) {
                         Image(systemName: "xmark")
                             .font(.system(size: 11, weight: .black))
-                            .foregroundStyle(themeAccent)
+                            .ios14ForegroundColor(themeAccent)
                             .frame(width: 28, height: 28)
                             .keyboardGlassStyle(clearGlassLevel: model.clearGlassLevel, cornerRadius: 14)
                     }
@@ -59,7 +59,7 @@ struct OrbitKeysSettingsPanel: View {
             cornerRadius: 20
         )
         .font(.footnote.weight(.semibold))
-        .tint(themeAccent)
+        .accentColor(themeAccent)
     }
 }
 
@@ -164,7 +164,7 @@ private struct OrbitKeysSettingsControls: View {
                         Label("Transparency", systemImage: "slider.horizontal.3")
                         Spacer()
                         Text("\(Int((model.clearGlassLevel * 100).rounded()))%")
-                            .font(.caption.monospacedDigit().weight(.bold))
+                            .font(.caption.weight(.bold))
                             .ios14ForegroundColor(Color.secondary)
                     }
 

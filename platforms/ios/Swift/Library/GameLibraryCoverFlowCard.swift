@@ -111,7 +111,7 @@ struct GameLibraryCoverFlowCard: View {
                                         weight: .semibold
                                     )
                                 )
-                                .foregroundStyle(
+                                .ios14ForegroundColor(
                                     controllerFocused
                                         ? style.cardFocusedColor
                                         : contentTextColour

@@ -71,7 +71,7 @@ struct GameLibraryNowRunningControllerFocusModifier: ViewModifier {
         Group {
             if isFocused {
                 content
-                    .foregroundStyle(action == .stop ? Color.red : Color.white)
+                    .ios14ForegroundColor(action == .stop ? Color.red : Color.white)
                     .ios14Background {
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
                             .fill(Color.black.opacity(0.2))
@@ -84,7 +84,7 @@ struct GameLibraryNowRunningControllerFocusModifier: ViewModifier {
                     .shadow(color: .black.opacity(0.1), radius: 4, y: 2)
             } else {
                 content
-                    .foregroundStyle(action == .stop ? Color.red : Color.white)
+                    .ios14ForegroundColor(action == .stop ? Color.red : Color.white)
             }
         }
             .focusEffectDisabledCompat()
@@ -96,7 +96,7 @@ struct GameLibraryNowRunningControllerFocusModifier: ViewModifier {
                 orbScale: 0.85,
                 priority: 20
             )
-            .tint(action == .stop ? .red : accentColour)
+            .accentColor(action == .stop ? .red : accentColour)
             .zIndex(isFocused ? 20 : 0)
             .animation(
                 reduceMotion

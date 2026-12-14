@@ -155,7 +155,7 @@ struct VirtualControllerView: View {
         .onDisappear {
             stopAuxiliaryInputs()
         }
-        .task(id: v2CacheKey) {
+        .ios14Task(id: v2CacheKey) {
             v2Layout = SkinManifestRuntimeLayout.make(
                 for: effectiveSkinDescriptor,
                 isLandscape: isLandscape,

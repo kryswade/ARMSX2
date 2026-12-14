@@ -383,7 +383,7 @@ struct GameListView: View {
                     )
             }
             // Tints UIKit's compact overflow ellipsis like the drawn toolbar symbols.
-            .tint(accentColour)
+            .accentColor(accentColour)
             .alert(settings.localized("Cover Source"), isPresented: $controller.showCoverTemplateEditor) {
                 TextField("https://.../${serial}.jpg", text: $controller.coverTemplateDraft)
                     .textInputAutocapitalization(.never)

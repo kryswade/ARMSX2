@@ -76,7 +76,7 @@ struct PerGameLivePreviewSection: View {
                 Text(title)
                 Spacer()
                 Text("\(Int(value.wrappedValue))s")
-                    .monospacedDigit()
+
             }
             Slider(value: value, in: range, step: 1)
                 .accessibilityLabel(title)

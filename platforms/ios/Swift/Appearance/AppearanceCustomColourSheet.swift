@@ -155,7 +155,7 @@ private struct ControllerCustomColourEditor: View {
     let onRemove: () -> Void
 
     @State private var colour: Color
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
 
     init(
         title: String,
@@ -200,7 +200,7 @@ private struct ControllerCustomColourEditor: View {
                     Section {
                         IOS14RoleButton {
                             onRemove()
-                            dismiss()
+                            presentationMode.wrappedValue.dismiss()
                         } label: {
                             Label(SettingsStore.shared.localized("Remove Custom Colour"), systemImage: "trash")
                         }
@@ -211,12 +211,12 @@ private struct ControllerCustomColourEditor: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(SettingsStore.shared.localized("Cancel")) { dismiss() }
+                    Button(SettingsStore.shared.localized("Cancel")) { presentationMode.wrappedValue.dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(SettingsStore.shared.localized("Save")) {
                         onSave(colour)
-                        dismiss()
+                        presentationMode.wrappedValue.dismiss()
                     }
                     .font(.body.weight(.semibold))
                 }

@@ -467,7 +467,7 @@ struct GameLibraryViewOptionsPanel: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .foregroundStyle(isProminent ? accentColour : Color.primary)
+        .ios14ForegroundColor(isProminent ? accentColour : Color.primary)
         .glassSurface(
             tint: isProminent ? accentColour.opacity(0.16) : nil,
             interactive: true,
@@ -573,7 +573,7 @@ struct ExperimentalLibrarySliderRow: View {
                 Spacer()
                 Text(format(value))
                     .ios14ForegroundColor(Color.secondary)
-                    .monospacedDigit()
+
             }
             Slider(
                 value: previewingValue,

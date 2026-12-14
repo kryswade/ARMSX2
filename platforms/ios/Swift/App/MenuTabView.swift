@@ -300,7 +300,6 @@ struct MenuTabView: View {
                                     gameRenamePresented = $0
                                 }
                             )
-                            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                         case 1:
                             BIOSListView(
                                 controllerInput: activeControllerInput,
@@ -345,7 +344,6 @@ struct MenuTabView: View {
                                         }
                                     )
                                         // Past AX3 the favorite star covers the cover art.
-                                        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                                         .environment(\.menuTabIsActive, true)
                                         .environment(
                                             \.menuLargeTitleIsSource,

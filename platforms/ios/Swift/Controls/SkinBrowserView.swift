@@ -81,7 +81,6 @@ struct SkinBrowserView: View {
                 )
                 .pickerStyle(.segmented)
                 .labelsHidden()
-                .listRowSeparator(.hidden)
             }
 
             if !catalog.skins.isEmpty && filteredSkins.isEmpty {
@@ -111,7 +110,7 @@ struct SkinBrowserView: View {
             controllerColumns.order,
             links: controllerColumns.links
         )
-        .task { await catalog.fetch() }
+        .ios14Task { await catalog.fetch() }
         .refreshable { await catalog.fetch(force: true) }
         .controllerPrompt(
             settings.localized("Skin Install"),
@@ -286,7 +285,7 @@ struct SkinBrowserView: View {
                 Button {
                     previewSkin = skin
                 } label: {
-                    AsyncImage(url: url) { image in
+                    IOS14AsyncImage(url: url) { image in
                         image.resizable().aspectRatio(contentMode: .fit)
                     } placeholder: {
                         RoundedRectangle(cornerRadius: 8)
@@ -346,7 +345,7 @@ struct SkinBrowserView: View {
                     Task { await installer.install(skin) }
                 }
                 .buttonStyle(.bordered)
-                .controlSize(.small)
+                .ios14ControlSize(.small)
                 .controllerAccessibilityActionTarget(id: "skin.get.\(skin.file)", label: "Get \(skin.name)") {
                     Task { await installer.install(skin) }
                 }
@@ -420,11 +419,11 @@ private struct SkinPreviewSheet: View {
     @ObservedObject var observationHub = ObservationHub.shared
     let skin: CatalogSkin
     let controllerInput: MenuControllerInputRouter?
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
 
     var body: some View {
         IOS15NavigationContainer {
-            AsyncImage(url: SkinCatalog.previewURL(for: skin)) { image in
+            IOS14AsyncImage(url: SkinCatalog.previewURL(for: skin)) { image in
                 image.resizable().aspectRatio(contentMode: .fit)
             } placeholder: {
                 ProgressView()
@@ -434,7 +433,7 @@ private struct SkinPreviewSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(SettingsStore.shared.localized("Done")) { dismiss() }
+                    Button(SettingsStore.shared.localized("Done")) { presentationMode.wrappedValue.dismiss() }
                 }
             }
         }
@@ -445,7 +444,7 @@ private struct SkinPreviewSheet: View {
             scopeKey: "skin-browser.preview",
             priority: 720,
             onBack: {
-                dismiss()
+                presentationMode.wrappedValue.dismiss()
                 return true
             },
             usesExplicitTargetGeometryOnly: true

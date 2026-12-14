@@ -245,7 +245,7 @@ private struct LegacyGlassMenuTabBar: View {
                                     weight: .medium
                                 )
                             )
-                            .symbolRenderingMode(.monochrome)
+                            .ios14SymbolRenderingMode(.monochrome)
                             .scaleEffect(selection == index ? 1.06 : 1)
 
                         if layout.showsLabels {
@@ -264,7 +264,7 @@ private struct LegacyGlassMenuTabBar: View {
                             .minimumScaleFactor(0.7)
                         }
                     }
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         controllerFocused
                             ? accentColour
                             : secondaryTextColour
@@ -353,7 +353,7 @@ private struct OriginalLegacyGlassMenuTabBar: View {
                                     weight: .medium
                                 )
                             )
-                            .symbolRenderingMode(.monochrome)
+                            .ios14SymbolRenderingMode(.monochrome)
                             .scaleEffect(selection == index ? 1.06 : 1)
 
                         if layout.showsLabels {
@@ -372,7 +372,7 @@ private struct OriginalLegacyGlassMenuTabBar: View {
                             .minimumScaleFactor(0.7)
                         }
                     }
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         selection == index
                             ? accentColour
                             : secondaryTextColour

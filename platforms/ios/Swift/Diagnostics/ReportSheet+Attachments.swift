@@ -62,13 +62,13 @@ extension ReportSheet {
 
     @ViewBuilder var frameSection: some View {
         if let frameThumb {
-            Section(settings.localized("Paused frame")) {
+            Section(header: Text(settings.localized("Paused frame"))) {
                 Image(uiImage: frameThumb)
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 120)
                     .accessibilityHidden(true)
-                Button(settings.localized("Remove"), role: .destructive) { self.frameThumb = nil }
+                Button(settings.localized("Remove")) { self.frameThumb = nil }
                     .controllerAccessibilityTargetID("report.frame-remove")
                     .disabled(working)
             }
@@ -76,7 +76,7 @@ extension ReportSheet {
     }
 
     var photoSection: some View {
-        Section(settings.localized("Photo (optional)")) {
+        Section(header: Text(settings.localized("Photo (optional)"))) {
             if let photoThumb {
                 Image(uiImage: photoThumb)
                     .resizable()
@@ -88,7 +88,7 @@ extension ReportSheet {
                 .controllerAccessibilityTargetID("report.photo")
                 .disabled(attachmentBusy)
             if photoThumb != nil {
-                Button(settings.localized("Remove"), role: .destructive) {
+                Button(settings.localized("Remove")) {
                     photoJPEG = nil
                     photoThumb = nil
                 }
@@ -151,7 +151,7 @@ extension ReportSheet {
                 guard let url = try? result.get().first else { return }
                 if mode == .photo { setPhoto { ReportAttachments.photoData(from: url) } } else { attachCrash(url) }
             }
-            .task {
+            .ios14Task {
                 // The thumbnail decides what ships: a frame that can't be shown is not sent.
                 frameThumb = request.pausedFramePNG.flatMap(ReportAttachments.thumbnail(of:))
                 let id = request.sessionID

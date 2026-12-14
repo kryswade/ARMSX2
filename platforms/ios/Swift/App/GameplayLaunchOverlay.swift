@@ -121,8 +121,8 @@ struct FluidGameplayLaunchCard: View {
                transition.isFavorite || showsUnselectedFavoriteIndicator {
                 Image(systemName: transition.isFavorite ? "star.fill" : "star")
                     .font(.callout.weight(.semibold))
-                    .foregroundStyle(
-                        transition.isFavorite ? .yellow : .white.opacity(0.86)
+                    .ios14ForegroundColor(
+                        transition.isFavorite ? Color.yellow : Color.white.opacity(0.86)
                     )
                     .padding(10)
                     .shadow(color: .black.opacity(0.28), radius: 4, y: 2)

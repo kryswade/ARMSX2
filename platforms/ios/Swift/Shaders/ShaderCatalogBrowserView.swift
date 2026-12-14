@@ -15,7 +15,7 @@ struct ShaderCatalogBrowserView: View {
     let onSelect: @MainActor (String) -> Void
     var controllerInput: MenuControllerInputRouter? = nil
 
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @StateObject private var catalog = ShaderCatalog()
     @StateObject private var installer = ShaderCatalogInstaller()
     @State private var searchText = ""
@@ -130,7 +130,7 @@ struct ShaderCatalogBrowserView: View {
             scopeKey: "shader-catalog-browser",
             priority: 720,
             onBack: {
-                dismiss()
+                presentationMode.wrappedValue.dismiss()
                 return true
             },
             usesExplicitTargetGeometryOnly: true,
@@ -140,7 +140,7 @@ struct ShaderCatalogBrowserView: View {
             preferredInitialFocusLabel: controllerTargetOrder.first,
             declaredTargetOrder: controllerTargetOrder
         )
-        .task { await catalog.load() }
+        .ios14Task { await catalog.load() }
         .refreshable { await catalog.load(force: true) }
         .onDisappear {
             catalog.cancelPresentationWork()
@@ -195,16 +195,16 @@ struct ShaderCatalogBrowserView: View {
             } else if let token = installer.presetToken(for: entry) {
                 Button(localized("Use")) {
                     onSelect(token)
-                    dismiss()
+                    presentationMode.wrappedValue.dismiss()
                 }
                 .buttonStyle(.bordered)
-                .controlSize(.small)
+                .ios14ControlSize(.small)
                 .controllerAccessibilityActionTarget(
                     id: "shader-catalog.use." + entry.id,
                     label: String(format: localized("Use %@"), entry.name)
                 ) {
                     onSelect(token)
-                    dismiss()
+                    presentationMode.wrappedValue.dismiss()
                 }
             } else if installer.installed[entry.id] != nil {
                 Text(localized("Installed"))
@@ -215,7 +215,7 @@ struct ShaderCatalogBrowserView: View {
                     install(entry)
                 }
                 .buttonStyle(.bordered)
-                .controlSize(.small)
+                .ios14ControlSize(.small)
                 .controllerAccessibilityActionTarget(
                     id: targetID(entry),
                     label: entry.name
@@ -282,7 +282,7 @@ struct ShaderCatalogBrowserView: View {
             Image(systemName: copiedLinkID == entry.id ? "checkmark" : "link")
         }
         .buttonStyle(.bordered)
-        .controlSize(.small)
+        .ios14ControlSize(.small)
         .accessibilityLabel(localized("Copy Shader Link"))
         .controllerAccessibilityActionTarget(
             id: linkTargetID(entry),

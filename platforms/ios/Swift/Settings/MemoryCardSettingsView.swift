@@ -76,7 +76,7 @@ struct MemoryCardSettingsView: View {
                     ForEach(availableCards, id: \.self) { card in
                         HStack {
                             Image(systemName: (slot1Card == card || slot2Card == card) ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle((slot1Card == card || slot2Card == card) ? .green : .secondary)
+                                .ios14ForegroundColor((slot1Card == card || slot2Card == card) ? Color.green : Color.secondary)
                             Text(card)
                             Spacer()
                             Button {

@@ -101,7 +101,7 @@ struct ControllerButtonGlyph: View {
         } else if let element, let symbol = element.sfSymbolsName, !symbol.isEmpty {
             Image(systemName: symbol)
                 .font(symbolFont)
-                .symbolRenderingMode(.hierarchical)
+                .ios14SymbolRenderingMode(.hierarchical)
                 .accessibilityLabel(element.localizedName ?? button.title)
         } else {
             Text(shortTitle)

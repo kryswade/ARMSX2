@@ -19,7 +19,7 @@ struct TextureBrowserView: View {
 
     let model: TextureCatalogModel
     let controllerInput: MenuControllerInputRouter?
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.openURL) private var openURL
     @State private var settings = SettingsStore.shared
     @State private var sort = TextureSort.game
@@ -80,7 +80,7 @@ struct TextureBrowserView: View {
                 if creator != nil {
                     creator = nil
                 } else if model.active == nil {
-                    dismiss()
+                    presentationMode.wrappedValue.dismiss()
                 }
                 return true
             },
@@ -124,11 +124,11 @@ struct TextureBrowserView: View {
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
             Button(settings.localized("Done")) {
-                if model.active == nil { dismiss() }
+                if model.active == nil { presentationMode.wrappedValue.dismiss() }
             }
             .opacity(model.active == nil ? 1 : 0.4)
             .controllerAccessibilityActionTarget(id: "texture-browser.done", label: settings.localized("Done")) {
-                if model.active == nil { dismiss() }
+                if model.active == nil { presentationMode.wrappedValue.dismiss() }
             }
         }
         ToolbarItem(placement: .navigationBarTrailing) {
@@ -266,8 +266,8 @@ struct TextureBrowserView: View {
             .ios14Overlay {
                 if installing {
                     ProgressView()
-                        .controlSize(.large)
-                        .tint(.white)
+                        .ios14ControlSize(.large)
+                        .accentColor(.white)
                         .padding(12)
                         .ios14Background(.black.opacity(0.55), in: Circle())
                 }
@@ -322,7 +322,7 @@ struct TextureBrowserView: View {
                     .ios14ForegroundColor(Color.white.opacity(0.85))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 if let avatar = group.avatar {
-                    AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
+                    IOS14AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
                         .frame(width: width, height: width * 1.1)
                 }
                 LinearGradient(colors: [.clear, .black.opacity(0.8)], startPoint: .center, endPoint: .bottom)

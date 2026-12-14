@@ -590,7 +590,7 @@ struct QuickMenuView: View {
         if virtualPadHiddenByController {
             Text(settings.localized("Hidden while controller is connected"))
                 .font(.caption)
-                .foregroundStyle(
+                .ios14ForegroundColor(
                     settings.appearance.controllerQuickMenuTextAppearance.secondaryColor
                         ?? OverlayTheme.textSecondary
                 )

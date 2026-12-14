@@ -75,7 +75,7 @@ struct TexturePacksView<Options: View>: View {
         }
         .navigationTitle(settings.localized("Texture Packs"))
         .navigationBarTitleDisplayMode(.inline)
-        .task {
+        .ios14Task {
             await reload()
             await catalog.load()
         }
@@ -152,7 +152,7 @@ struct TexturePacksView<Options: View>: View {
     private func row(_ pack: TexturePack, running: Bool) -> some View {
         HStack(spacing: 12) {
             Image(systemName: running ? "play.circle.fill" : "photo.stack")
-                .foregroundStyle(running ? Color.accentColor : .secondary)
+                .ios14ForegroundColor(running ? Color.accentColor : Color.secondary)
                 .frame(width: 24)
 
             VStack(alignment: .leading, spacing: 4) {

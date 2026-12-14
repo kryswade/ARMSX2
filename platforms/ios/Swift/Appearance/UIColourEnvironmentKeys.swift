@@ -157,7 +157,7 @@ struct UIAccentIconLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 8) {
             configuration.icon
-                .symbolRenderingMode(.monochrome)
+                .ios14SymbolRenderingMode(.monochrome)
                 .ios14ForegroundColor(accentColour)
             configuration.title
         }
@@ -168,7 +168,7 @@ private struct UICriticalForegroundStyleModifier: ViewModifier {
     @Environment(\.uiCriticalTextColour) private var criticalTextColour
 
     func body(content: Content) -> some View {
-        content.foregroundStyle(criticalTextColour)
+        content.ios14ForegroundColor(criticalTextColour)
     }
 }
 

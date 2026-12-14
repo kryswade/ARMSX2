@@ -13,7 +13,7 @@ struct ControllerFocusBoxParticleOutline: View {
     let performanceOptimized: Bool
 
     private var closedColors: [Color] {
-        guard let first = colors.first else { return [.blue, .cyan, .blue] }
+        guard let first = colors.first else { return [.blue, Color(red: 0, green: 1, blue: 1), .blue] }
         return colors + [first]
     }
 

@@ -58,7 +58,7 @@ struct PadEditorPieces: View {
         let p = editor.resolved(geometry.id)
         return Text(verbatim: "W \(Int((p.scaleX * 100).rounded()))% · H \(Int((p.scaleY * 100).rounded()))%")
             .font(.caption)
-            .monospacedDigit()
+
             .ios14ForegroundColor(OverlayTheme.textPrimary)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
@@ -378,7 +378,7 @@ struct PadEditorGameArea: View {
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: cover != nil)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-        .task(id: url) {
+        .ios14Task(id: url) {
             guard let url else {
                 cover = nil
                 return

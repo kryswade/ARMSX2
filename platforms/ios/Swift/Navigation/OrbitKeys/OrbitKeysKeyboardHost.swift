@@ -148,7 +148,7 @@ struct OrbitKeysKeyboardView: View {
             )
         }
         .preferredColorScheme(.dark)
-        .tint(accentColour)
+        .accentColor(accentColour)
         .onAppear(perform: openKeyboard)
         .onChangeCompat(of: model.isKeyboardVisible, handleVisibilityChange)
         .onDisappear(perform: releaseResources)
@@ -526,7 +526,7 @@ struct OrbitKeysKeyboardView: View {
                 : "sparkles"
         )
         .font(.subheadline.weight(.bold))
-        .foregroundStyle(message == "Text inserted" ? .green : .orange)
+        .ios14ForegroundColor(message == "Text inserted" ? Color.green : Color.orange)
         .padding(.horizontal, 16)
         .frame(height: 42)
         .orbitKeysGlassSurface(

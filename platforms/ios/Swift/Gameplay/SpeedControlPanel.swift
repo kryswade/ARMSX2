@@ -6,7 +6,7 @@ import SwiftUI
 struct SpeedControlPanel: View {
     @ObservedObject var observationHub = ObservationHub.shared
     @ObservedObject var settings: SettingsStore
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.menuControllerInputRouter) private var controllerInput
     @State private var hardcoreActive = false
     var onClose: (() -> Void)? = nil
@@ -21,7 +21,7 @@ struct SpeedControlPanel: View {
     var body: some View {
         IOS15NavigationContainer {
             Form {
-                Section(settings.localized("Fast Forward")) {
+                Section(header: Text(settings.localized("Fast Forward"))) {
                     Toggle(
                         settings.localized("Enable Fast Forward"),
                         isOn: fastForwardEnabledBinding
@@ -40,14 +40,14 @@ struct SpeedControlPanel: View {
                 }
 
                 if hardcoreActive {
-                    Section(settings.localized("Hardcore Mode")) {
+                    Section(header: Text(settings.localized("Hardcore Mode"))) {
                         Text(settings.localized("Hardcore mode blocks slowdown and frame advance. Fast forward stays available; Normal Speed is locked at 100% or higher."))
                             .font(.caption)
                             .ios14ForegroundColor(Color.secondary)
                     }
                 }
 
-                Section(settings.localized("How It Works")) {
+                Section(header: Text(settings.localized("How It Works"))) {
                     Text(settings.localized("The FPS Target changes display presentation without slowing CPU, audio, or game timing. Fast Forward remains a separate emulation-speed control."))
                         .font(.caption)
                         .ios14ForegroundColor(Color.secondary)
@@ -58,7 +58,7 @@ struct SpeedControlPanel: View {
                         Text(Self.formatPercent(SettingsStore.normalSpeedScalar(
                             frameLimiterEnabled: settings.frameLimiterEnabled)))
                             .ios14ForegroundColor(Color.secondary)
-                            .font(.callout.monospacedDigit())
+                            .font(.callout)
                     }
                 }
             }
@@ -104,7 +104,7 @@ struct SpeedControlPanel: View {
     }
 
     private func close() {
-        if let onClose { onClose() } else { dismiss() }
+        if let onClose { onClose() } else { presentationMode.wrappedValue.dismiss() }
     }
 
     private var fastForwardEnabledBinding: Binding<Bool> {

@@ -33,7 +33,7 @@ struct AnimatedLibraryBackgroundView: View {
                 )
             }
         }
-        .task(id: "\(url.path)|\(reduceMotion)") {
+        .ios14Task(id: "\(url.path)|\(reduceMotion)") {
             if staticImage == nil {
                 let firstFrameLoader = Task.detached(priority: .utility) {
                     AnimatedBackgroundLoader.staticImage(from: url)

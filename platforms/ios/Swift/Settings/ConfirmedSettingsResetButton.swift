@@ -39,7 +39,7 @@ struct ConfirmedSettingsResetButton: View {
     }
 
     var body: some View {
-        Button(role: .destructive, action: confirm) {
+        Button(action: confirm) {
             HStack(spacing: 12) {
                 Text(title)
                 Spacer(minLength: 8)

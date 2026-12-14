@@ -56,7 +56,7 @@ struct PerGameShaderSection: View {
                             .ios14TertiaryForeground()
                     }
                 }
-                .tint(.primary)
+                .accentColor(.primary)
                 .controllerAccessibilityActionTarget(
                     id: "per-game.graphics.shader-preset",
                     label: settings.localized("Preset"),

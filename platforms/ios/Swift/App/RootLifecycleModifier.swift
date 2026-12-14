@@ -59,7 +59,7 @@ struct RootLifecycleModifier: ViewModifier {
             Task.detached(priority: .utility) { TexturePackLibrary.sweepStaging(in: textureRoot) }
             scheduleGameplayControllerHelpIfReady()
         }
-        .task {
+        .ios14Task {
             session.startAutomaticGameIfNeeded()
         }
         .onChangeCompat(of: session.automaticGameStartupPending) { _, pending in

@@ -305,7 +305,7 @@ private struct DynamicThumbstickVisual: View {
                 .offset(dragOffset)
         }
         .frame(width: radius * 2, height: radius * 2)
-        .task(id: maximumPullPulseToken) {
+        .ios14Task(id: maximumPullPulseToken) {
             guard maximumPullPulseToken > 0 else {
                 maximumPullPulseProgress = 0
                 return

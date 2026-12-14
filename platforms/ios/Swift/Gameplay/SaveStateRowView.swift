@@ -130,7 +130,7 @@ struct SaveStateRowView: View {
             HStack(spacing: 6) {
                 Text(title)
                     .font(layout == .stacked ? .body.weight(.semibold) : .subheadline.weight(.semibold))
-                    .foregroundStyle(row.occupied ? OverlayTheme.textPrimary : OverlayTheme.textSecondary)
+                    .ios14ForegroundColor(row.occupied ? OverlayTheme.textPrimary : OverlayTheme.textSecondary)
                     .lineLimit(1)
                 if row.isLocked {
                     Image(systemName: "lock.fill")
@@ -354,19 +354,19 @@ private struct SaveStateButtonLabel: View {
         HStack(spacing: 6) {
             if isBusy {
                 ProgressView()
-                    .controlSize(.small)
-                    .tint(foreground)
+                    .ios14ControlSize(.small)
+                    .accentColor(foreground)
             } else if !dynamicTypeSize.isAccessibilitySize {
                 Image(systemName: systemImage)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(filled || !isEnabled || !accentIcon ? foreground : accentColour)
+                    .ios14ForegroundColor(filled || !isEnabled || !accentIcon ? foreground : accentColour)
             }
             Text(title)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(foreground)
+        .ios14ForegroundColor(foreground)
         .padding(.horizontal, 12)
         .frame(minWidth: width ?? 44, maxWidth: width == nil ? .infinity : nil, minHeight: 44)
         .ios14Background {

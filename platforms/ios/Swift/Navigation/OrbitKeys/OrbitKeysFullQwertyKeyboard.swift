@@ -691,11 +691,11 @@ private struct OrbitKeysFullQwertyKeyButton: View {
                         weight: .bold
                     )
                 )
-                .foregroundStyle(labelColor)
+                .ios14ForegroundColor(labelColor)
         } else {
             Text(key.label)
                 .font(labelFont)
-                .foregroundStyle(labelColor)
+                .ios14ForegroundColor(labelColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.62)
                 .padding(.horizontal, 3)

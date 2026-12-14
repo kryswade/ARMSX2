@@ -18,7 +18,7 @@ private struct ShaderPackInstallOptionsView: View {
     let onFolder: () -> Void
     let onBasePack: () -> Void
 
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
 
     private let targetOrder = [
         "shader-install.zip",
@@ -53,13 +53,13 @@ private struct ShaderPackInstallOptionsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button(localized("Cancel")) { dismiss() }
+                    Button(localized("Cancel")) { presentationMode.wrappedValue.dismiss() }
                         .controllerAccessibilityActionTarget(
                             id: "shader-install.cancel",
                             label: localized("Cancel"),
                             activationFeedback: .back
                         ) {
-                            dismiss()
+                            presentationMode.wrappedValue.dismiss()
                         }
                 }
             }
@@ -70,7 +70,7 @@ private struct ShaderPackInstallOptionsView: View {
                 priority: 760,
                 orbStyle: .liquidGlass,
                 onBack: {
-                    dismiss()
+                    presentationMode.wrappedValue.dismiss()
                     return true
                 },
                 usesExplicitTargetGeometryOnly: true,
@@ -98,7 +98,7 @@ private struct ShaderPackInstallOptionsView: View {
     }
 
     private func dismissThen(_ action: @escaping () -> Void) {
-        dismiss()
+        presentationMode.wrappedValue.dismiss()
         Task { @MainActor in
             await Task.yield()
             action()
@@ -165,7 +165,7 @@ struct ShaderChainSection: View {
                         .ios14TertiaryForeground()
                 }
             }
-            .tint(.primary)
+            .accentColor(.primary)
             .controllerAccessibilityActionTarget(
                 id: "shader-chain.preset",
                 label: localized("Preset")
@@ -187,7 +187,7 @@ struct ShaderChainSection: View {
                     )
                 }
             }
-            .task(id: presetRef) {
+            .ios14Task(id: presetRef) {
                 await params.load(token: presetRef)
             }
 

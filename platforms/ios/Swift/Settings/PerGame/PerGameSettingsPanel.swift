@@ -8,7 +8,7 @@ import UIKit
 
 struct PerGameSettingsPanel: View {
     @ObservedObject var observationHub = ObservationHub.shared
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.uiAccentColour) private var accentColour
     @Environment(\.uiContextMenuColour) private var panelTextColour
     @Environment(\.uiContextMenuSecondaryColour) private var panelSecondaryTextColour
@@ -28,7 +28,7 @@ struct PerGameSettingsPanel: View {
                 // Own both colours: inherited theme text and the native
                 // disabled prominent style can make this action look black.
                 // Save remains visibly disabled after committing.
-                .foregroundStyle(
+                .ios14ForegroundColor(
                     Color.white.opacity(isEnabled || confirmsSave ? 1 : 0.6)
                 )
                 .padding(.horizontal, 18)
@@ -208,7 +208,7 @@ struct PerGameSettingsPanel: View {
                     PerGameSettingsControllerCoordinator.saveControllerTargetID,
                 ]
             )
-            .task(id: controller.perGameControllerScopeKey(layout: layout)) {
+            .ios14Task(id: controller.perGameControllerScopeKey(layout: layout)) {
                 guard controllerInput?.hasConnectedController == true,
                       controllerInput?.isControllerNavigationEnabled == true else {
                     return
@@ -238,7 +238,7 @@ struct PerGameSettingsPanel: View {
             livePreview.suppressNextLivePreviewChange = true
         }
         .allowsHitTesting(!livePreview.livePreviewSessionIsFinishing)
-        .tint(accentColour)
+        .accentColor(accentColour)
         .accessibilityElement(children: .contain)
         .accessibilityAction(.escape) { _ = handleSharedControllerBack() }
         .onChangeCompat(of: draft.hasPendingChanges) { _, pending in
@@ -422,7 +422,6 @@ struct PerGameSettingsPanel: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
 
     @ViewBuilder
@@ -508,7 +507,7 @@ struct PerGameSettingsPanel: View {
                 attemptCancel()
             }
             .buttonStyle(.bordered)
-            .controlSize(compact ? .regular : .large)
+            .ios14ControlSize(compact ? .regular : .large)
             .frame(maxWidth: .infinity)
             .controllerAccessibilityActionTarget(
                 id: PerGameSettingsControllerCoordinator.closeControllerTargetID,
@@ -661,7 +660,7 @@ struct PerGameSettingsPanel: View {
         if let onDone {
             onDone()
         } else {
-            dismiss()
+            presentationMode.wrappedValue.dismiss()
         }
     }
 

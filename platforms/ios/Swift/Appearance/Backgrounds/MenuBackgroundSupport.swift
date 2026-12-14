@@ -342,7 +342,6 @@ struct MenuBackgroundListRowModifier: ViewModifier {
                 .padding(.vertical, 8)
                 .ios14Background(reduceTransparency ? Color(.systemBackground) : Color(.secondarySystemBackground).opacity(0.94), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
-                .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
         } else {
             content
@@ -389,7 +388,6 @@ struct GameCardTintMenuBackgroundListRowModifier: ViewModifier {
                         trailing: 12
                     )
                 )
-                .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
         } else {
             content

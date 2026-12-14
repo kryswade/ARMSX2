@@ -68,7 +68,7 @@ struct ChangeDiscPanel: View {
                 preferredInitialFocusLabel: rows.first ?? Self.close,
                 declaredTargetOrder: order
             )
-            .task(id: scopeKey) {
+            .ios14Task(id: scopeKey) {
                 // As in the pause menu, registering is passive, so ask to enter once the rows mount.
                 await Task.yield()
                 guard !Task.isCancelled else { return }
@@ -191,7 +191,7 @@ struct ChangeDiscPanel: View {
                 if discs.isEmpty {
                     OverlaySectionCard {
                         Text(settings.localized("No disc images found"))
-                            .foregroundStyle(
+                            .ios14ForegroundColor(
                                 settings.appearance.controllerQuickMenuTextAppearance.secondaryColor
                                     ?? OverlayTheme.textSecondary
                             )

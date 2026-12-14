@@ -20,7 +20,6 @@ struct GameLibraryListLayout: View {
                 if controllerInput == nil {
                     GameLibraryTouchLongPressLayer(library: library, controller: controller)
                         .listRowInsets(EdgeInsets())
-                        .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                 }
                 if controllerInput != nil {
@@ -37,7 +36,6 @@ struct GameLibraryListLayout: View {
                     }
                     .frame(height: 0)
                     .listRowInsets(EdgeInsets())
-                    .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)
                 }
                 if showsPageOwnedLargeTitle {
@@ -46,12 +44,10 @@ struct GameLibraryListLayout: View {
                         usesARMSX2Logo: useGamesLogo
                     )
                         .listRowInsets(EdgeInsets())
-                        .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                 }
                 if library.games.isEmpty && displayedRunningGameName == nil {
                     GameLibraryEmptyState(controller: controller, controllerInput: controllerInput)
-                        .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                 }
                 if let gameName = displayedRunningGameName {

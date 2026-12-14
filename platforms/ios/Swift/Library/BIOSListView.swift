@@ -56,7 +56,7 @@ private struct BIOSPromptCommandListener: View {
 private struct BIOSLoadingView: View {
     var body: some View {
         ProgressView()
-            .controlSize(.large)
+            .ios14ControlSize(.large)
             .accessibilityLabel("Loading BIOS")
     }
 }
@@ -196,7 +196,6 @@ struct BIOSListView: View {
                     List {
                         biosRightStickScrollTarget
                             .listRowInsets(EdgeInsets())
-                            .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
 
                         if showsPageOwnedLargeTitle {
@@ -204,7 +203,6 @@ struct BIOSListView: View {
                                 title: settings.localized("BIOS")
                             )
                             .listRowInsets(EdgeInsets())
-                            .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
                         }
 
@@ -354,7 +352,7 @@ struct BIOSListView: View {
                 }
                 .prefersVerticalBar()
             }
-            .tint(settings.appearance.controllerToolbarColor)
+            .accentColor(settings.appearance.controllerToolbarColor)
             .sheet(isPresented: $showBIOSImporter) {
                 ImportDocumentPicker(
                     allowedContentTypes: FileImportHandler.biosContentTypes,
@@ -667,7 +665,7 @@ struct BIOSListView: View {
             )
             Text(settings.localized("If one picker refuses to select your .bin/.rom file, try the other."))
                 .font(.caption)
-                .foregroundStyle(secondaryTextColour.opacity(0.78))
+                .ios14ForegroundColor(secondaryTextColour.opacity(0.78))
                 .multilineTextAlignment(.center)
         }
         .padding()

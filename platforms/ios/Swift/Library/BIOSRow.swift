@@ -30,12 +30,12 @@ struct BIOSRow: View {
                     if bios.valid && !bios.descriptionText.isEmpty {
                         Text(bios.descriptionText)
                             .font(.caption2)
-                            .foregroundStyle(secondaryTextColour.opacity(0.78))
+                            .ios14ForegroundColor(secondaryTextColour.opacity(0.78))
                             .lineLimit(1)
                     } else if !bios.valid {
                         Text(settings.localized("Companion ROM or unsupported BIOS dump"))
                             .font(.caption2)
-                            .foregroundStyle(secondaryTextColour.opacity(0.78))
+                            .ios14ForegroundColor(secondaryTextColour.opacity(0.78))
                             .lineLimit(1)
                     }
                 }

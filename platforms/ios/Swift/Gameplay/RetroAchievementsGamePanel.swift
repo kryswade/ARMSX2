@@ -39,7 +39,7 @@ private struct RetroAchievementEntry: Identifiable, Equatable {
 
 struct RetroAchievementsGamePanel: View {
     @ObservedObject var observationHub = ObservationHub.shared
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.menuControllerInputRouter) private var controllerInput
     let settings: SettingsStore
     var onClose: (() -> Void)? = nil
@@ -57,7 +57,7 @@ struct RetroAchievementsGamePanel: View {
                 } else {
                     ForEach(groupedEntries, id: \.title) { group in
                         if !group.entries.isEmpty {
-                            Section(group.title) {
+                            Section(header: Text(group.title)) {
                                 ForEach(group.entries) { entry in
                                     RetroAchievementRow(entry: entry, settings: settings)
                                         .controllerAccessibilityActionTarget(
@@ -102,7 +102,7 @@ struct RetroAchievementsGamePanel: View {
     }
 
     private func close() {
-        if let onClose { onClose() } else { dismiss() }
+        if let onClose { onClose() } else { presentationMode.wrappedValue.dismiss() }
     }
 
     private var summarySection: some View {
@@ -116,13 +116,13 @@ struct RetroAchievementsGamePanel: View {
                             .font(.headline)
                             .lineLimit(2)
                         Text(progressText)
-                            .font(.subheadline.monospacedDigit())
+                            .font(.subheadline)
                             .ios14ForegroundColor(Color.secondary)
                     }
                 }
 
                 ProgressView(value: progressFraction)
-                    .tint(.yellow)
+                    .accentColor(.yellow)
 
                 if !richPresence.isEmpty {
                     Label(richPresence, systemImage: "quote.bubble")
@@ -257,11 +257,11 @@ private struct RetroAchievementRow: View {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(entry.title.isEmpty ? settings.localized("Untitled Achievement") : entry.title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(entry.isUnlocked ? .primary : .secondary)
+                        .ios14ForegroundColor(entry.isUnlocked ? Color.primary : Color.secondary)
                         .lineLimit(2)
                     Spacer(minLength: 8)
                     Text("\(entry.points) pts")
-                        .font(.caption.monospacedDigit().weight(.semibold))
+                        .font(.caption.weight(.semibold))
                         .ios14ForegroundColor(Color.yellow)
                 }
 
@@ -275,15 +275,15 @@ private struct RetroAchievementRow: View {
                 HStack(spacing: 8) {
                     Label(statusText, systemImage: statusIcon)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(statusColor)
+                        .ios14ForegroundColor(statusColor)
 
                     if !entry.measuredProgress.isEmpty {
                         Text(entry.measuredProgress)
-                            .font(.caption2.monospacedDigit())
+                            .font(.caption2)
                             .ios14ForegroundColor(Color.secondary)
                     } else if entry.measuredPercent > 0 && entry.measuredPercent < 100 {
                         Text("\(Int(entry.measuredPercent.rounded()))%")
-                            .font(.caption2.monospacedDigit())
+                            .font(.caption2)
                             .ios14ForegroundColor(Color.secondary)
                     }
 
@@ -307,7 +307,7 @@ private struct RetroAchievementRow: View {
         } else {
             Image(systemName: entry.isUnlocked ? "trophy.fill" : "lock.fill")
                 .font(.system(size: 22, weight: .semibold))
-                .foregroundStyle(entry.isUnlocked ? .yellow : .secondary)
+                .ios14ForegroundColor(entry.isUnlocked ? Color.yellow : Color.secondary)
                 .frame(width: 46, height: 46)
                 .background(.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         }

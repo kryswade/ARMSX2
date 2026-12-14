@@ -306,3 +306,15 @@ extension View {
         }
     }
 }
+
+
+extension View {
+    @ViewBuilder
+    func ios14ControlSize(_ size: ControlSize) -> some View {
+        if #available(iOS 15.0, *) {
+            self.controlSize(size)
+        } else {
+            self
+        }
+    }
+}

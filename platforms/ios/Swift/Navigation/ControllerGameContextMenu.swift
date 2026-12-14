@@ -203,7 +203,7 @@ struct ControllerGameContextMenu: View {
                     )
                         .font((isCompact ? Font.caption2 : .caption).weight(.semibold))
                 }
-                .foregroundStyle(isGameRunning ? criticalTextColour : accentColour)
+                .ios14ForegroundColor(isGameRunning ? criticalTextColour : accentColour)
                 .frame(width: coverWidth, height: coverHeight)
                 .ios14Background {
                     RoundedRectangle(cornerRadius: isCompact ? 9 : 12, style: .continuous)
@@ -288,7 +288,7 @@ struct ControllerGameContextMenu: View {
             HStack(spacing: isCompact ? 9 : 12) {
                 Image(systemName: item.systemImage)
                     .frame(width: isCompact ? 18 : 22)
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         item.isDestructive ? criticalTextColour : accentColour
                     )
                 Text(item.title)
@@ -301,7 +301,7 @@ struct ControllerGameContextMenu: View {
                         .accessibilityHidden(true)
                 }
             }
-            .foregroundStyle(
+            .ios14ForegroundColor(
                 item.isDestructive
                     ? criticalTextColour
                     : (isSelected ? focusedTextColour : contentTextColour)

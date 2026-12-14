@@ -433,7 +433,7 @@ struct StorageSettingsView: View {
         }
         .navigationTitle(settings.localized("Storage"))
         .navigationBarTitleDisplayMode(.inline)
-        .task {
+        .ios14Task {
             externalLibrary.reload()
             await refreshReport()
         }

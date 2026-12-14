@@ -181,7 +181,7 @@ struct OrbitKeysEditorPanel: View {
                     )
                 )
         }
-        .foregroundStyle(isActive ? .black : color)
+        .ios14ForegroundColor(isActive ? Color.black : color)
         .frame(maxWidth: .infinity)
         .frame(height: usesExpandedMetrics ? 42 : 28)
         .ios14Background(isActive ? color : color.opacity(0.08), in: Capsule())
@@ -200,7 +200,7 @@ struct OrbitKeysEditorPanel: View {
                             weight: .bold
                         )
                     )
-                    .foregroundStyle(themeAccent)
+                    .ios14ForegroundColor(themeAccent)
                     .frame(width: editorControlWidth, height: editorControlHeight)
                     .editorToolbarFocus(
                         color: themeAccent,
@@ -225,7 +225,7 @@ struct OrbitKeysEditorPanel: View {
                             weight: .black
                         )
                     )
-                    .foregroundStyle(themeAccent)
+                    .ios14ForegroundColor(themeAccent)
                     .frame(width: editorControlWidth, height: editorControlHeight)
                     .editorToolbarFocus(
                         color: themeAccent,
@@ -262,7 +262,7 @@ struct OrbitKeysEditorPanel: View {
                         weight: .bold
                     )
                 )
-                .foregroundStyle(themeAccent)
+                .ios14ForegroundColor(themeAccent)
                 .frame(width: editorControlWidth, height: editorControlHeight)
                 .editorToolbarFocus(
                     color: themeAccent,

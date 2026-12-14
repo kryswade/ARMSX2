@@ -322,11 +322,11 @@ private struct OrbitKeysCellView: View {
 
                 ZStack {
                     keyLabel(key, diameter: diameter)
-                        .foregroundStyle(Color.white.opacity(0.58))
+                        .ios14ForegroundColor(Color.white.opacity(0.58))
                         .opacity(usesFaceColor ? 0 : 1)
 
                     keyLabel(key, diameter: diameter)
-                        .foregroundStyle(isPressed ? .white : face.color)
+                        .ios14ForegroundColor(isPressed ? Color.white : face.color)
                         .opacity(usesFaceColor ? 1 : 0)
                 }
                 .animation(.easeOut(duration: 0.16), value: usesFaceColor)

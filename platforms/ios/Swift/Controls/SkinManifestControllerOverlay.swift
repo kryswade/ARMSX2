@@ -274,10 +274,10 @@ private struct SkinManifestButtonView: View {
                 .opacity(padOpacity)
         }
         .onDisappear { setPressed(false) }
-        .task(id: normalPath ?? "") {
+        .ios14Task(id: normalPath ?? "") {
             normalImage = normalPath.flatMap { SkinManifestRuntimeLayout.image(forRelativePath: $0, in: assetsDirectory) }
         }
-        .task(id: pressedPath ?? "") {
+        .ios14Task(id: pressedPath ?? "") {
             pressedImage = pressedPath.flatMap { SkinManifestRuntimeLayout.image(forRelativePath: $0, in: assetsDirectory) }
         }
         .accessibilityElement(children: .ignore)

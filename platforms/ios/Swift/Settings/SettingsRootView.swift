@@ -110,7 +110,6 @@ struct SettingsRootView: View {
             if showsPageOwnedLargeTitle {
                 EmbeddedMenuLargeTitle(title: settings.localized("Settings"))
                     .listRowInsets(EdgeInsets())
-                    .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)
             }
 
@@ -142,7 +141,6 @@ struct SettingsRootView: View {
             Color.clear
                 .frame(height: tabBarContentMargin)
                 .listRowInsets(EdgeInsets())
-                .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
                 .accessibilityHidden(true)
         }

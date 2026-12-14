@@ -204,10 +204,10 @@ struct SettingsButton: View {
     var body: some View {
         let colour = role == .destructive ? criticalColour : accentColour
         HStack(spacing: 10) {
-            Button(role: role, action: action) {
+            Button(action: action) {
                 HStack(spacing: 10) {
                     if let icon {
-                        Image(systemName: icon).foregroundStyle(colour)
+                        Image(systemName: icon).ios14ForegroundColor(colour)
                     }
                     SettingsRowText(title: title, line: line, titleColour: colour)
                     Spacer(minLength: 0)
@@ -268,7 +268,7 @@ private struct SettingsRowText: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 6) {
                 if let titleColour {
-                    Text(SettingsStore.shared.localized(title)).foregroundStyle(titleColour)
+                    Text(SettingsStore.shared.localized(title)).ios14ForegroundColor(titleColour)
                 } else {
                     Text(SettingsStore.shared.localized(title))
                 }
@@ -385,7 +385,7 @@ extension View {
 private struct SettingsMenuTint: ViewModifier {
     @Environment(\.uiContentTextColour) private var colour
 
-    func body(content: Content) -> some View { content.tint(colour) }
+    func body(content: Content) -> some View { content.accentColor(colour) }
 }
 
 extension View {

@@ -34,7 +34,7 @@ struct ARMSX2SkinMaskPressEffect: View {
                 .interpolation(.high)
                 .antialiased(true)
                 .scaledToFit()
-                .foregroundStyle(color.opacity(0.34 * opacity))
+                .ios14ForegroundColor(color.opacity(0.34 * opacity))
                 .ios14Overlay {
                     Image(uiImage: image)
                         .resizable()
@@ -42,7 +42,7 @@ struct ARMSX2SkinMaskPressEffect: View {
                         .interpolation(.high)
                         .antialiased(true)
                         .scaledToFit()
-                        .foregroundStyle(color.opacity(0.42 * opacity))
+                        .ios14ForegroundColor(color.opacity(0.42 * opacity))
                         .blendMode(.plusLighter)
                 }
                 .shadow(color: color.opacity(0.42 * opacity), radius: 9)

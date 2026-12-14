@@ -19,7 +19,7 @@ private struct ControllerFocusedForegroundModifier: ViewModifier {
             ? textAppearance.focusedShadowStrength
             : textAppearance.normalShadowStrength
         content
-            .foregroundStyle(
+            .ios14ForegroundColor(
                 visuallyFocused && allowsFocusedBlue
                     ? textAppearance.focusedColor
                     : (allowsFocusedBlue

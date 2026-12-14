@@ -426,7 +426,7 @@ struct ControllerNavigationAlert: View {
                 )
                 .accessibilityLabel(previewAccessibilityLabel ?? title)
         } else if let previewImageURL {
-            AsyncImage(url: previewImageURL) { phase in
+            IOS14AsyncImage(url: previewImageURL) { phase in
                 switch phase {
                 case .success(let image):
                     image

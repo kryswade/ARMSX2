@@ -75,7 +75,7 @@ struct BackgroundContainerView: View {
                     case .video:
                         if reduceMotion {
                             backgroundImage(videoPoster)
-                                .task(id: url.path) { await generateVideoPoster(from: url) }
+                                .ios14Task(id: url.path) { await generateVideoPoster(from: url) }
                         } else {
                             video(url)
                         }
@@ -199,7 +199,7 @@ private struct StaticLibraryBackgroundImageView: View {
                     .clipped()
             }
         }
-        .task(id: loadIdentity) {
+        .ios14Task(id: loadIdentity) {
             let scale = UIApplication.shared.appScreen.scale
             let maximumPixelSize = max(
                 1,

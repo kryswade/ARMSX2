@@ -255,7 +255,7 @@ struct RootView: View {
                 ZStack {
                     Color.black.ignoresSafeArea()
                     ProgressView(settings.localized("Starting Last Game…"))
-                        .tint(settings.appearance.controllerNavigationAccentColor)
+                        .accentColor(settings.appearance.controllerNavigationAccentColor)
                 }
                 .zIndex(100)
             }

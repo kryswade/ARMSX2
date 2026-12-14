@@ -32,7 +32,7 @@ struct LaunchReportOffer: ViewModifier {
         let direction = settings.localizedLayoutDirection
         let locale = settings.appLanguage == .system ? Locale.autoupdatingCurrent : Locale(identifier: settings.appLanguage.bcp47Code)
         content
-            .task(id: gateOpen) { await offerIfQuiet() }
+            .ios14Task(id: gateOpen) { await offerIfQuiet() }
             // This modifier sits outside the environment RootView injects, so the sheet restates it.
             .sheet(item: $reportRequest) { request in
                 ReportSheet(request: request)

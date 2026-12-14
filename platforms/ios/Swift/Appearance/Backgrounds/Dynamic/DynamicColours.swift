@@ -101,7 +101,7 @@ struct ThemePaletteEditorSliderReadout: View {
                         .ios14ForegroundColor(Color.white.opacity(0.72))
                     Text(value)
                         .ios14ForegroundColor(Color.white)
-                        .monospacedDigit()
+
                 }
                 .font(.caption.weight(.semibold))
                 .lineLimit(1)
@@ -121,7 +121,7 @@ struct ThemePaletteEditorSliderReadout: View {
 
 struct ThemePaletteEditor: View {
     @ObservedObject var observationHub = ObservationHub.shared
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.layoutDirection) private var layoutDirection
 
     @Binding var target: ThemePaletteTarget
@@ -777,13 +777,13 @@ struct ThemePaletteEditor: View {
             // edited before that point is already committed and would outlive Cancel.
             onSaveAppearance()
         }
-        dismiss()
+        presentationMode.wrappedValue.dismiss()
     }
 
     private func applyChanges() {
         isClosingEditor = true
         endBackgroundPreview()
         onSaveAppearance()
-        dismiss()
+        presentationMode.wrappedValue.dismiss()
     }
 }

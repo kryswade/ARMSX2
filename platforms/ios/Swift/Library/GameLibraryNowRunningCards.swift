@@ -32,7 +32,7 @@ struct GameLibraryNowRunningSection: View {
                                 ? "stop.circle.fill"
                                 : "play.circle.fill"
                         )
-                            .foregroundStyle(
+                            .ios14ForegroundColor(
                                 isStopping ? criticalTextColour : accentColour
                             )
                             .font(.title)
@@ -84,7 +84,7 @@ struct GameLibraryNowRunningSection: View {
                 )
             }
             .disabled(isStopping)
-            .tint(accentColour)
+            .accentColor(accentColour)
             .menuBackgroundListRow(hasCustomBackground)
             .compositingGroup()
             .modifier(controller.nowRunningControllerFocus(.resume, controllerInput: controllerInput, menuTabIsActive: menuTabIsActive))
@@ -146,7 +146,7 @@ struct GameLibraryNowRunningCard: View {
                         : "play.circle.fill"
                 )
                     .font(.title2)
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         isStopping ? criticalTextColour : accentColour
                     )
                     .symbolReplaceTransitionCompat()
@@ -235,7 +235,7 @@ struct GameLibraryNowRunningCoverCard: View {
                         : "play.circle.fill"
                 )
                     .font(.system(size: metrics.statusIconSize))
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         isStopping ? criticalTextColour : accentColour
                     )
                     .symbolReplaceTransitionCompat()
@@ -270,7 +270,7 @@ struct GameLibraryNowRunningCoverCard: View {
                     .modifier(controller.nowRunningControllerFocus(.stop, controllerInput: controllerInput, menuTabIsActive: menuTabIsActive))
                     .stopConfirmationSource()
                 }
-                .controlSize(metrics.isCompact ? .small : .regular)
+                .ios14ControlSize(metrics.isCompact ? .small : .regular)
                 .transition(.opacity.combined(with: .scale(scale: 0.9)))
             }
         }
@@ -369,10 +369,10 @@ private struct RunningStatusText: View {
             ) {
                 Text(runningLabel)
                     .font(.caption)
-                    .foregroundStyle(statusColor)
+                    .ios14ForegroundColor(statusColor)
                 Text(gameTitle)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(titleColor)
+                    .ios14ForegroundColor(titleColor)
                     .lineLimit(centered ? 2 : 1)
                     .truncationMode(.tail)
                     .multilineTextAlignment(centered ? .center : .leading)

@@ -41,7 +41,7 @@ struct DiagnosticsView: View {
         .navigationTitle(settings.localized("Diagnostics"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $reportRequest) { ReportSheet(request: $0) }
-        .task { await loadRows() }
+        .ios14Task { await loadRows() }
         .onAppear { verbose = SettingsStore._verboseLoggingConfig.load() }
     }
 

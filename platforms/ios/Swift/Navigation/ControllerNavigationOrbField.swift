@@ -463,7 +463,7 @@ private func drawTrails(
         switch index % 4 {
         case 0: return primaryColor
         case 1: return accentColor
-        case 2: return .cyan
+        case 2: return Color(red: 0, green: 1, blue: 1)
         default: return .white
         }
     }

@@ -350,7 +350,7 @@ private struct GamepadLinkedSettingsSheet: View {
 
     let pane: SettingsPane
 
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.menuControllerInputRouter) private var controllerInput
     @State private var settings = SettingsStore.shared
 
@@ -426,7 +426,7 @@ private struct GamepadLinkedSettingsSheet: View {
 
     private func close() {
         MenuAudioPackManager.shared.playEvent(.return)
-        dismiss()
+        presentationMode.wrappedValue.dismiss()
     }
 }
 

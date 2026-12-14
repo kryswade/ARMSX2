@@ -31,14 +31,14 @@ struct LandscapeCommandBar: View {
                     .ios14ForegroundColor(accentColour)
                 Text(title ?? settings.localized("Paused"))
                     .font(.callout.weight(.semibold))
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         textAppearance.normalColor ?? OverlayTheme.textPrimary
                     )
                     .layoutPriority(1)
                 if let title = gameTitle, !title.isEmpty {
                     Text(title)
                         .font(.caption)
-                        .foregroundStyle(
+                        .ios14ForegroundColor(
                             textAppearance.secondaryColor
                                 ?? OverlayTheme.textSecondary
                         )
@@ -50,7 +50,7 @@ struct LandscapeCommandBar: View {
                 if let hint {
                     hint
                         .font(.caption)
-                        .foregroundStyle(textAppearance.secondaryColor ?? OverlayTheme.textSecondary)
+                        .ios14ForegroundColor(textAppearance.secondaryColor ?? OverlayTheme.textSecondary)
                         .lineLimit(1)
                 }
                 if showsStopButton {
@@ -76,7 +76,7 @@ struct LandscapeCommandBar: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
-                .controlSize(.regular)
+                .ios14ControlSize(.regular)
                 .quickMenuResumeTarget(resumeControllerNavigationID, action: onResume)
             }
             .padding(.horizontal, 16)
@@ -179,7 +179,7 @@ struct QuickMenuFooter: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .controlSize(compact ? .regular : .large)
+            .ios14ControlSize(compact ? .regular : .large)
             .quickMenuResumeTarget(resumeControllerNavigationID, action: onResume)
         }
     }

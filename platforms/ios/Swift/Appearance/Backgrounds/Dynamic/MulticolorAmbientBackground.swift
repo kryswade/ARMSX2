@@ -63,7 +63,8 @@ struct MulticolorAmbientBackground: View {
                         y: CGFloat(sin(time * 0.23)) * 130 + 180
                     )
 
-                DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
+                if #available(iOS 15.0, *) {
+DynamicWallpaperCanvas(rendersAsynchronously: true) { context, size in
                     let particleColor = theme.ribbonColor(index: 2, time: time)
                     let particleCount = frameRates.scaledDynamicEffectCount(26)
                     for index in 0..<particleCount {
@@ -74,6 +75,7 @@ struct MulticolorAmbientBackground: View {
                         context.fill(Path(ellipseIn: rect), with: .color(particleColor.opacity(0.22)))
                     }
                 }
+}
 
                 Rectangle()
                     .fill(theme.paletteDarkOverlay(opacity: 0.08))

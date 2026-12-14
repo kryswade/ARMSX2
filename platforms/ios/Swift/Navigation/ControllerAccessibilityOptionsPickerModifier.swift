@@ -73,7 +73,7 @@ private struct ControllerAccessibilityOptionsList<Selection: Hashable>: View {
     let options: [(id: Selection, title: String)]
     let controllerInput: MenuControllerInputRouter?
 
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.uiContentTextColour) private var contentTextColour
     @Environment(\.uiSecondaryTextColour) private var secondaryTextColour
 
@@ -105,7 +105,7 @@ private struct ControllerAccessibilityOptionsList<Selection: Hashable>: View {
                                     ? "checkmark.circle.fill"
                                     : "circle"
                             )
-                            .foregroundStyle(
+                            .ios14ForegroundColor(
                                 isSelected ? Color.accentColor : secondaryTextColour
                             )
                         }
@@ -128,7 +128,7 @@ private struct ControllerAccessibilityOptionsList<Selection: Hashable>: View {
             scopeKey: "controller.options.\(scopeID)",
             priority: 700,
             onBack: {
-                dismiss()
+                presentationMode.wrappedValue.dismiss()
                 return true
             },
             usesExplicitTargetGeometryOnly: true,
@@ -147,7 +147,7 @@ private struct ControllerAccessibilityOptionsList<Selection: Hashable>: View {
 
     private func choose(_ value: Selection) {
         selection = value
-        dismiss()
+        presentationMode.wrappedValue.dismiss()
     }
 }
 

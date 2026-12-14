@@ -87,7 +87,7 @@ struct SaveStateRenameCard: View {
                 Text(String(format: settings.localized("Empty shows “%@”. Saving over keeps the name."), placeholder))
                 Spacer(minLength: 8)
                 Text(String(format: settings.localized("%1$d/%2$d"), text.count, SaveStateSlot.nameLimit))
-                    .monospacedDigit()
+
             }
             .font(.caption)
             .ios14ForegroundColor(OverlayTheme.textSecondary)
@@ -98,11 +98,11 @@ struct SaveStateRenameCard: View {
     private var buttons: some View {
         Button(settings.localized("Cancel"), action: onCancel)
             .buttonStyle(.bordered)
-            .controlSize(.large)
+            .ios14ControlSize(.large)
             .controllerAccessibilityActionTarget(id: ids.cancel, label: ids.cancel, action: onCancel)
         Button(settings.localized("Rename"), action: onConfirm)
             .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .ios14ControlSize(.large)
             .controllerAccessibilityActionTarget(id: ids.confirm, label: ids.confirm, action: onConfirm)
     }
 }
@@ -155,12 +155,12 @@ struct SaveStateAutoSaveCard: View {
             .disabled(!settings.autoSaveEnabled)
             Button(settings.localized("Done"), action: onDone)
                 .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .ios14ControlSize(.large)
                 .controllerAccessibilityActionTarget(id: ids.done, label: ids.done, action: onDone)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .ios14ForegroundColor(OverlayTheme.textPrimary)
-        .tint(accentColour)
+        .accentColor(accentColour)
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
         .ios14Background(OverlayTheme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))

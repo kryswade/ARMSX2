@@ -229,11 +229,16 @@ struct UIFrameRateConfiguration: Equatable, Sendable {
         maximum: Double? = nil
     ) {
         let rate = Float(framesPerSecond(for: domain, maximum: maximum))
-        displayLink.preferredFrameRateRange = CAFrameRateRange(
-            minimum: rate,
-            maximum: rate,
-            preferred: rate
-        )
+
+if #available(iOS 15.0, *) {
+    displayLink.preferredFrameRateRange = CAFrameRateRange(
+        minimum: rate,
+        maximum: rate,
+        preferred: rate
+    )
+} else {
+    displayLink.preferredFramesPerSecond = max(1, Int(rate.rounded()))
+}
     }
 }
 
@@ -527,7 +532,11 @@ struct AdaptiveAnimationTimeline<Content: View>: View {
         self.content = content
     }
 
-    var body: some View {
+    @State private var ios14Date = Date()
+
+@ViewBuilder
+var body: some View {
+    if #available(iOS 15.0, *) {
         TimelineView(
             .animation(
                 minimumInterval: configuration.interval(
@@ -539,5 +548,26 @@ struct AdaptiveAnimationTimeline<Content: View>: View {
         ) { timeline in
             content(Context(date: timeline.date))
         }
+    } else {
+        content(Context(date: ios14Date))
+            .onReceive(
+                Timer.publish(
+                    every: 1.0 / 30.0,
+                    on: .main,
+                    in: .common
+                ).autoconnect()
+            ) { date in
+                guard !paused else { return }
+
+                let interval = configuration.interval(
+                    for: domain,
+                    maximum: maximumFramesPerSecond
+                )
+
+                if date.timeIntervalSince(ios14Date) >= interval {
+                    ios14Date = date
+                }
+            }
     }
+}
 }

@@ -109,7 +109,7 @@ struct CreatorAvatar: View {
                 .font(.system(size: size * (letters == 1 ? 0.5 : 0.36), weight: .bold))
                 .ios14ForegroundColor(Color.white)
             if let avatar {
-                AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
+                IOS14AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
             }
         }
         .frame(width: size, height: size)

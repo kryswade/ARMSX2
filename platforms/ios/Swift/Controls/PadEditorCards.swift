@@ -11,8 +11,7 @@ struct PadEditorSurface: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
         content
-            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
-            .tint(accent)
+            .accentColor(accent)
             .background(shape.fill(LinearGradient(colors: [OverlayTheme.shellGradientTop, OverlayTheme.shell], startPoint: .top, endPoint: .bottom)))
             .overlay(shape.stroke(OverlayTheme.cardTopHighlight, lineWidth: 1))
             .clipShape(shape)
@@ -141,7 +140,6 @@ struct PadEditorControllerHint: View {
         .ios14ForegroundColor(OverlayTheme.textPrimary)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .background(OverlayFrostBackground().clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)))
     }
 }
@@ -387,7 +385,7 @@ struct PadEditorSaveCard: View {
             }
             HStack(spacing: 8) {
                 Button(action: onBack) {
-                    Text(settings.localized("Back")).font(.body).foregroundStyle(accent)
+                    Text(settings.localized("Back")).font(.body).ios14ForegroundColor(accent)
                         .padding(.horizontal, 16).frame(height: 44)
                         .ios14Background(accent.opacity(0.16), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
@@ -495,7 +493,6 @@ struct PadEditorBar: View {
     }
 }
         .padding(4)
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .background(OverlayFrostBackground().clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(OverlayTheme.cardTopHighlight, lineWidth: 1))
         .shadow(color: OverlayTheme.cardShadow, radius: 4, y: 2)
@@ -533,7 +530,7 @@ struct PadEditorBar: View {
             HStack(spacing: 8) {
                 Text(settings.localized("Press buttons to try them.")).font(.subheadline).ios14ForegroundColor(OverlayTheme.textPrimary)
                 Button(action: onStopTrying) {
-                    Text(settings.localized("Stop Trying")).font(.body).foregroundStyle(accent)
+                    Text(settings.localized("Stop Trying")).font(.body).ios14ForegroundColor(accent)
                         .frame(minHeight: 44).contentShape(Rectangle())
                 }
             }

@@ -7,7 +7,7 @@ extension OrbitKeysFaceButton {
     var color: Color {
         switch self {
         case .square: .pink
-        case .cross: .cyan
+        case .cross: Color(red: 0, green: 1, blue: 1)
         case .circle: .red
         case .triangle: .green
         }
@@ -17,7 +17,7 @@ extension OrbitKeysFaceButton {
 extension OrbitKeysKeyboardMode {
     var color: Color {
         switch self {
-        case .letters: .cyan
+        case .letters: Color(red: 0, green: 1, blue: 1)
         case .shifted: .pink
         case .numbers: .orange
         }
@@ -296,7 +296,7 @@ struct OrbitKeysFaceGlyph: View {
             case .cross:
                 Image(systemName: "xmark")
                     .font(.system(size: 13.5, weight: .black))
-                    .foregroundStyle(tint)
+                    .ios14ForegroundColor(tint)
             case .circle:
                 Circle()
                     .stroke(tint, lineWidth: 1.7)

@@ -15,7 +15,7 @@ struct ShaderPresetSaveSheet: View {
     let localized: @MainActor (String) -> String
     let onSave: @MainActor (String) -> Void
 
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @State private var name: String
 
     init(
@@ -42,12 +42,12 @@ struct ShaderPresetSaveSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(localized("Cancel")) { dismiss() }
+                    Button(localized("Cancel")) { presentationMode.wrappedValue.dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(localized("Save")) {
                         onSave(name)
-                        dismiss()
+                        presentationMode.wrappedValue.dismiss()
                     }
                     .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }

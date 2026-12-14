@@ -100,7 +100,7 @@ struct GameLibraryForegroundPanel<Content: View>: View {
 
 struct GameInfoPanel: View {
     @ObservedObject var observationHub = ObservationHub.shared
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @State private var settings = SettingsStore.shared
 
     let game: ISOEntry
@@ -124,23 +124,20 @@ struct GameInfoPanel: View {
                             Text(game.name)
                                 .font(.caption)
                                 .ios14ForegroundColor(Color.secondary)
-                                .textSelection(.enabled)
                         }
                     }
                     .padding(.vertical, 4)
                 }
 
-                Section(settings.localized("Disc")) {
+                Section(header: Text(settings.localized("Disc"))) {
                     IOS15LabeledContent(settings.localized("Region")) {
                         Text(regionDisplay)
                     }
                     IOS15LabeledContent(settings.localized("Serial")) {
                         Text(metadataValue(.serial))
-                            .textSelection(.enabled)
                     }
                     IOS15LabeledContent(settings.localized("CRC")) {
                         Text(metadataValue(.crc))
-                            .textSelection(.enabled)
                     }
                     IOS15LabeledContent(settings.localized("Format")) {
                         Text(game.name.pathExtensionLabel)
@@ -150,11 +147,10 @@ struct GameInfoPanel: View {
                     }
                 }
 
-                Section(settings.localized("File")) {
+                Section(header: Text(settings.localized("File"))) {
                     Text(game.fileURL?.path ?? settings.localized("File path unavailable"))
                         .font(.caption)
                         .ios14ForegroundColor(Color.secondary)
-                        .textSelection(.enabled)
                 }
             }
             .ios15ScrollContentBackground(.hidden)
@@ -163,7 +159,7 @@ struct GameInfoPanel: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(settings.localized("Done")) {
-                        dismiss()
+                        presentationMode.wrappedValue.dismiss()
                     }
                 }
             }
@@ -185,7 +181,7 @@ struct GameInfoPanel: View {
 
 struct DiscLinkPicker: View {
     @ObservedObject var observationHub = ObservationHub.shared
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @State private var settings = SettingsStore.shared
 
     let discs: [ISOEntry]
@@ -196,9 +192,9 @@ struct DiscLinkPicker: View {
         IOS15NavigationContainer {
             List {
                 if hasLinkedDisc {
-                    Button(settings.localized("Remove Disc Link"), role: .destructive) {
+                    Button(settings.localized("Remove Disc Link")) {
                         onSelect(nil)
-                        dismiss()
+                        presentationMode.wrappedValue.dismiss()
                     }
                 }
                 if discs.isEmpty {
@@ -208,7 +204,7 @@ struct DiscLinkPicker: View {
                     ForEach(discs) { disc in
                         Button {
                             onSelect(disc)
-                            dismiss()
+                            presentationMode.wrappedValue.dismiss()
                         } label: {
                             Text(disc.name).lineLimit(1)
                         }
@@ -221,7 +217,7 @@ struct DiscLinkPicker: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(settings.localized("Cancel")) { dismiss() }
+                    Button(settings.localized("Cancel")) { presentationMode.wrappedValue.dismiss() }
                 }
             }
         }

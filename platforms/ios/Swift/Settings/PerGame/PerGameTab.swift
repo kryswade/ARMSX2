@@ -101,7 +101,7 @@ struct PerGameButton: View {
 
     var body: some View {
         let label = SettingsStore.shared.localized(title)
-        Button(role: role, action: action) {
+        Button(action: action) {
             if let icon {
                 Label(label, systemImage: icon)
             } else {

@@ -8,7 +8,7 @@ struct TexturePackPage: View {
     let pack: TextureCatalogPack
     let model: TextureCatalogModel
     let controllerInput: MenuControllerInputRouter?
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.openURL) private var openURL
     @State private var settings = SettingsStore.shared
 
@@ -27,7 +27,7 @@ struct TexturePackPage: View {
             scopeKey: "texture-pack",
             priority: 720,
             onBack: {
-                dismiss()
+                presentationMode.wrappedValue.dismiss()
                 return true
             },
             usesExplicitTargetGeometryOnly: true,
@@ -161,7 +161,7 @@ struct TexturePackPage: View {
                 .font(.system(size: 44, weight: .black))
                 .ios14ForegroundColor(Color.white.opacity(0.85))
             if let avatar = lead?.avatar {
-                AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
+                IOS14AsyncImage(url: avatar) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
             }
         }
     }
@@ -228,17 +228,17 @@ struct TexturePackPage: View {
                     .font(.footnote)
             }
             HStack(spacing: 12) {
-                Button(settings.localized("Close")) { dismiss() }
+                Button(settings.localized("Close")) { presentationMode.wrappedValue.dismiss() }
                     .buttonStyle(.bordered)
-                    .controlSize(.large)
+                    .ios14ControlSize(.large)
                     .frame(maxWidth: .infinity)
                     .controllerAccessibilityActionTarget(id: "texture-pack.close", label: settings.localized("Close")) {
-                        dismiss()
+                        presentationMode.wrappedValue.dismiss()
                     }
                 // Dimmed, not disabled: a disabled button leaves the controller graph and strands focus.
                 Button(actionTitle, action: install)
                     .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
+                    .ios14ControlSize(.large)
                     .frame(maxWidth: .infinity)
                     .opacity(canInstall ? 1 : 0.45)
                     .controllerAccessibilityActionTarget(id: "texture-pack.action", label: actionTitle, action: install)

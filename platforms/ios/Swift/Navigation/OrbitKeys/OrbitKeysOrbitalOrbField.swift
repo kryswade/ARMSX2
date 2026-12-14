@@ -35,12 +35,11 @@ struct OrbitKeysOrbitalOrbField: View {
 
     var body: some View {
         GeometryReader { proxy in
-            TimelineView(
-                .animation(
-                    minimumInterval: 1 / 30,
-                    paused: reduceMotion || isPaused
-                )
-            ) { timeline in
+            AdaptiveAnimationTimeline(
+    domain: .controllerEffects,
+    maximumFramesPerSecond: 30,
+    paused: reduceMotion || isPaused
+) { timeline in
                 let time = reduceMotion
                     ? 0
                     : timeline.date.timeIntervalSinceReferenceDate
@@ -153,7 +152,7 @@ Canvas(rendersAsynchronously: true) { context, size in
         .onChangeCompat(of: customSelectedAnchor) { _, _ in
             updateOrbitFocusForSelection()
         }
-        .task(id: selectedPosition) {
+        .ios14Task(id: selectedPosition) {
             guard let lastSettledPosition else {
                 self.lastSettledPosition = selectedPosition
                 return
@@ -621,7 +620,7 @@ Canvas(rendersAsynchronously: true) { context, size in
         switch index % 4 {
         case 0: color
         case 1: accentColor
-        case 2: .cyan
+        case 2: Color(red: 0, green: 1, blue: 1)
         default: .white
         }
     }

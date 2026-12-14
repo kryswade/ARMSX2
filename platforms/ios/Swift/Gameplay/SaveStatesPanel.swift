@@ -210,7 +210,7 @@ struct SaveStatesPanel: View {
             // The menu is anchored to a row that a new layout may have scrolled away.
             if menuSlot != nil { closeMenu() }
         }
-        .task(id: files.isEmpty) {
+        .ios14Task(id: files.isEmpty) {
             // Registering is passive, as in the pause menu, so ask to enter once the rows exist.
             guard !files.isEmpty else { return }
             await Task.yield()
@@ -219,7 +219,7 @@ struct SaveStatesPanel: View {
                 matchingScopePrefix: Self.scopeKey
             )
         }
-        .task { await refresh() }
+        .ios14Task { await refresh() }
         .onReceive(NotificationCenter.default.publisher(for: .ARMSX2iOSRuntimeMenuStateChanged)) { _ in
             Task { await refresh() }
         }
@@ -239,7 +239,7 @@ struct SaveStatesPanel: View {
                 systemImage: "trophy"
             )
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(OverlayTheme.warm)
+            .ios14ForegroundColor(OverlayTheme.warm)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -731,7 +731,7 @@ private struct SaveStateMenuView: View {
                         Image(systemName: item.systemImage)
                     }
                     .font(.callout)
-                    .foregroundStyle(item.isDestructive ? criticalTextColour : OverlayTheme.textPrimary)
+                    .ios14ForegroundColor(item.isDestructive ? criticalTextColour : OverlayTheme.textPrimary)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())

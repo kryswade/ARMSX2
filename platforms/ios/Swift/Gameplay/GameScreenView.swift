@@ -458,7 +458,7 @@ struct GameScreenView: View {
         // An SF Symbol: a bundled PNG loaded fine but was nearly invisible over gameplay.
         Image(systemName: "pause.circle.fill")
             .font(.system(size: 22, weight: .semibold))
-            .symbolRenderingMode(.hierarchical)
+            .ios14SymbolRenderingMode(.hierarchical)
             .ios14ForegroundColor(Color.white)
             .frame(width: 30, height: 30)
             .padding(7)
@@ -636,10 +636,11 @@ struct GameScreenView: View {
         .onChangeCompat(of: controllerInput?.saveStateUndoRequest) { _, _ in
             shortcuts.undoSaveStateAction()
         }
-        .task(id: session.emulationSessionID) {
+        .ios14Task(id: session.emulationSessionID) {
             SaveStateAutoSave.shared.restart()
             while !Task.isCancelled {
                 try? await IOS15Sleep.seconds(5)
+            guard !Task.isCancelled else { break }
                 // Only play counts: not the pause card, the live preview, or time in the library.
                 if overlay.overlayRoute == .hidden, !overlay.runtimeOverlayPauseActive, appState.currentScreen == .playing,
                    UIApplication.shared.applicationState == .active, ARMSX2Bridge.isVMRunning() {

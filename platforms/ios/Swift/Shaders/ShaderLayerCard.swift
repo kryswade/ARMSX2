@@ -152,7 +152,7 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
                     let count = parameters(pass).count
                     if count > 0 {
                         Text("\(count)")
-                            .font(.caption.monospacedDigit())
+                            .font(.caption)
                             .ios14ForegroundColor(panelSecondaryTextColour)
                     }
                     Image(systemName: model.expandedPassIDs.contains(pass.id)
@@ -218,7 +218,7 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
             performTouchAction(.activate, action: action)
         } label: {
             Image(systemName: systemImage)
-                .foregroundStyle(color)
+                .ios14ForegroundColor(color)
                 .frame(width: 32, height: 32)
                 .contentShape(Rectangle())
         }

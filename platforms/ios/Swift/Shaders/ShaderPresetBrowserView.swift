@@ -23,7 +23,7 @@ struct ShaderPresetBrowserView: View {
     var controllerInput: MenuControllerInputRouter? = nil
     var onClose: (@MainActor () -> Void)? = nil
 
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @State private var listing = ShaderPresetListing.empty
     @State private var scanned = false
     @State private var searchText = ""
@@ -156,7 +156,7 @@ struct ShaderPresetBrowserView: View {
             scopeKey: "shader-preset-browser." + (folder?.url.path ?? "root"),
             priority: 720,
             onBack: {
-                dismiss()
+                presentationMode.wrappedValue.dismiss()
                 return true
             },
             usesExplicitTargetGeometryOnly: true,
@@ -231,7 +231,7 @@ struct ShaderPresetBrowserView: View {
         if let onClose {
             onClose()
         } else {
-            dismiss()
+            presentationMode.wrappedValue.dismiss()
         }
     }
 
@@ -304,7 +304,7 @@ private struct ShaderDownloadManagerView: View {
     var controllerInput: MenuControllerInputRouter? = nil
     let onDeletedActivePreset: @MainActor () -> Void
 
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @State private var downloads: [ShaderManagedDownload] = []
     @State private var selected: Set<URL> = []
     @State private var isLoading = true
@@ -334,7 +334,7 @@ private struct ShaderDownloadManagerView: View {
                             HStack(spacing: 12) {
                                 Image(systemName: selected.contains(download.url)
                                       ? "checkmark.circle.fill" : "circle")
-                                    .foregroundStyle(selected.contains(download.url)
+                                    .ios14ForegroundColor(selected.contains(download.url)
                                                      ? Color.accentColor : Color.secondary)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(download.name)
@@ -403,7 +403,7 @@ private struct ShaderDownloadManagerView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button(localized("Done")) { dismiss() }
+                Button(localized("Done")) { presentationMode.wrappedValue.dismiss() }
             }
         }
         .controllerAccessibilityTargetOrder(controllerTargetOrder)
@@ -412,7 +412,7 @@ private struct ShaderDownloadManagerView: View {
             scopeKey: "shader-download-manager",
             priority: 760,
             onBack: {
-                dismiss()
+                presentationMode.wrappedValue.dismiss()
                 return true
             },
             usesExplicitTargetGeometryOnly: true,
@@ -422,7 +422,7 @@ private struct ShaderDownloadManagerView: View {
             preferredInitialFocusLabel: controllerTargetOrder.first,
             declaredTargetOrder: controllerTargetOrder
         )
-        .task { await reload() }
+        .ios14Task { await reload() }
         .controllerPrompt(
             localized("Delete Selected Shaders?"),
             isPresented: $showsDeleteConfirmation,

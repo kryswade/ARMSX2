@@ -60,7 +60,7 @@ struct RootAppearanceEnvironment: ViewModifier {
                     ? settings.appearance.controllerTextAppearance.contentColor
                     : coverPreviewPrimaryTextColor
             )
-            .tint(coverPreviewAccentColor)
+            .accentColor(coverPreviewAccentColor)
             .environment(
                 \.uiAccentColour,
                 coverPreviewAccentColor

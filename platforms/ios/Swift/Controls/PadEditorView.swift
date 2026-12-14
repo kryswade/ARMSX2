@@ -182,7 +182,7 @@ struct PadEditorView: View {
             TextField(request.field, text: $nameDraft)
             Button(request.confirm) { named(request.purpose) }
                 .disabled(nameDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            Button(request.cancel, role: .cancel) {}
+            Button(request.cancel) {}
         }
         .fullScreenCover(item: $keyboardRequest, onDismiss: {
             // After the keyboard has gone, since saving can close the editor's own cover.
@@ -741,7 +741,7 @@ private struct PadEditorSkinBanner: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "paintpalette").font(.body).foregroundStyle(OverlayTheme.warm)
+            Image(systemName: "paintpalette").font(.body).ios14ForegroundColor(OverlayTheme.warm)
                 .accessibilityHidden(true)
             Text(String(format: settings.localized("“%@” sets its own layout in game. You're editing the layout underneath it."), name))
                 .font(.subheadline)
@@ -749,14 +749,13 @@ private struct PadEditorSkinBanner: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: onUseDefault) {
-                Text(settings.localized("Use Default Skin")).font(.body).foregroundStyle(accent)
+                Text(settings.localized("Use Default Skin")).font(.body).ios14ForegroundColor(accent)
                     .frame(minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .fixedSize()
         }
         .padding(12)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .background(OverlayFrostBackground().clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)))
     }
 }

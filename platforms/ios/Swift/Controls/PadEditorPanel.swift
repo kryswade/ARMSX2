@@ -318,7 +318,7 @@ struct PadPiecePanel: View {
             HStack(spacing: 4) {
                 Text(verbatim: percent)
                     .ios14ForegroundColor(OverlayTheme.textPrimary)
-                    .monospacedDigit()
+
                     .frame(minWidth: 52, alignment: .leading)
                     .padding(.leading, 4)
                 glyph("minus.circle.fill", enabled: value > range.lowerBound + 0.001) { step(-0.1) }
@@ -345,7 +345,7 @@ struct PadPiecePanel: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.title2)
-                .foregroundStyle(accent.opacity(enabled ? 1 : 0.35))
+                .ios14ForegroundColor(accent.opacity(enabled ? 1 : 0.35))
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
@@ -367,7 +367,7 @@ struct PadPiecePanel: View {
                 Image(systemName: symbol).font(.body).frame(height: 22)
                 Text(settings.localized(label)).font(.caption).lineLimit(1)
             }
-            .foregroundStyle(on ? accent : OverlayTheme.textPrimary)
+            .ios14ForegroundColor(on ? accent : OverlayTheme.textPrimary)
             .frame(minWidth: 52, minHeight: 48)
             .background(on ? accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .contentShape(Rectangle())
@@ -378,7 +378,7 @@ struct PadPiecePanel: View {
 
     private func note(_ text: String, warning: Bool = false) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if warning { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(critical) }
+            if warning { Image(systemName: "exclamationmark.triangle.fill").ios14ForegroundColor(critical) }
             Text(text)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -246,7 +246,7 @@ struct HelpView: View {
 
         case .about:
             Form {
-                Section(settings.localized("App")) {
+                Section(header: Text(settings.localized("App"))) {
                     HStack {
                         Text(settings.localized("Version"))
                         Spacer()

@@ -127,7 +127,7 @@ struct MenuSoundsSettingsView: View {
                     SettingsLabel("Menu Sound Volume", changed: audioPack.uiAudioVolume != 1)
                     Text(volumeDescription(audioPack.uiAudioVolume))
                         .ios14ForegroundColor(Color.secondary)
-                        .monospacedDigit()
+
                 }
                 Slider(
                     value: Binding(
@@ -265,7 +265,7 @@ struct MenuSoundsSettingsView: View {
                 Text(volumeDescription(audioPack.volume(for: sound)))
                     .font(.caption)
                     .ios14ForegroundColor(Color.secondary)
-                    .monospacedDigit()
+
                     .frame(width: 42, alignment: .trailing)
             }
             .controllerAccessibilityAdjustableTarget(

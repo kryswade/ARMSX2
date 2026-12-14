@@ -26,7 +26,7 @@ struct ControllerToolbarFocusVisualModifier: ViewModifier {
             // Toolbar buttons are actions, not body copy. Match master by
             // keeping Boot BIOS and every toolbar symbol in the semantic
             // accent in both focused and unfocused states.
-            .foregroundStyle(foregroundColour ?? accentColour)
+            .ios14ForegroundColor(foregroundColour ?? accentColour)
             .shadow(
                 color: (visuallyFocused
                     ? textAppearance.focusedShadowColor

@@ -179,7 +179,7 @@ struct PerGameChangeCount: View {
     var body: some View {
         if count > 0 {
             Text("\(count)")
-                .font(.footnote.monospacedDigit())
+                .font(.footnote)
                 .ios14ForegroundColor(Color.secondary)
                 .accessibilityLabel(String(format: SettingsStore.shared.localized("%d changed"), count))
         }

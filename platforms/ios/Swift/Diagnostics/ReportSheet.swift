@@ -33,7 +33,7 @@ struct ReportSheet: View {
     @State var showImporter = false
     @State var photoChoice = false
     @State var showPhotoPicker = false
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     @Environment(\.menuControllerInputRouter) private var controllerInput
 
     private enum ReportAction { case share, copy }
@@ -54,7 +54,7 @@ struct ReportSheet: View {
         IOS15NavigationContainer {
             Form {
                 frameSection
-                Section(settings.localized("What happened")) {
+                Section(header: Text(settings.localized("What happened"))) {
                     ReportChips(
                         options: ReportKind.allCases.map { .init(raw: $0.rawValue, label: settings.localized($0.rawValue)) },
                         selected: Set(form.kinds.map(\.rawValue)),
@@ -64,7 +64,7 @@ struct ReportSheet: View {
                     textRow("Describe it in your own words", text: $form.whatHappened, field: .what, id: "report.field.what")
                 }
 
-                Section(settings.localized("Where")) {
+                Section(header: Text(settings.localized("Where"))) {
                     ReportChips(
                         options: ReportPlace.allCases.map { .init(raw: $0.rawValue, label: settings.localized($0.rawValue)) },
                         selected: Set([form.place?.rawValue].compactMap { $0 }),
@@ -182,7 +182,7 @@ struct ReportSheet: View {
     }
 
     private func close() {
-        if let onClose { onClose() } else { dismiss() }
+        if let onClose { onClose() } else { presentationMode.wrappedValue.dismiss() }
     }
 
     // `working` is set before the task starts, so a second tap cannot begin another run.

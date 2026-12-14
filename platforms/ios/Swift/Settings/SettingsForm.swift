@@ -31,7 +31,7 @@ struct SettingsForm<Content: View>: View {
             Form(content: content)
                 .listRowSpacing(usesPanelRows ? nil : SettingsCardBackground.rowSpacing)
                 .ios15ScrollContentBackground(.hidden)
-                .task(id: navigator.target) {
+                .ios14Task(id: navigator.target) {
                     guard let target = navigator.target else { return }
                     proxy.scrollTo(
                         ControllerAccessibilityNavigationSession.explicitKey(target),
@@ -81,7 +81,7 @@ struct SettingsGroupTitle: View {
     var body: some View {
         Text(SettingsStore.shared.localized(title))
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(colour)
+            .ios14ForegroundColor(colour)
             .textCase(nil)
     }
 }
@@ -232,6 +232,5 @@ private struct SettingsCardRows: ViewModifier {
             }
         }
         .settingsRowBackground()
-        .listRowSeparator(usesPanelRows ? .automatic : .hidden)
     }
 }

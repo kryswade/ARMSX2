@@ -156,8 +156,7 @@ struct OverlayPanelScaffold<Content: View>: View {
 
     var body: some View {
         content
-            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
-            .tint(accentColour)
+            .accentColor(accentColour)
             .glassSurface(
                 clear: !usesRegularGlass,
                 cornerRadius: 26,

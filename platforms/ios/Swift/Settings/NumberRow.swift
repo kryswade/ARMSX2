@@ -7,8 +7,8 @@ import UIKit
 /// Set once per surface, so the call sites do not each carry fonts and padding.
 struct NumberRowStyle {
     var titleFont: Font = .body
-    var valueFont: Font = .callout.monospacedDigit()
-    var boundsFont: Font = .caption.monospacedDigit()
+    var valueFont: Font = .callout
+    var boundsFont: Font = .caption
     /// Between the header and the track. The header has its own, below.
     var spacing: CGFloat = 8
     var horizontalSpacing: CGFloat = 10
@@ -30,8 +30,8 @@ struct NumberRowStyle {
     /// trading the 44 point target away, and it should say so here rather than in the row.
     static let compact = NumberRowStyle(
         titleFont: .caption.weight(.semibold),
-        valueFont: .caption.monospacedDigit(),
-        boundsFont: .caption2.monospacedDigit(),
+        valueFont: .caption,
+        boundsFont: .caption2,
         spacing: 6,
         horizontalSpacing: 8,
         verticalPadding: 0,
@@ -407,7 +407,7 @@ struct NumberRow: View {
             // column every other value in the app lines up on.
             Text(displayText)
                 .font(rowStyle.valueFont)
-                .foregroundStyle(isEnabled ? Color.accentColor : Color.secondary)
+                .ios14ForegroundColor(isEnabled ? Color.accentColor : Color.secondary)
                 .frame(minWidth: rowStyle.readoutMinWidth, alignment: .trailing)
                 .padding(.horizontal, style == .field ? 10 : 0)
                 .padding(.vertical, style == .field ? 5 : 0)

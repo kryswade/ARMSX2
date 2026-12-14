@@ -128,7 +128,6 @@ struct StopGameConfirmation: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .zIndex(20_000)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
@@ -166,10 +165,10 @@ struct StopGameConfirmation: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(String(format: localized("Stop %@?"), gameTitle))
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(usesGlass ? Color.white : OverlayTheme.textPrimary)
+                    .ios14ForegroundColor(usesGlass ? Color.white : OverlayTheme.textPrimary)
                 Text(localized("Unsaved progress will be lost."))
                     .font(.system(size: 15))
-                    .foregroundStyle(
+                    .ios14ForegroundColor(
                         usesGlass ? Color.white.opacity(0.8) : OverlayTheme.textSecondary
                     )
             }
@@ -201,7 +200,7 @@ struct StopGameConfirmation: View {
         let feedback: MenuControllerFeedback = isStop ? stopFeedback : .activate
         let label = Text(title)
             .font(.system(size: usesGlass && isRegular ? 16 : 17, weight: .semibold))
-            .foregroundStyle(usesGlass || isStop ? Color.white : OverlayTheme.textPrimary)
+            .ios14ForegroundColor(usesGlass || isStop ? Color.white : OverlayTheme.textPrimary)
             .frame(maxWidth: .infinity, minHeight: height)
             .contentShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
         return Button {
