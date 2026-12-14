@@ -175,7 +175,7 @@ final class ShaderCatalogInstaller: ObservableObject {
         let temporary: URL
         let response: URLResponse
         do {
-            (temporary, response) = try await URLSession.shared.download(from: source)
+            (temporary, response) = try await URLSession.shared.ios14Download(from: source)
         } catch {
             throw ShaderCatalogInstallError.unreachable
         }

@@ -193,7 +193,7 @@ struct ShaderCatalogBrowserView: View {
                     onSelect(token)
                     presentationMode.wrappedValue.dismiss()
                 }
-                .buttonStyle(.bordered)
+                .ios14BorderedButtonStyle()
                 .ios14ControlSize(.small)
                 .controllerAccessibilityActionTarget(
                     id: "shader-catalog.use." + entry.id,
@@ -210,7 +210,7 @@ struct ShaderCatalogBrowserView: View {
                 Button(localized("Get")) {
                     install(entry)
                 }
-                .buttonStyle(.bordered)
+                .ios14BorderedButtonStyle()
                 .ios14ControlSize(.small)
                 .controllerAccessibilityActionTarget(
                     id: targetID(entry),
@@ -277,7 +277,7 @@ struct ShaderCatalogBrowserView: View {
         } label: {
             Image(systemName: copiedLinkID == entry.id ? "checkmark" : "link")
         }
-        .buttonStyle(.bordered)
+        .ios14BorderedButtonStyle()
         .ios14ControlSize(.small)
         .accessibilityLabel(localized("Copy Shader Link"))
         .controllerAccessibilityActionTarget(

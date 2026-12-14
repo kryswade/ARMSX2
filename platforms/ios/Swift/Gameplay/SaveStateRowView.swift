@@ -344,7 +344,7 @@ private struct SaveStateButtonLabel: View {
     @Environment(\.controllerAccessibilityTargetFocused) private var focused
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.uiAccentColour) private var accentColour
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.sizeCategory) private var dynamicTypeSize
 
     var body: some View {
         let filled = isEnabled && (focused || isPrimary)
@@ -356,7 +356,7 @@ private struct SaveStateButtonLabel: View {
                 ProgressView()
                     .ios14ControlSize(.small)
                     .accentColor(foreground)
-            } else if !dynamicTypeSize.isAccessibilitySize {
+            } else if !dynamicTypeSize.ios14IsAccessibilitySize {
                 Image(systemName: systemImage)
                     .font(.footnote.weight(.semibold))
                     .ios14ForegroundColor(filled || !isEnabled || !accentIcon ? foreground : accentColour)

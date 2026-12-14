@@ -87,7 +87,7 @@ final class SkinInstaller: ObservableObject {
         guard let zipURL = SkinCatalog.zipURL(for: skin) else {
             throw SkinInstallError.unusableLink
         }
-        let (tempURL, response) = try await URLSession.shared.download(from: zipURL)
+        let (tempURL, response) = try await URLSession.shared.ios14Download(from: zipURL)
         if let http = response as? HTTPURLResponse, http.statusCode != 200 {
             throw URLError(.badServerResponse)
         }

@@ -97,11 +97,11 @@ struct SaveStateRenameCard: View {
     @ViewBuilder
     private var buttons: some View {
         Button(settings.localized("Cancel"), action: onCancel)
-            .buttonStyle(.bordered)
+            .ios14BorderedButtonStyle()
             .ios14ControlSize(.large)
             .controllerAccessibilityActionTarget(id: ids.cancel, label: ids.cancel, action: onCancel)
         Button(settings.localized("Rename"), action: onConfirm)
-            .buttonStyle(.borderedProminent)
+            .ios14BorderedButtonStyle(prominent: true)
             .ios14ControlSize(.large)
             .controllerAccessibilityActionTarget(id: ids.confirm, label: ids.confirm, action: onConfirm)
     }
@@ -154,7 +154,7 @@ struct SaveStateAutoSaveCard: View {
             }
             .disabled(!settings.autoSaveEnabled)
             Button(settings.localized("Done"), action: onDone)
-                .buttonStyle(.borderedProminent)
+                .ios14BorderedButtonStyle(prominent: true)
                 .ios14ControlSize(.large)
                 .controllerAccessibilityActionTarget(id: ids.done, label: ids.done, action: onDone)
                 .frame(maxWidth: .infinity, alignment: .trailing)

@@ -78,7 +78,7 @@ struct NumberOverrideRow: View {
                 .font(.callout)
                 .ios14ForegroundColor(Color.secondary)
             Button(settings.localized("Change"), action: change)
-                .buttonStyle(.bordered)
+                .ios14BorderedButtonStyle()
                 .ios14ControlSize(.small)
                 .accessibilityLabel(changeLabel)
         }

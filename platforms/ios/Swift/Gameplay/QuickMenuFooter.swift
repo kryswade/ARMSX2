@@ -75,7 +75,7 @@ struct LandscapeCommandBar: View {
                         }
                     }
                 }
-                .buttonStyle(.borderedProminent)
+                .ios14BorderedButtonStyle(prominent: true)
                 .ios14ControlSize(.regular)
                 .quickMenuResumeTarget(resumeControllerNavigationID, action: onResume)
             }
@@ -178,7 +178,7 @@ struct QuickMenuFooter: View {
                 }
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
+            .ios14BorderedButtonStyle(prominent: true)
             .ios14ControlSize(compact ? .regular : .large)
             .quickMenuResumeTarget(resumeControllerNavigationID, action: onResume)
         }

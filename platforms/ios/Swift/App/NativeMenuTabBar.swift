@@ -238,7 +238,9 @@ struct NativeMenuTabBar: UIViewRepresentable {
                 : accentColor.withAlphaComponent(0.18)
         }
         tabBar.standardAppearance = appearance
-        tabBar.scrollEdgeAppearance = appearance
+        if #available(iOS 15.0, *) {
+    tabBar.scrollEdgeAppearance = appearance
+}
     }
 
     final class Coordinator: NSObject, UITabBarDelegate {

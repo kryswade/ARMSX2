@@ -655,25 +655,23 @@ private struct DynamicBackgroundGlassSurfaceModifier: ViewModifier {
                     cornerRadius: cornerRadius
                 )
         } else {
-            let fallbackMaterial = usesClearGlass
-                ? AnyShapeStyle(.ultraThinMaterial)
-                : AnyShapeStyle(.regularMaterial)
+
             if materializeTransition {
                 content
-                    .background(
-                        fallbackMaterial,
-                        in: shape
-                    )
+                    .ios14GlassBackground(
+    clear: usesClearGlass,
+    in: shape
+)
                     .transition(.opacity.combined(with: .scale(scale: 0.94)))
                     .controllerFocusDepthBehindGlass(
                         cornerRadius: cornerRadius
                     )
             } else {
                 content
-                    .background(
-                        fallbackMaterial,
-                        in: shape
-                    )
+                    .ios14GlassBackground(
+    clear: usesClearGlass,
+    in: shape
+)
                     .controllerFocusDepthBehindGlass(
                         cornerRadius: cornerRadius
                     )

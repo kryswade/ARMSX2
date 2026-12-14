@@ -169,7 +169,7 @@ struct RetroAchievementsGamePanel: View {
                 .font(.system(size: 26, weight: .semibold))
                 .ios14ForegroundColor(Color.yellow)
                 .frame(width: 54, height: 54)
-                .background(.yellow.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .ios14Background(Color.yellow.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         }
     }
 
@@ -309,7 +309,7 @@ private struct RetroAchievementRow: View {
                 .font(.system(size: 22, weight: .semibold))
                 .ios14ForegroundColor(entry.isUnlocked ? Color.yellow : Color.secondary)
                 .frame(width: 46, height: 46)
-                .background(.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .ios14Background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
     }
 

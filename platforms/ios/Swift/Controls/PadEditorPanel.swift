@@ -369,7 +369,7 @@ struct PadPiecePanel: View {
             }
             .ios14ForegroundColor(on ? accent : OverlayTheme.textPrimary)
             .frame(minWidth: 52, minHeight: 48)
-            .background(on ? accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .ios14Background(on ? accent.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .contentShape(Rectangle())
         }
         .accessibilityLabel(Text(settings.localized(spoken)))

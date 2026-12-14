@@ -29,7 +29,7 @@ struct SettingsForm<Content: View>: View {
     private var form: some View {
         ScrollViewReader { proxy in
             Form(content: content)
-                .listRowSpacing(usesPanelRows ? nil : SettingsCardBackground.rowSpacing)
+                .ios14ListRowSpacing(usesPanelRows ? nil : SettingsCardBackground.rowSpacing)
                 .ios15ScrollContentBackground(.hidden)
                 .ios14Task(id: navigator.target) {
                     guard let target = navigator.target else { return }

@@ -88,10 +88,10 @@ struct PerGameButton: View {
     private let title: String
     private let id: String
     private let icon: String?
-    private let role: ButtonRole?
+    private let role: IOS14ButtonRole?
     private let action: () -> Void
 
-    init(_ title: String, id: String, icon: String? = nil, role: ButtonRole? = nil, action: @escaping () -> Void) {
+    init(_ title: String, id: String, icon: String? = nil, role: IOS14ButtonRole? = nil, action: @escaping () -> Void) {
         self.title = title
         self.id = id
         self.icon = icon

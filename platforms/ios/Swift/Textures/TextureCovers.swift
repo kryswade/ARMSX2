@@ -20,7 +20,7 @@ final class TextureCoverCache {
         let folder = folder
         // Kept after a miss, so a game without a cover is asked for once per launch.
         let load = Task.detached(priority: .utility) { () -> URL? in
-            guard let result = try? await URLSession.shared.download(from: remote),
+            guard let result = try? await URLSession.shared.ios14Download(from: remote),
                   (result.1 as? HTTPURLResponse)?.statusCode == 200 else { return nil }
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try? FileManager.default.moveItem(at: result.0, to: file)

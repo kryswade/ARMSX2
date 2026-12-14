@@ -156,7 +156,7 @@ struct HelpView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .navigationSplitViewStyle(.balanced)
-        .containerBackgroundNavigationCompat(backgroundActive ? Color.clear : Color(uiColor: .systemGroupedBackground))
+        .containerBackgroundNavigationCompat(backgroundActive ? Color.clear : Color(UIColor.systemGroupedBackground))
 #else
         SettingsForm(order: Self.controllerTargetOrder) {
             ForEach(helpData) { section in

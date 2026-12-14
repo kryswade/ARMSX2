@@ -60,7 +60,7 @@ struct SettingsPicker<Value: Hashable>: View {
     private let line: String?
     private let info: String?
     private let defaultValue: Value?
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.sizeCategory) private var dynamicTypeSize
 
     init(
         _ title: String,
@@ -84,7 +84,7 @@ struct SettingsPicker<Value: Hashable>: View {
         let settings = SettingsStore.shared
         let changed = defaultValue.map { $0 != selection } ?? false
         let localizedOptions = options.map { (id: $0.id, title: settings.localized($0.title)) }
-        IOS15AdaptiveStack(vertical: dynamicTypeSize.isAccessibilitySize) {
+        IOS15AdaptiveStack(vertical: dynamicTypeSize.ios14IsAccessibilitySize) {
             HStack(spacing: 10) {
                 SettingsRowText(title: title, line: line, changed: changed)
                     .accessibilityHidden(true)
@@ -178,7 +178,7 @@ struct SettingsButton: View {
     private let icon: String?
     private let line: String?
     private let info: String?
-    private let role: ButtonRole?
+    private let role: IOS14ButtonRole?
     private let action: () -> Void
     @Environment(\.uiCriticalTextColour) private var criticalColour
     @Environment(\.uiAccentColour) private var accentColour
@@ -189,7 +189,7 @@ struct SettingsButton: View {
         icon: String? = nil,
         line: String? = nil,
         info: String? = nil,
-        role: ButtonRole? = nil,
+        role: IOS14ButtonRole? = nil,
         action: @escaping () -> Void
     ) {
         self.title = title

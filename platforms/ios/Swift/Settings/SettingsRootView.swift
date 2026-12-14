@@ -94,7 +94,7 @@ struct SettingsRootView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .navigationSplitViewStyle(.balanced)
-        .containerBackgroundNavigationCompat(backgroundActive ? Color.clear : Color(uiColor: .systemGroupedBackground))
+        .containerBackgroundNavigationCompat(backgroundActive ? Color.clear : Color(UIColor.systemGroupedBackground))
 #else
         IOS15SettingsNavigation(path: $navigationPath) {
         ZStack {
@@ -149,7 +149,7 @@ struct SettingsRootView: View {
         // The bar above the list is empty on a portrait phone, so the title takes its place.
         .contentMarginsCompat(.top, showsPageOwnedLargeTitle ? -22 : nil, for: .scrollContent)
         .listSectionSpacingCompat(16)
-        .listRowSpacing(SettingsCardBackground.rowSpacing)
+        .ios14ListRowSpacing(SettingsCardBackground.rowSpacing)
         .contentMarginsCompat(.bottom, 0, for: .scrollContent)
         .ios15ScrollDisabled(false)
         .scrollBounceBehaviorCompat(.always)

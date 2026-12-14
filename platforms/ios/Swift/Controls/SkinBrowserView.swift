@@ -337,7 +337,7 @@ struct SkinBrowserView: View {
                 Button(settings.localized("Get")) {
                     Task { await installer.install(skin) }
                 }
-                .buttonStyle(.bordered)
+                .ios14BorderedButtonStyle()
                 .ios14ControlSize(.small)
                 .controllerAccessibilityActionTarget(id: "skin.get.\(skin.file)", label: "Get \(skin.name)") {
                     Task { await installer.install(skin) }

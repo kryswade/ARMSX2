@@ -7,7 +7,7 @@ import SwiftUI
 struct SaveStatesPanel: View {
     @ObservedObject var observationHub = ObservationHub.shared
     @Environment(\.menuControllerInputRouter) private var controllerInput
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.sizeCategory) private var dynamicTypeSize
 
     let settings: SettingsStore
     let undo: SaveStateUndoModel
@@ -82,7 +82,7 @@ struct SaveStatesPanel: View {
     }
 
     private var layout: SaveStateRowLayout {
-        if dynamicTypeSize.isAccessibilitySize { return .twoLine }
+        if dynamicTypeSize.ios14IsAccessibilitySize { return .twoLine }
         switch variant {
         case .phoneLandscape: return .line
         case .phonePortrait: return .twoLine

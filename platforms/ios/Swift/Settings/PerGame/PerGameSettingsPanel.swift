@@ -504,7 +504,7 @@ struct PerGameSettingsPanel: View {
             Button(closeLabel) {
                 attemptCancel()
             }
-            .buttonStyle(.bordered)
+            .ios14BorderedButtonStyle()
             .ios14ControlSize(compact ? .regular : .large)
             .frame(maxWidth: .infinity)
             .controllerAccessibilityActionTarget(

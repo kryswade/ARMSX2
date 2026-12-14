@@ -188,11 +188,11 @@ struct ThemeGalleryView: View {
             .controllerAccessibilityActionTarget(id: "gallery.save", label: "Save Custom Theme", action: openNameKeyboard)
             .controllerAccessibilityTargetID("gallery.save")
             Button("Apply", action: apply)
-            .buttonStyle(.borderedProminent)
+            .ios14BorderedButtonStyle(prominent: true)
             .controllerAccessibilityActionTarget(id: "gallery.apply", label: "Apply", action: apply)
             .controllerAccessibilityTargetID("gallery.apply")
         }
-        .buttonStyle(.bordered)
+        .ios14BorderedButtonStyle()
     }
 
     private var targetOrder: [String]? {

@@ -490,7 +490,7 @@ struct SettingsValueStepButtons: View {
                 .frame(width: 28, height: 28)
                 .contentShape(Circle())
         }
-        .buttonStyle(.bordered)
+        .ios14BorderedButtonStyle()
         .buttonBorderShapeCircleCompat()
         .disabled(!isEnabled)
         .accessibilityLabel(accessibilityLabel)

@@ -229,7 +229,7 @@ struct TexturePackPage: View {
             }
             HStack(spacing: 12) {
                 Button(settings.localized("Close")) { presentationMode.wrappedValue.dismiss() }
-                    .buttonStyle(.bordered)
+                    .ios14BorderedButtonStyle()
                     .ios14ControlSize(.large)
                     .frame(maxWidth: .infinity)
                     .controllerAccessibilityActionTarget(id: "texture-pack.close", label: settings.localized("Close")) {
@@ -237,7 +237,7 @@ struct TexturePackPage: View {
                     }
                 // Dimmed, not disabled: a disabled button leaves the controller graph and strands focus.
                 Button(actionTitle, action: install)
-                    .buttonStyle(.borderedProminent)
+                    .ios14BorderedButtonStyle(prominent: true)
                     .ios14ControlSize(.large)
                     .frame(maxWidth: .infinity)
                     .opacity(canInstall ? 1 : 0.45)

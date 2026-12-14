@@ -16,7 +16,7 @@ struct PerGamePicker<Value: Hashable>: View {
     private let options: [(id: Value, title: String)]
     private let info: String?
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.sizeCategory) private var dynamicTypeSize
     @Environment(\.uiAccentColour) private var accentColour
 
     init(
@@ -45,10 +45,10 @@ struct PerGamePicker<Value: Hashable>: View {
         let value = choices.first { $0.id == selection }?.title ?? ""
         let allGames = selection == same ? nil : PerGameText.allGames(globalName)
         HStack(spacing: 4) {
-            IOS15AdaptiveStack(vertical: dynamicTypeSize.isAccessibilitySize) {
+            IOS15AdaptiveStack(vertical: dynamicTypeSize.ios14IsAccessibilitySize) {
                 Text(settings.localized(title))
                     .layoutPriority(1)
-                if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                if !dynamicTypeSize.ios14IsAccessibilitySize { Spacer(minLength: 0) }
                 HStack(spacing: 4) {
                     Group {
     if #available(iOS 16.0, *) {

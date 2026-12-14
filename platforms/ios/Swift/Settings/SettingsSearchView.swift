@@ -29,12 +29,23 @@ struct SettingsSearchField: View {
                 }
                 .buttonStyle(.plain)
             } else {
-                TextField(
-                    settings.localized("Search Settings"),
-                    text: $query,
-                    prompt: Text(settings.localized("Search Settings"))
-                        .foregroundColor(textColour.opacity(SettingsCardBackground.quietText))
+                Group {
+    if #available(iOS 15.0, *) {
+        TextField(
+            settings.localized("Search Settings"),
+            text: $query,
+            prompt: Text(settings.localized("Search Settings"))
+                .foregroundColor(
+                    textColour.opacity(SettingsCardBackground.quietText)
                 )
+        )
+    } else {
+        TextField(
+            settings.localized("Search Settings"),
+            text: $query
+        )
+    }
+}
                 .autocorrectionDisabled()
                 .ios14TextInputAutocapitalizationNever()
                 .ios14SubmitLabel(.search)

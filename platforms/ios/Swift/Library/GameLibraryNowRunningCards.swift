@@ -170,14 +170,14 @@ struct GameLibraryNowRunningCard: View {
                     Button(controller.settings.localized("Resume")) {
                         controller.session.returnToGame()
                     }
-                    .buttonStyle(.borderedProminent)
+                    .ios14BorderedButtonStyle(prominent: true)
                     .modifier(controller.nowRunningControllerFocus(.resume, controllerInput: controllerInput, menuTabIsActive: menuTabIsActive))
                     IOS14RoleButton {
                         controller.showStopAlert = true
                     } label: {
                         Image(systemName: "stop.circle")
                     }
-                    .buttonStyle(.bordered)
+                    .ios14BorderedButtonStyle()
                     .modifier(controller.nowRunningControllerFocus(.stop, controllerInput: controllerInput, menuTabIsActive: menuTabIsActive))
                     .stopConfirmationSource()
                 }
@@ -259,14 +259,14 @@ struct GameLibraryNowRunningCoverCard: View {
                     Button(controller.settings.localized("Resume")) {
                         controller.session.returnToGame()
                     }
-                    .buttonStyle(.borderedProminent)
+                    .ios14BorderedButtonStyle(prominent: true)
                     .modifier(controller.nowRunningControllerFocus(.resume, controllerInput: controllerInput, menuTabIsActive: menuTabIsActive))
                     IOS14RoleButton {
                         controller.showStopAlert = true
                     } label: {
                         Image(systemName: "stop.circle")
                     }
-                    .buttonStyle(.bordered)
+                    .ios14BorderedButtonStyle()
                     .modifier(controller.nowRunningControllerFocus(.stop, controllerInput: controllerInput, menuTabIsActive: menuTabIsActive))
                     .stopConfirmationSource()
                 }

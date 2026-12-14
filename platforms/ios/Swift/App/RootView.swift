@@ -153,7 +153,7 @@ struct RootView: View {
             // Menu backdrop only: over gameplay it shows near white in the top safe area
             // portrait leaves for the Dynamic Island. Same condition as the layer below so
             // the two cannot drift apart.
-            Color(uiColor: .systemGroupedBackground)
+            Color(UIColor.systemGroupedBackground)
                 .ignoresSafeArea()
                 .opacity(
                     menuPresentationActive ||
