@@ -445,22 +445,17 @@ SettingsRootView(
                                 onControllerBoundary: handleSharedControllerBoundary
                             )
 } else {
-IOS15SettingsNavigation(path: $settingsNavigationPath) {
-    List {
-        Section {
-            Text("IOS 14 SETTINGS LIST TEST")
-                .font(.caption)
-                .foregroundColor(Color.orange)
-
-            ForEach(SettingsPane.rootCases, id: \.self) { pane in
-                Text(pane.title)
-            }
-        }
-    }
-    .navigationTitle("Settings")
-} detail: { pane in
-    Text(pane.title)
-}
+SettingsRootView(
+    navigationPath: $settingsNavigationPath,
+    resetToRootRequest: settingsRootResetRequest,
+    onNavigationPathActivityChanged: {
+        settingsNavigationHasDestination = $0
+    },
+    controllerInput: activeControllerInput,
+    onPreviousControllerTab: selectPreviousControllerTab,
+    onNextControllerTab: selectNextControllerTab,
+    onControllerBoundary: handleSharedControllerBoundary
+)
 }
                         }
                         .environment(\.menuTabIsActive, true)

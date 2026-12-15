@@ -412,9 +412,7 @@ onImportGames: {
 )
 .ios14Overlay(alignment: .top) {
     Text(
-        controller.showGameImporter
-            ? "IOS14 GAME IMPORT DIAG: Binding TRUE"
-            : "IOS14 GAME IMPORT DIAG: Binding FALSE"
+        "IOS14 IMPORT | Local: \(ios14ShowGameImporter) | Coordinator: \(controller.showGameImporter)"
     )
     .font(.system(size: 12, weight: .bold))
     .foregroundColor(Color.white)

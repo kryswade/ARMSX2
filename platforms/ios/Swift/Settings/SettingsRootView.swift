@@ -113,13 +113,15 @@ struct SettingsRootView: View {
                     .listRowBackground(Color.clear)
             }
 
-            SettingsGroup {
-                SettingsSearchField(query: $searchQuery)
-            }
+            if #available(iOS 15.0, *) {
+    SettingsGroup {
+        SettingsSearchField(query: $searchQuery)
+    }
+}
 
-            if isSearching {
-                SettingsSearchResults(results: searchResults)
-            } else {
+            if #available(iOS 15.0, *), isSearching {
+    SettingsSearchResults(results: searchResults)
+} else {
                 ForEach(SettingsPane.rootGroups, id: \.panes) { group in
                     SettingsGroup(group.title) {
                         ForEach(group.panes) { pane in
@@ -155,8 +157,10 @@ struct SettingsRootView: View {
         .scrollBounceBehaviorCompat(.always)
         .ios15ScrollDismissesKeyboard()
         .onChangeCompat(of: searchQuery) { _, query in
-            searchResults = SettingsSearch.results(for: query)
-        }
+    if #available(iOS 15.0, *) {
+        searchResults = SettingsSearch.results(for: query)
+    }
+}
         .environment(\.openSettingsPane, openPane)
         .controllerNavigation(covered: !navigationPath.isEmpty)
         .ios15ScrollContentBackground(backgroundActive ? .hidden : .automatic)
