@@ -422,6 +422,7 @@ struct BIOSListView: View {
         )
     )
 }
+}
 .onAppear {
             if menuTabIsActive {
                 scheduleBIOSRefresh(after: 0)
