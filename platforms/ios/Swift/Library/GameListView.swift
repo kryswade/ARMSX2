@@ -384,23 +384,24 @@ struct GameListView: View {
             }
             // Tints UIKit's compact overflow ellipsis like the drawn toolbar symbols.
             .accentColor(accentColour)
-            .alert(settings.localized("Cover Source"), isPresented: $controller.showCoverTemplateEditor) {
-                TextField("https://.../${serial}.jpg", text: $controller.coverTemplateDraft)
-                    .ios14TextInputAutocapitalizationNever()
-                    .autocorrectionDisabled()
-                IOS14TitledRoleButton(settings.localized("Cancel"), role: .cancel) {}
-                Button(settings.localized("Save")) {
-                    if coverStore.saveCoverURLTemplate(
-                        controller.coverTemplateDraft,
-                        libraryIsEmpty: library.games.isEmpty
-                    ) {
-                        library.downloadMissingCovers()
-                    }
-                }
-            } message: {
-                Text("Use ${serial}, ${title}, or ${filetitle}. Default: \(CoverStore.defaultCoverURLTemplate)")
-            }
-                .sheet(isPresented: $controller.showGameImporter) {
+            .ios14TextInputAlert(
+    title: settings.localized("Cover Source"),
+    isPresented: $controller.showCoverTemplateEditor,
+    text: $controller.coverTemplateDraft,
+    placeholder: "https://.../${serial}.jpg",
+    confirmTitle: settings.localized("Save"),
+    cancelTitle: settings.localized("Cancel"),
+    message: "Use ${serial}, ${title}, or ${filetitle}. Default: \(CoverStore.defaultCoverURLTemplate)",
+    onConfirm: {
+        if coverStore.saveCoverURLTemplate(
+            controller.coverTemplateDraft,
+            libraryIsEmpty: library.games.isEmpty
+        ) {
+            library.downloadMissingCovers()
+        }
+    }
+)
+.sheet(isPresented: $controller.showGameImporter) {
                     ImportDocumentPicker(
                         allowedContentTypes: [.item, .data, .content],
                         allowsMultipleSelection: true

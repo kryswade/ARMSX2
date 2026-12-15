@@ -371,39 +371,58 @@ struct BIOSListView: View {
                     handleBIOSPickerResult(result)
                 }
             }
-            .alert(
-                settings.localized("Replace existing files?"),
-                isPresented: Binding(
-                    get: { false },
-                    set: { if !$0 { showBIOSReplacementAlert = false } }
-                )
-            ) {
-                IOS14TitledRoleButton(settings.localized("Cancel"), role: .cancel) {
-                    clearPendingBIOSImport()
-                }
-                IOS14TitledRoleButton(settings.localized("Replace"), role: .destructive) {
-                    importBIOSFiles(pendingBIOSImportURLs, allowReplacingExistingFiles: true)
-                    clearPendingBIOSImport()
-                }
-            } message: {
-                Text(FileImportHandler.replacementConfirmationMessage(for: existingBIOSImportFileNames))
-            }
-            .alert(
-                settings.localized("Restart game?"),
-                isPresented: Binding(
-                    get: { false },
-                    set: { if !$0 { showRestartAlert = false } }
-                )
-            ) {
-                IOS14TitledRoleButton(settings.localized("Cancel"), role: .cancel) {}
-                IOS14TitledRoleButton(settings.localized("Restart"), role: .destructive) {
-                    session.shutdownAndBootBIOS()
-                }
-            } message: {
-                Text(String(format: settings.localized("VM is currently running.\nShut down and start %@?"), settings.localized("Boot BIOS")))
-            }
+            .alert(isPresented: Binding(
+    get: { false },
+    set: { if !$0 { showBIOSReplacementAlert = false } }
+)) {
+    Alert(
+        title: Text(settings.localized("Replace existing files?")),
+        message: Text(
+            FileImportHandler.replacementConfirmationMessage(
+                for: existingBIOSImportFileNames
+            )
+        ),
+        primaryButton: .destructive(
+            Text(settings.localized("Replace"))
+        ) {
+            importBIOSFiles(
+                pendingBIOSImportURLs,
+                allowReplacingExistingFiles: true
+            )
+            clearPendingBIOSImport()
+        },
+        secondaryButton: .cancel(
+            Text(settings.localized("Cancel"))
+        ) {
+            clearPendingBIOSImport()
         }
-        .onAppear {
+    )
+}
+.alert(isPresented: Binding(
+    get: { false },
+    set: { if !$0 { showRestartAlert = false } }
+)) {
+    Alert(
+        title: Text(settings.localized("Restart game?")),
+        message: Text(
+            String(
+                format: settings.localized(
+                    "VM is currently running.\nShut down and start %@?"
+                ),
+                settings.localized("Boot BIOS")
+            )
+        ),
+        primaryButton: .destructive(
+            Text(settings.localized("Restart"))
+        ) {
+            session.shutdownAndBootBIOS()
+        },
+        secondaryButton: .cancel(
+            Text(settings.localized("Cancel"))
+        )
+    )
+}
+.onAppear {
             if menuTabIsActive {
                 scheduleBIOSRefresh(after: 0)
             }
