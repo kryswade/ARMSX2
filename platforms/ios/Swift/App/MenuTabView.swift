@@ -446,7 +446,18 @@ SettingsRootView(
                             )
 } else {
 IOS15SettingsNavigation(path: $settingsNavigationPath) {
-    IOS14SettingsDiagnosticView()
+    List {
+        Section {
+            Text("IOS 14 SETTINGS LIST TEST")
+                .font(.caption)
+                .foregroundColor(Color.orange)
+
+            ForEach(SettingsPane.rootCases, id: \.self) { pane in
+                Text(pane.title)
+            }
+        }
+    }
+    .navigationTitle("Settings")
 } detail: { pane in
     Text(pane.title)
 }

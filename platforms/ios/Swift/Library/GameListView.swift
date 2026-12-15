@@ -437,17 +437,24 @@ onImportGames: {
             return ios14ShowGameImporter
         },
         set: { presented in
-            controller.showGameImporter = presented
-            ios14ShowGameImporter = presented
-        }
+    if #available(iOS 15.0, *) {
+        controller.showGameImporter = presented
+    } else {
+        ios14ShowGameImporter = presented
+    }
+}
     )
 ) {
                     ImportDocumentPicker(
                         allowedContentTypes: [.item, .data, .content],
                         allowsMultipleSelection: true
                     ) { result in
-                    controller.showGameImporter = false
-                    switch result {
+                    if #available(iOS 15.0, *) {
+    controller.showGameImporter = false
+} else {
+    ios14ShowGameImporter = false
+}
+switch result {
                     case .success(let urls):
                         controller.prepareGameImport(urls)
                     case .failure(let error):
