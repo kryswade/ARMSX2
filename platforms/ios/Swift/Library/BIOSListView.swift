@@ -95,6 +95,7 @@ struct BIOSListView: View {
     @State private var settings = SettingsStore.shared
     @State private var fileImporter = FileImportHandler.shared
     @State private var showBIOSImporter = false
+    @State private var ios14BIOSDiagnostic = "BIOS DIAG 0: pronto"
     @State private var showBIOSCompatibilityImporter = false
     @State private var showBIOSReplacementAlert = false
     @State private var showRestartAlert = false
@@ -353,6 +354,20 @@ struct BIOSListView: View {
                 .prefersVerticalBar()
             }
             .accentColor(settings.appearance.controllerToolbarColor)
+.overlay(
+    VStack {
+        Text(ios14BIOSDiagnostic)
+            .font(.system(size: 12, weight: .bold))
+            .foregroundColor(.white)
+            .padding(8)
+            .background(Color.black.opacity(0.85))
+            .cornerRadius(8)
+
+        Spacer()
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .allowsHitTesting(false)
+)
             .sheet(isPresented: $showBIOSImporter) {
             let _ = print("[IOS14-DIAG] BIOS sheet content created")
                 ImportDocumentPicker(
@@ -362,6 +377,9 @@ struct BIOSListView: View {
                     showBIOSImporter = false
                     handleBIOSPickerResult(result)
                 }
+        .onAppear {
+            ios14BIOSDiagnostic = "BIOS DIAG 3: sheet apparsa"
+        }
             }
             .sheet(isPresented: $showBIOSCompatibilityImporter) {
                 ImportDocumentPicker(
@@ -705,9 +723,11 @@ struct BIOSListView: View {
     }
 
     private func openBIOSImporter() {
+        ios14BIOSDiagnostic = "BIOS DIAG 1: pulsante premuto"
         print("[IOS14-DIAG] BIOS import button pressed")
         MenuAudioPackManager.shared.playEvent(.contextMenu)
         showBIOSImporter = true
+        ios14BIOSDiagnostic = "BIOS DIAG 2: Binding true"
         print("[IOS14-DIAG] BIOS importer state set to true")
     }
 
