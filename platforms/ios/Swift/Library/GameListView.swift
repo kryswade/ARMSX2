@@ -29,7 +29,6 @@ struct GameListView: View {
     @State private var settings = SettingsStore.shared
     @State private var logoStore = ARMSX2LogoStore.shared
     @State private var fileImporter = FileImportHandler.shared
-    @State private var ios14ShowGameImporter = false
     @State private var coverStore = CoverStore.shared
     @State private var externalLibrary = ExternalGameLibrary.shared
     @Environment(\.menuTabIsActive) private var menuTabIsActive
@@ -174,7 +173,59 @@ struct GameListView: View {
         return "grid-\(orientation)"
     }
 
-    var body: some View {
+    @State private var ios14GamePickerDelegate: IOS14GamePickerDelegate?
+
+    private func presentIOS14GamePicker() {
+    guard ios14GamePickerDelegate == nil else { return }
+
+    let picker = UIDocumentPickerViewController(
+        forOpeningContentTypes: [.item, .data, .content],
+        asCopy: true
+    )
+
+    picker.allowsMultipleSelection = true
+
+    let delegate = IOS14GamePickerDelegate { result in
+
+        controller.showGameImporter = false
+        ios14GamePickerDelegate = nil
+
+        switch result {
+        case .success(let urls):
+            controller.prepareGameImport(urls)
+
+        case .failure(let error):
+            if !FileImportHandler.isUserCancelledPickerError(error) {
+                fileImporter.presentImportResult(
+                    FileImportHandler.failedGamePickerMessage(
+                        errorDescription: error.localizedDescription
+                    )
+                )
+            }
+        }
+    }
+
+    ios14GamePickerDelegate = delegate
+    picker.delegate = delegate
+
+    guard let scene = UIApplication.shared.connectedScenes
+        .compactMap({ $0 as? UIWindowScene })
+        .first(where: { $0.activationState == .foregroundActive }),
+          let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
+    else {
+        controller.showGameImporter = false
+        return
+    }
+
+    var presenter = root
+
+    while let presented = presenter.presentedViewController {
+        presenter = presented
+    }
+
+    presenter.present(picker, animated: true)
+}
+var body: some View {
         // A concrete type before the modifier chain keeps the Release type-check in budget.
         let presentation = OptionalMenuNavigationStack(
             embedded: embeddedInMenuNavigation
@@ -386,7 +437,6 @@ onImportGames: {
         controller.openGameImporter()
     } else {
         MenuAudioPackManager.shared.playEvent(.contextMenu)
-        ios14ShowGameImporter = true
     }
 }
                     )
@@ -410,59 +460,48 @@ onImportGames: {
         }
     }
 )
-.ios14Overlay(alignment: .top) {
-    Text(
-        "IOS14 IMPORT | Local: \(ios14ShowGameImporter) | Coordinator: \(controller.showGameImporter)"
-    )
-    .font(.system(size: 12, weight: .bold))
-    .foregroundColor(Color.white)
-    .padding(8)
-    .background(Color.black.opacity(0.85))
-    .cornerRadius(8)
-    .allowsHitTesting(false)
-}
 .onChangeCompat(of: controller.showGameImporter) { _, requested in
     if #unavailable(iOS 15.0) {
-        ios14ShowGameImporter = requested
+        if requested {
+            presentIOS14GamePicker()
+        }
     }
 }
-.sheet(
-    isPresented: Binding(
-        get: {
-            if #available(iOS 15.0, *) {
-                return controller.showGameImporter
+.sheet(isPresented: Binding(
+    get: {
+        if #available(iOS 15.0, *) {
+            return controller.showGameImporter
+        }
+        return false
+    },
+    set: { presented in
+        if #available(iOS 15.0, *) {
+            controller.showGameImporter = presented
+        }
+    }
+)) {
+    ImportDocumentPicker(
+        allowedContentTypes: [.item, .data, .content],
+        allowsMultipleSelection: true
+    ) { result in
+        controller.showGameImporter = false
+
+        switch result {
+        case .success(let urls):
+            controller.prepareGameImport(urls)
+
+        case .failure(let error):
+            if !FileImportHandler.isUserCancelledPickerError(error) {
+                fileImporter.presentImportResult(
+                    FileImportHandler.failedGamePickerMessage(
+                        errorDescription: error.localizedDescription
+                    )
+                )
             }
-            return ios14ShowGameImporter
-        },
-        set: { presented in
-    if #available(iOS 15.0, *) {
-        controller.showGameImporter = presented
-    } else {
-        ios14ShowGameImporter = presented
+        }
     }
 }
-    )
-) {
-                    ImportDocumentPicker(
-                        allowedContentTypes: [.item, .data, .content],
-                        allowsMultipleSelection: true
-                    ) { result in
-                    if #available(iOS 15.0, *) {
-    controller.showGameImporter = false
-} else {
-    ios14ShowGameImporter = false
-}
-switch result {
-                    case .success(let urls):
-                        controller.prepareGameImport(urls)
-                    case .failure(let error):
-                        if !FileImportHandler.isUserCancelledPickerError(error) {
-                            fileImporter.presentImportResult(FileImportHandler.failedGamePickerMessage(errorDescription: error.localizedDescription))
-                        }
-                    }
-                }
-            }
-            .sheet(isPresented: $controller.showCoverImporter) {
+.sheet(isPresented: $controller.showCoverImporter) {
                 ImportDocumentPicker(
                     allowedContentTypes: CoverStore.coverContentTypes,
                     allowsMultipleSelection: controller.pendingCoverGameName == nil
@@ -756,4 +795,27 @@ switch result {
         return (fileName as NSString).deletingPathExtension
     }
 
+}
+
+
+private final class IOS14GamePickerDelegate: NSObject, UIDocumentPickerDelegate {
+
+    let completion: (Result<[URL], Error>) -> Void
+
+    init(completion: @escaping (Result<[URL], Error>) -> Void) {
+        self.completion = completion
+    }
+
+    func documentPicker(
+        _ controller: UIDocumentPickerViewController,
+        didPickDocumentsAt urls: [URL]
+    ) {
+        completion(.success(urls))
+    }
+
+    func documentPickerWasCancelled(
+        _ controller: UIDocumentPickerViewController
+    ) {
+        completion(.failure(CocoaError(.userCancelled)))
+    }
 }

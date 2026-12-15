@@ -19,6 +19,38 @@ private extension View {
     }
 }
 
+private struct IOS14SettingsCategoriesProbe: View {
+
+    var body: some View {
+        NavigationView {
+            List {
+                Section {
+                    Text("iOS 14 Settings Categories Test")
+                        .font(.headline)
+
+                    Text("Real categories, without settings components")
+                        .font(.caption)
+                }
+
+                ForEach(SettingsPane.rootGroups, id: \.panes) { group in
+                    Section(header: Text(group.title)) {
+                        ForEach(group.panes) { pane in
+                            HStack {
+                                Image(systemName: pane.icon)
+                                Text(pane.title)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .foregroundColor(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationBarTitle("Settings", displayMode: .inline)
+        }
+        .navigationViewStyle(.stack)
+    }
+}
 struct SettingsRootView: View {
     @ObservedObject var observationHub = ObservationHub.shared
     let resetToRootRequest: Int
@@ -81,6 +113,13 @@ struct SettingsRootView: View {
     }
 
     var body: some View {
+    if #available(iOS 15.0, *) {
+        originalSettingsBody
+    } else {
+        IOS14SettingsCategoriesProbe()
+    }
+}
+private var originalSettingsBody: some View {
 #if targetEnvironment(macCatalyst)
         NavigationSplitView {
             List(SettingsPane.rootCases, selection: $selectedPane) { pane in

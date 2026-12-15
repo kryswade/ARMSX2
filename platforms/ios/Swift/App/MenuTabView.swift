@@ -726,23 +726,3 @@ SettingsRootView(
         return true
     }
 }
-
-private struct IOS14SettingsDiagnosticView: View {
-    var body: some View {
-        VStack(spacing: 18) {
-            Image(systemName: "gearshape.fill")
-                .font(.system(size: 42))
-
-            Text("IOS 14 SETTINGS DIAG")
-                .font(.headline)
-
-            Text("Settings tab opened successfully")
-                .font(.subheadline)
-
-            Text("SettingsRootView is bypassed")
-                .font(.caption)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(UIColor.systemGroupedBackground))
-    }
-}

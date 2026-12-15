@@ -379,7 +379,6 @@ struct BIOSListView: View {
                     handleBIOSPickerResult(result)
                 }
         .onAppear {
-            ios14BIOSDiagnostic = "BIOS DIAG 3: sheet apparsa"
         }
             }
             .sheet(isPresented: $showBIOSCompatibilityImporter) {
@@ -724,16 +723,12 @@ struct BIOSListView: View {
     }
 
     private func openBIOSImporter() {
-        ios14BIOSDiagnostic = "BIOS DIAG 1: pulsante premuto"
-        print("[IOS14-DIAG] BIOS import button pressed")
         MenuAudioPackManager.shared.playEvent(.contextMenu)
         if #available(iOS 15.0, *) {
 showBIOSImporter = true
 } else {
 presentIOS14BIOSPicker()
 }
-        ios14BIOSDiagnostic = "BIOS DIAG 2: Binding true"
-        print("[IOS14-DIAG] BIOS importer state set to true")
     }
 
 
@@ -758,7 +753,6 @@ private func presentIOS14BIOSPicker() {
         .first(where: { $0.activationState == .foregroundActive }),
           let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
     else {
-        ios14BIOSDiagnostic = "BIOS DIAG ERROR: no window"
         return
     }
 
@@ -769,7 +763,6 @@ private func presentIOS14BIOSPicker() {
     }
 
     presenter.present(picker, animated: true) {
-        ios14BIOSDiagnostic = "BIOS DIAG 3: UIKit presented"
     }
 }
 private func openCompatibilityBIOSImporter() {
