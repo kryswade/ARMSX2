@@ -6,13 +6,36 @@ struct IOS14NumberTextField: UIViewRepresentable {
     @Binding var isFocused: Bool
 
     let keyboardType: UIKeyboardType
+    let doneTitle: String
     let onSubmit: () -> Void
 
     func makeUIView(context: Context) -> UITextField {
         let field = UITextField()
         field.delegate = context.coordinator
+        context.coordinator.activeField = field
         field.keyboardType = keyboardType
         field.returnKeyType = .done
+
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+
+        let doneButton = UIBarButtonItem(
+            title: doneTitle,
+            style: .done,
+            target: context.coordinator,
+            action: #selector(Coordinator.donePressed)
+        )
+
+        toolbar.items = [
+            UIBarButtonItem(
+                barButtonSystemItem: .flexibleSpace,
+                target: nil,
+                action: nil
+            ),
+            doneButton
+        ]
+
+        field.inputAccessoryView = toolbar
         field.textAlignment = .right
         field.borderStyle = .none
         field.addTarget(
@@ -46,6 +69,12 @@ struct IOS14NumberTextField: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, UITextFieldDelegate {
+        weak var activeField: UITextField?
+
+        @objc func donePressed() {
+            parent.onSubmit()
+            activeField?.resignFirstResponder()
+        }
         var parent: IOS14NumberTextField
 
         init(_ parent: IOS14NumberTextField) {

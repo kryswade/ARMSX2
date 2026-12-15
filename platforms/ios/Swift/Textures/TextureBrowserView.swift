@@ -312,7 +312,7 @@ struct TextureBrowserView: View {
         } label: {
             ZStack(alignment: .bottomLeading) {
                 LinearGradient(colors: [colour, colour.opacity(0.5)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                    .background(.black)
+                    .background(Color.black)
                 Text(verbatim: TextureCatalog.initials(group.key))
                     .font(.system(size: width * 0.32, weight: .black))
                     .ios14ForegroundColor(Color.white.opacity(0.85))

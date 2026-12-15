@@ -378,7 +378,7 @@ extension View {
         in coordinator: GameLibraryFocusScrollCoordinator,
         isEnabled: Bool = true
     ) -> some View {
-        overlay {
+        ios14Overlay {
             if isEnabled {
                 GeometryReader { geometry in
                     GameLibraryFocusScrollRegistrationView(

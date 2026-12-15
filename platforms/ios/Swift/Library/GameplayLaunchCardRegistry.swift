@@ -124,7 +124,7 @@ extension View {
         in registry: GameplayLaunchCardRegistry,
         isEnabled: Bool = true
     ) -> some View {
-        overlay {
+        ios14Overlay {
             if isEnabled {
                 GeometryReader { geometry in
                     GameplayLaunchCardRegistrationView(

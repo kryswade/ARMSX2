@@ -40,7 +40,7 @@ extension View {
 
     /// Anchors the confirmation beside this whole card instead of under its button.
     func stopConfirmationCard() -> some View {
-        background {
+        ios14Background {
             GeometryReader { proxy in
                 Color.clear.preference(
                     key: StopConfirmationAnchorKey.self,

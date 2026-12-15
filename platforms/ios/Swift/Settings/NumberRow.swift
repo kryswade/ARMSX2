@@ -384,6 +384,7 @@ struct NumberRow: View {
             text: $draft,
             isFocused: $fieldFocused,
             keyboardType: keyboardType,
+            doneTitle: settings.localized("Done"),
             onSubmit: commitAndDismissKeyboard
         )
     }
@@ -401,17 +402,10 @@ struct NumberRow: View {
                         .fill(Color.secondary.opacity(style == .field ? 0.12 : 0))
                 )
                 .frame(minHeight: rowStyle.readoutMinHeight)
-                .toolbar {
-                    // Declared inside the editing branch, so the bar can only come from the row
-                    // you are actually in rather than from all 275 at once.
-                    ToolbarItemGroup(placement: .keyboard) {
-                        Spacer()
-                        Button(
-                            settings.localized("Done"),
-                            action: commitAndDismissKeyboard
-                        )
-                    }
-                }
+                .ios14NumberKeyboardToolbar(
+                    title: settings.localized("Done"),
+                    action: commitAndDismissKeyboard
+                )
         } else if rowStyle.allowsTypedEntry && format.isTypeable {
             // Grey reads, tinted types, tinted in a box is a row where the number is the whole
             // control. The track already says the row is interactive; only the colour says the

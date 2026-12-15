@@ -165,8 +165,7 @@ struct QuickMenuView: View {
                             : returningFrom.map(controllerTargetID(for:)) ?? foldFocus
                                 ?? ControllerTargetID.resume
                 )
-                .task(
-                    id: quickMenuControllerScopeKey(
+                .ios14Task(id: quickMenuControllerScopeKey(
                         usesLandscapeMap: usesLandscapeMap
                     )
                 ) {

@@ -302,15 +302,13 @@ struct SaveStatesPanel: View {
                     .padding(.bottom, 10)
             }
         }
-        .mask {
-            VStack(spacing: 0) {
+        .mask(VStack(spacing: 0) {
                 LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
                     .frame(height: 20)
                 Color.black
                 LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
                     .frame(height: 18)
-            }
-        }
+            })
     }
 
     private func card(title: String, detail: String?, rows: [SaveStateSlot], latest: Int?) -> some View {

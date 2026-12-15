@@ -121,7 +121,7 @@ struct TexturePackPage: View {
         .frame(maxWidth: .infinity, minHeight: 120, alignment: .topLeading)
         .ios14Background {
             LinearGradient(colors: [accent, accent.opacity(0.4)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                .background(.black)
+                .background(Color.black)
                 .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         }
     }
@@ -156,7 +156,7 @@ struct TexturePackPage: View {
     private func creatorFace(_ lead: TextureCreator?) -> some View {
         ZStack {
             LinearGradient(colors: [accent, accent.opacity(0.5)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                .background(.black)
+                .background(Color.black)
             Text(verbatim: TextureCatalog.initials(lead?.name ?? ""))
                 .font(.system(size: 44, weight: .black))
                 .ios14ForegroundColor(Color.white.opacity(0.85))

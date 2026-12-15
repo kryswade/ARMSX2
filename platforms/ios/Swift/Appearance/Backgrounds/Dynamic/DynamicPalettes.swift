@@ -475,7 +475,7 @@ extension ThemePalette {
             return Self.xmbColors(start: (157, 59, 44), end: (0, 0, 3))
         case .multicolor:
             return [
-                .cyan,
+                Color(red: 0, green: 1, blue: 1),
                 .pink,
                 .purple,
                 .green,

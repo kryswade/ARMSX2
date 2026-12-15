@@ -305,7 +305,7 @@ extension View {
         onTouchBegan: @escaping () -> Void,
         _ onRecognized: @escaping () -> Void
     ) -> some View {
-        background {
+        ios14Background {
             GameLibraryCardLongPressObserver(
                 onTouchBegan: onTouchBegan,
                 onRecognized: onRecognized

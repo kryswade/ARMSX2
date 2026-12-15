@@ -187,7 +187,7 @@ struct SaveStateUndoToast: View {
     let onUndo: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @AccessibilityFocusState private var focused: Bool
+    @State private var focused = false
 
     var body: some View {
         if let item = undo.item {
@@ -249,7 +249,7 @@ struct SaveStateUndoToast: View {
             .shadow(color: .black.opacity(0.5), radius: 18, y: 14)
             .frame(maxWidth: 460)
             .accessibilityElement(children: .contain)
-            .accessibilityFocused($focused)
+            .ios14AccessibilityFocused($focused)
             .accessibilityAction(.escape) { undo.finish() }
             .onChangeCompat(of: focused) { _, value in undo.focusHeld = value }
         }
