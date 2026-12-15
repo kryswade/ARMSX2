@@ -95,6 +95,7 @@ struct BIOSListView: View {
     @State private var settings = SettingsStore.shared
     @State private var fileImporter = FileImportHandler.shared
     @State private var showBIOSImporter = false
+@State private var ios14BIOSPickerCoordinator: IOS14BIOSPickerDelegate?
     @State private var ios14BIOSDiagnostic = "BIOS DIAG 0: pronto"
     @State private var showBIOSCompatibilityImporter = false
     @State private var showBIOSReplacementAlert = false
@@ -726,12 +727,52 @@ struct BIOSListView: View {
         ios14BIOSDiagnostic = "BIOS DIAG 1: pulsante premuto"
         print("[IOS14-DIAG] BIOS import button pressed")
         MenuAudioPackManager.shared.playEvent(.contextMenu)
-        showBIOSImporter = true
+        if #available(iOS 15.0, *) {
+showBIOSImporter = true
+} else {
+presentIOS14BIOSPicker()
+}
         ios14BIOSDiagnostic = "BIOS DIAG 2: Binding true"
         print("[IOS14-DIAG] BIOS importer state set to true")
     }
 
-    private func openCompatibilityBIOSImporter() {
+
+private func presentIOS14BIOSPicker() {
+
+    let picker = UIDocumentPickerViewController(
+        forOpeningContentTypes: FileImportHandler.biosContentTypes,
+        asCopy: true
+    )
+
+    picker.allowsMultipleSelection = true
+
+    let coordinator = IOS14BIOSPickerDelegate { result in
+        handleBIOSPickerResult(result)
+    }
+
+    ios14BIOSPickerCoordinator = coordinator
+    picker.delegate = coordinator
+
+    guard let scene = UIApplication.shared.connectedScenes
+        .compactMap({ $0 as? UIWindowScene })
+        .first(where: { $0.activationState == .foregroundActive }),
+          let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
+    else {
+        ios14BIOSDiagnostic = "BIOS DIAG ERROR: no window"
+        return
+    }
+
+    var presenter = root
+
+    while let presented = presenter.presentedViewController {
+        presenter = presented
+    }
+
+    presenter.present(picker, animated: true) {
+        ios14BIOSDiagnostic = "BIOS DIAG 3: UIKit presented"
+    }
+}
+private func openCompatibilityBIOSImporter() {
         MenuAudioPackManager.shared.playEvent(.contextMenu)
         showBIOSCompatibilityImporter = true
     }
@@ -833,5 +874,28 @@ struct BIOSListView: View {
             return "\(fileMessage)\n\(setupMessage)"
         }
         return "\(fileMessage)\nNo bootable PS2 BIOS was found. Import a valid PS2 BIOS dump before starting games."
+    }
+}
+
+
+private final class IOS14BIOSPickerDelegate: NSObject, UIDocumentPickerDelegate {
+
+    let completion: (Result<[URL], Error>) -> Void
+
+    init(completion: @escaping (Result<[URL], Error>) -> Void) {
+        self.completion = completion
+    }
+
+    func documentPicker(
+        _ controller: UIDocumentPickerViewController,
+        didPickDocumentsAt urls: [URL]
+    ) {
+        completion(.success(urls))
+    }
+
+    func documentPickerWasCancelled(
+        _ controller: UIDocumentPickerViewController
+    ) {
+        completion(.failure(CocoaError(.userCancelled)))
     }
 }

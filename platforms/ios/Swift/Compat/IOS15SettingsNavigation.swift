@@ -29,16 +29,19 @@ struct IOS15SettingsNavigation<Root: View, Detail: View>: View {
                     }
             }
         } else {
-            NavigationView {
-                IOS15SettingsNavigationLevel(
-                    path: $path,
-                    level: 0,
-                    root: root,
-                    detail: detail
-                )
-            }
-            .navigationViewStyle(.stack)
-        }
+NavigationView {
+VStack(spacing: 20) {
+Text("iOS 14 Settings Navigation Test")
+.font(.headline)
+
+Text("Minimal NavigationView loaded")
+.font(.subheadline)
+
+root()
+}
+}
+.navigationViewStyle(.stack)
+}
     }
 }
 
