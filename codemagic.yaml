@@ -1,0 +1,97 @@
+workflows:
+  armsx2-ios14:
+    name: ARMSX2 iOS 14 - full toolchain and unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+      vars:
+        IOS_DEPLOYMENT_TARGET: "14.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "14.0"
+        CMAKE_OSX_DEPLOYMENT_TARGET: "14.0"
+        CMAKE_BUILD_PARALLEL_LEVEL: "4"
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: ios14-compat
+          include: true
+          source: true
+    scripts:
+      - name: Select full Xcode and install required Apple components
+        script: |
+          set -euo pipefail
+          mkdir -p "$CM_BUILD_DIR/codemagic-output"
+          LOG="$CM_BUILD_DIR/codemagic-output/toolchain.log"
+          exec > >(tee -a "$LOG") 2>&1
+          echo "Branch: ${CM_BRANCH:-unknown}"
+          echo "Commit: $(git rev-parse HEAD)"
+          echo "Xcode selection before: $(xcode-select -p)"
+          if [ -n "${DEVELOPER_DIR:-}" ] && [ -d "$DEVELOPER_DIR" ]; then
+            XCODE_DEV="$DEVELOPER_DIR"
+          else
+            XCODE_DEV="$(xcode-select -p)"
+          fi
+          case "$XCODE_DEV" in
+            */Contents/Developer) ;;
+            *) echo 'ERROR: Full Xcode is not selected'; exit 20 ;;
+          esac
+          export DEVELOPER_DIR="$XCODE_DEV"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+          xcodebuild -showsdks
+          echo 'Checking Metal toolchain component...'
+          if ! xcrun --sdk iphoneos --find metal >/dev/null 2>&1; then
+            echo 'Downloading MetalToolchain component...'
+            xcodebuild -downloadComponent MetalToolchain
+          fi
+          echo 'Checking Metal tool availability...'
+          xcrun --sdk iphoneos --find metal || true
+          xcrun --sdk iphoneos --find metallib || true
+          echo 'Checking Metal component status...'
+          xcodebuild -showComponent MetalToolchain || true
+          if ! xcrun --sdk iphoneos metal -v >/dev/null 2>&1; then
+            echo 'WARNING: Metal -v check did not succeed; build preflight will determine whether tools are usable.'
+          fi
+      - name: Install CMake, Ninja, Rust prerequisites and submodules
+        script: |
+          set -euo pipefail
+          LOG="$CM_BUILD_DIR/codemagic-output/dependencies.log"
+          exec > >(tee -a "$LOG") 2>&1
+          command -v brew
+          brew list cmake >/dev/null 2>&1 || brew install cmake
+          brew list ninja >/dev/null 2>&1 || brew install ninja
+          git submodule update --init --recursive
+          cmake --version
+          ninja --version
+          swift --version
+          if command -v cargo >/dev/null 2>&1; then cargo --version; else echo 'Rust is provisioned by the ARMSX2 iOS build script'; fi
+          test -f platforms/ios/scripts/build-ios-ipa.sh || { echo 'ERROR: ARMSX2 iOS build script missing'; exit 21; }
+      - name: Build ARMSX2 unsigned IPA (capture complete logs)
+        script: |
+          set -uo pipefail
+          OUT="$CM_BUILD_DIR/codemagic-output"
+          mkdir -p "$OUT"
+          cd "$CM_BUILD_DIR/platforms/ios"
+          export DEVELOPER_DIR="${DEVELOPER_DIR:-$(xcode-select -p)}"
+          export IOS_DEPLOYMENT_TARGET=14.0
+          export IPHONEOS_DEPLOYMENT_TARGET=14.0
+          export CMAKE_OSX_DEPLOYMENT_TARGET=14.0
+          echo "Xcode: $(xcodebuild -version | head -1)" > "$OUT/build-environment.txt"
+          echo "SDK: $(xcrun --sdk iphoneos --show-sdk-path)" >> "$OUT/build-environment.txt"
+          set +e
+          bash scripts/build-ios-ipa.sh > "$OUT/build.log" 2>&1
+          RESULT=$?
+          set -e
+          grep -nE 'error:|fatal error:|CMake Error|BUILD FAILED|FAILED:|Metal compiler|not found' "$OUT/build.log" > "$OUT/errors.txt" || true
+          tail -n 100 "$OUT/build.log"
+          find "$CM_BUILD_DIR/platforms/ios" -type f \( -name '*.ipa' -o -name '*.dSYM' \) -print > "$OUT/artifact-paths.txt" || true
+          echo "Build exit code: $RESULT"
+          exit "$RESULT"
+    artifacts:
+      - codemagic-output/**
+      - platforms/ios/build/**/*.ipa
+      - platforms/ios/build/**/*.dSYM/**
+      - platforms/ios/build-ios-xcode/**/*.ipa
+      - platforms/ios/build-ios-xcode/**/*.dSYM/**
