@@ -445,7 +445,11 @@ SettingsRootView(
                                 onControllerBoundary: handleSharedControllerBoundary
                             )
 } else {
-IOS14SettingsDiagnosticView()
+IOS15SettingsNavigation(path: $settingsNavigationPath) {
+    IOS14SettingsDiagnosticView()
+} detail: { pane in
+    Text(pane.title)
+}
 }
                         }
                         .environment(\.menuTabIsActive, true)

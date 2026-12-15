@@ -29,6 +29,7 @@ struct GameListView: View {
     @State private var settings = SettingsStore.shared
     @State private var logoStore = ARMSX2LogoStore.shared
     @State private var fileImporter = FileImportHandler.shared
+    @State private var ios14ShowGameImporter = false
     @State private var coverStore = CoverStore.shared
     @State private var externalLibrary = ExternalGameLibrary.shared
     @Environment(\.menuTabIsActive) private var menuTabIsActive
@@ -379,7 +380,15 @@ struct GameListView: View {
                         accentColour: accentColour,
                         controllerInput: controllerInput,
                         menuTabIsActive: menuTabIsActive,
-                    isVisible: !embeddedInMenuNavigation || ownsEmbeddedMenuToolbar
+                    isVisible: !embeddedInMenuNavigation || ownsEmbeddedMenuToolbar,
+onImportGames: {
+    if #available(iOS 15.0, *) {
+        controller.openGameImporter()
+    } else {
+        MenuAudioPackManager.shared.playEvent(.contextMenu)
+        ios14ShowGameImporter = true
+    }
+}
                     )
             }
             // Tints UIKit's compact overflow ellipsis like the drawn toolbar symbols.
@@ -401,7 +410,38 @@ struct GameListView: View {
         }
     }
 )
-.sheet(isPresented: $controller.showGameImporter) {
+.ios14Overlay(alignment: .top) {
+    Text(
+        controller.showGameImporter
+            ? "IOS14 GAME IMPORT DIAG: Binding TRUE"
+            : "IOS14 GAME IMPORT DIAG: Binding FALSE"
+    )
+    .font(.system(size: 12, weight: .bold))
+    .foregroundColor(Color.white)
+    .padding(8)
+    .background(Color.black.opacity(0.85))
+    .cornerRadius(8)
+    .allowsHitTesting(false)
+}
+.onChangeCompat(of: controller.showGameImporter) { _, requested in
+    if #unavailable(iOS 15.0) {
+        ios14ShowGameImporter = requested
+    }
+}
+.sheet(
+    isPresented: Binding(
+        get: {
+            if #available(iOS 15.0, *) {
+                return controller.showGameImporter
+            }
+            return ios14ShowGameImporter
+        },
+        set: { presented in
+            controller.showGameImporter = presented
+            ios14ShowGameImporter = presented
+        }
+    )
+) {
                     ImportDocumentPicker(
                         allowedContentTypes: [.item, .data, .content],
                         allowsMultipleSelection: true

@@ -16,6 +16,7 @@ struct GameLibraryToolbar: ToolbarContent {
     let controllerInput: MenuControllerInputRouter?
     let menuTabIsActive: Bool
     let isVisible: Bool
+    let onImportGames: () -> Void
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
@@ -63,7 +64,7 @@ struct GameLibraryToolbar: ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
             if isVisible {
             Button {
-                coordinator.openGameImporter()
+                onImportGames()
             } label: {
                 Image(systemName: "plus")
                     .modifier(coordinator.controllerToolbarFocus(
