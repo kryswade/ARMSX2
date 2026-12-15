@@ -518,6 +518,7 @@ final class CoverStore: ObservableObject {
             }
             try data.write(to: temp, options: .atomic)
             try fileManager.moveItem(at: temp, to: target)
+            NSLog("[IOS14-DIAG] Cover saved %@", target.path)
             return true
         } catch {
             NSLog("[ARMSX2 iOS Covers] download failed %@ error=%@", remoteURL.absoluteString, error.localizedDescription)

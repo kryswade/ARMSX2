@@ -74,18 +74,20 @@ private struct IOS15SettingsNavigationLevel<
                 detail(path[level - 1])
             }
 
-            NavigationLink(
-                destination: IOS15SettingsNavigationLevel(
-                    path: $path,
-                    level: level + 1,
-                    root: root,
-                    detail: detail
-                ),
-                isActive: isNextLevelActive
-            ) {
-                EmptyView()
-            }
-            .hidden()
+            if path.count > level {
+    NavigationLink(
+        destination: IOS15SettingsNavigationLevel(
+            path: $path,
+            level: level + 1,
+            root: root,
+            detail: detail
+        ),
+        isActive: isNextLevelActive
+    ) {
+        EmptyView()
+    }
+    .hidden()
+}
         }
     }
 }

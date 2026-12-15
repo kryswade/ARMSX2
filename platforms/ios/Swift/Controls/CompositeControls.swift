@@ -276,6 +276,7 @@ struct CompositeDPadView: View {
             )
             .frame(width: captureDiameter, height: captureDiameter)
             .position(x: centroid.x, y: centroid.y)
+.zIndex(ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 14 ? 1 : 0)
 
             ForEach(faces, id: \.button) { face in
                 PadButtonFace(
@@ -558,6 +559,7 @@ struct CompositeFaceView: View {
             }
             .frame(width: captureDiameter, height: captureDiameter)
             .position(x: centroid.x, y: centroid.y)
+.zIndex(ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 14 ? 1 : 0)
 
             ForEach(faces, id: \.button) { face in
                 PSButtonFace(

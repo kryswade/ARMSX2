@@ -100,7 +100,7 @@ enum ARMSX2VirtualPadMaskImageCache {
 
 enum VirtualPadPressSurfacePolicy {
     static func usesUIKitPressSurface(osMajorVersion: Int = ProcessInfo.processInfo.operatingSystemVersion.majorVersion) -> Bool {
-        osMajorVersion >= 27
+        osMajorVersion == 14 || osMajorVersion >= 27
     }
 }
 

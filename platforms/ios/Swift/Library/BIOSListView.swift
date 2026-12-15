@@ -354,6 +354,7 @@ struct BIOSListView: View {
             }
             .accentColor(settings.appearance.controllerToolbarColor)
             .sheet(isPresented: $showBIOSImporter) {
+            let _ = print("[IOS14-DIAG] BIOS sheet content created")
                 ImportDocumentPicker(
                     allowedContentTypes: FileImportHandler.biosContentTypes,
                     allowsMultipleSelection: true
@@ -704,8 +705,10 @@ struct BIOSListView: View {
     }
 
     private func openBIOSImporter() {
+        print("[IOS14-DIAG] BIOS import button pressed")
         MenuAudioPackManager.shared.playEvent(.contextMenu)
         showBIOSImporter = true
+        print("[IOS14-DIAG] BIOS importer state set to true")
     }
 
     private func openCompatibilityBIOSImporter() {
