@@ -172,7 +172,23 @@ SettingsLink(
                                 icon: pane.icon
                             )
 } else {
-Text(settings.localized(pane.title))
+Button {
+    openPane(pane, nil)
+} label: {
+    HStack(spacing: 10) {
+        Image(systemName: pane.icon)
+            .frame(width: 28)
+
+        Text(settings.localized(pane.title))
+
+        Spacer()
+
+        Image(systemName: "chevron.forward")
+            .foregroundColor(Color.secondary)
+    }
+    .contentShape(Rectangle())
+}
+.buttonStyle(.plain)
 }
                         }
                         if group.panes.contains(.licenses) {
