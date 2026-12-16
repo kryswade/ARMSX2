@@ -172,23 +172,7 @@ SettingsLink(
                                 icon: pane.icon
                             )
 } else {
-Button {
-    openPane(pane, nil)
-} label: {
-    HStack(spacing: 10) {
-        Image(systemName: pane.icon)
-            .frame(width: 28)
-
-        Text(settings.localized(pane.title))
-
-        Spacer()
-
-        Image(systemName: "chevron.forward")
-            .foregroundColor(Color.secondary)
-    }
-    .contentShape(Rectangle())
-}
-.buttonStyle(.plain)
+IOS14SettingsCategoryButton(pane: pane, open: { openPane(pane, nil) })
 }
                         }
                         if group.panes.contains(.licenses) {
@@ -521,5 +505,28 @@ Button {
             navigationPath.append(pane)
         }
 #endif
+    }
+}
+
+private struct IOS14SettingsCategoryButton: View {
+    let pane: SettingsPane
+    let open: () -> Void
+
+    var body: some View {
+        Button(action: open) {
+            HStack(spacing: 10) {
+                Image(systemName: pane.icon)
+                    .frame(width: 28)
+
+                Text(SettingsStore.shared.localized(pane.title))
+
+                Spacer()
+
+                Image(systemName: "chevron.forward")
+                    .foregroundColor(Color.secondary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
