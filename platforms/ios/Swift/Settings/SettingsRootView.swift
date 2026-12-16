@@ -33,7 +33,7 @@ private struct IOS14SettingsCategoriesProbe: View {
                 }
 
                 ForEach(SettingsPane.rootGroups, id: \.panes) { group in
-                    Section(header: Text(group.title)) {
+                    Section(header: Text(group.title ?? "")) {
                         ForEach(group.panes) { pane in
                             HStack {
                                 Image(systemName: pane.icon)
