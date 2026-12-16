@@ -164,12 +164,16 @@ private var originalSettingsBody: some View {
                 ForEach(SettingsPane.rootGroups, id: \.panes) { group in
                     SettingsGroup(group.title) {
                         ForEach(group.panes) { pane in
-                            SettingsLink(
+if #available(iOS 15.0, *) {
+SettingsLink(
                                 pane,
                                 id: Self.rootControllerID(pane),
                                 value: rootValue(for: pane),
                                 icon: pane.icon
                             )
+} else {
+Text(settings.localized(pane.title))
+}
                         }
                         if group.panes.contains(.licenses) {
                             versionRow

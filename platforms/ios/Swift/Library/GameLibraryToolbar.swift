@@ -64,7 +64,7 @@ struct GameLibraryToolbar: ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
             if isVisible {
             Button {
-                onImportGames()
+                coordinator.openGameImporter()
             } label: {
                 Image(systemName: "plus")
                     .modifier(coordinator.controllerToolbarFocus(

@@ -96,7 +96,7 @@ struct BIOSListView: View {
     @State private var fileImporter = FileImportHandler.shared
     @State private var showBIOSImporter = false
 @State private var ios14BIOSPickerCoordinator: IOS14BIOSPickerDelegate?
-    @State private var ios14BIOSDiagnostic = "BIOS DIAG 0: pronto"
+
     @State private var showBIOSCompatibilityImporter = false
     @State private var showBIOSReplacementAlert = false
     @State private var showRestartAlert = false
@@ -355,22 +355,9 @@ struct BIOSListView: View {
                 .prefersVerticalBar()
             }
             .accentColor(settings.appearance.controllerToolbarColor)
-.overlay(
-    VStack {
-        Text(ios14BIOSDiagnostic)
-            .font(.system(size: 12, weight: .bold))
-            .foregroundColor(.white)
-            .padding(8)
-            .background(Color.black.opacity(0.85))
-            .cornerRadius(8)
 
-        Spacer()
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .allowsHitTesting(false)
-)
             .sheet(isPresented: $showBIOSImporter) {
-            let _ = print("[IOS14-DIAG] BIOS sheet content created")
+
                 ImportDocumentPicker(
                     allowedContentTypes: FileImportHandler.biosContentTypes,
                     allowsMultipleSelection: true
@@ -378,8 +365,7 @@ struct BIOSListView: View {
                     showBIOSImporter = false
                     handleBIOSPickerResult(result)
                 }
-        .onAppear {
-        }
+
             }
             .sheet(isPresented: $showBIOSCompatibilityImporter) {
                 ImportDocumentPicker(
