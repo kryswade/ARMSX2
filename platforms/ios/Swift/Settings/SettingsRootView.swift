@@ -164,16 +164,12 @@ private var originalSettingsBody: some View {
                 ForEach(SettingsPane.rootGroups, id: \.panes) { group in
                     SettingsGroup(group.title) {
                         ForEach(group.panes) { pane in
-if #available(iOS 15.0, *) {
-SettingsLink(
-                                pane,
-                                id: Self.rootControllerID(pane),
-                                value: rootValue(for: pane),
-                                icon: pane.icon
-                            )
-} else {
-IOS14SettingsCategoryButton(pane: pane, open: { openPane(pane, nil) })
-}
+SettingsCategoryNavigationRow(
+    pane: pane,
+    id: Self.rootControllerID(pane),
+    value: rootValue(for: pane),
+    open: { openPane(pane, nil) }
+)
                         }
                         if group.panes.contains(.licenses) {
                             versionRow
@@ -528,5 +524,30 @@ private struct IOS14SettingsCategoryButton: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+}
+
+private struct SettingsCategoryNavigationRow: View {
+    let pane: SettingsPane
+    let id: String
+    let value: String?
+    let open: () -> Void
+
+    var body: some View {
+        Group {
+            if #available(iOS 15.0, *) {
+                SettingsLink(
+                    pane,
+                    id: id,
+                    value: value,
+                    icon: pane.icon
+                )
+            } else {
+                IOS14SettingsCategoryButton(
+                    pane: pane,
+                    open: open
+                )
+            }
+        }
     }
 }
