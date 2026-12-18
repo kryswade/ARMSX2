@@ -119,6 +119,24 @@ struct SettingsRootView: View {
         IOS14SettingsCategoriesProbe()
     }
 }
+@ViewBuilder
+private var settingsCategorySections: some View {
+ForEach(SettingsPane.rootGroups, id: \.panes) { group in
+                    SettingsGroup(group.title) {
+                        ForEach(group.panes) { pane in
+SettingsCategoryNavigationRow(
+    pane: pane,
+    id: Self.rootControllerID(pane),
+    value: rootValue(for: pane),
+    open: { openPane(pane, nil) }
+)
+                        }
+                        if group.panes.contains(.licenses) {
+                            versionRow
+                        }
+                    }
+                }
+}
 private var originalSettingsBody: some View {
 #if targetEnvironment(macCatalyst)
         NavigationSplitView {
@@ -161,21 +179,7 @@ private var originalSettingsBody: some View {
             if #available(iOS 15.0, *), isSearching {
     SettingsSearchResults(results: searchResults)
 } else {
-                ForEach(SettingsPane.rootGroups, id: \.panes) { group in
-                    SettingsGroup(group.title) {
-                        ForEach(group.panes) { pane in
-SettingsCategoryNavigationRow(
-    pane: pane,
-    id: Self.rootControllerID(pane),
-    value: rootValue(for: pane),
-    open: { openPane(pane, nil) }
-)
-                        }
-                        if group.panes.contains(.licenses) {
-                            versionRow
-                        }
-                    }
-                }
+                settingsCategorySections
             }
 
             // A real row, not a margin UIKit could absorb, so the last row settles above the tab bar.
