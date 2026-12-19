@@ -9,25 +9,6 @@ struct SettingsDestination: View {
     @Environment(\.openSettingsPane) private var openSettingsPane
 
     var body: some View {
-        if #available(iOS 15.0, *) {
-            originalDestination
-        } else {
-            VStack(spacing: 20) {
-                Image(systemName: "gearshape.fill")
-                    .font(.system(size: 40))
-
-                Text(pane?.title ?? "Settings")
-                    .font(.headline)
-
-                Text("iOS 14 Navigation Test")
-                    .font(.caption)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-    }
-
-    @ViewBuilder
-    private var originalDestination: some View {
         switch pane {
         case .language:
             LanguageSettingsView()

@@ -113,8 +113,21 @@ struct SettingsRootView: View {
     }
 
     var body: some View {
-    originalSettingsBody
-}
+        if #available(iOS 15.0, *) {
+            originalSettingsBody
+        } else {
+            IOS14SettingsHost(
+                externalPath: navigationPath,
+                resetToRootRequest: resetToRootRequest,
+                bottomMargin: tabBarContentMargin,
+                detail: { pane in
+                    SettingsDestination(pane: pane)
+                        .ios14SafeAreaBottomSpacing(tabBarContentMargin)
+                        .settingsPageSurface()
+                }
+            )
+        }
+    }
 @ViewBuilder
 private var settingsCategorySections: some View {
 ForEach(SettingsPane.rootGroups, id: \.panes) { group in
@@ -548,6 +561,117 @@ private struct SettingsCategoryNavigationRow: View {
                     open: open
                 )
             }
+        }
+    }
+}
+
+// MARK: - iOS 14 settings host
+// Navigazione con stato locale: nessun NavigationView / NavigationLink.
+
+private struct IOS14SettingsHost<Detail: View>: View {
+    let externalPath: [SettingsPane]
+    let resetToRootRequest: Int
+    let bottomMargin: CGFloat
+    let detail: (SettingsPane) -> Detail
+
+    @State private var stack: [SettingsPane] = []
+
+    private func localized(_ key: String) -> String {
+        SettingsStore.shared.localized(key)
+    }
+
+    private func open(_ pane: SettingsPane, at row: String?) {
+        if let row {
+            SettingsNavigator.shared.jump(to: row)
+        }
+        if let index = stack.firstIndex(of: pane) {
+            stack.removeSubrange((index + 1)...)
+        } else {
+            stack.append(pane)
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            if let pane = stack.last {
+                detail(pane)
+                    .environment(\.openSettingsPane, open)
+                    .id(pane.rawValue)
+            } else {
+                rootList
+            }
+        }
+        .onAppear {
+            if stack.isEmpty && !externalPath.isEmpty {
+                stack = externalPath
+            }
+        }
+        .onChange(of: externalPath) { newValue in
+            stack = newValue
+        }
+        .onChange(of: resetToRootRequest) { _ in
+            stack = []
+        }
+    }
+
+    private var header: some View {
+        ZStack {
+            Text(localized(stack.last?.title ?? "Settings"))
+                .font(.headline)
+                .lineLimit(1)
+            HStack {
+                if !stack.isEmpty {
+                    Button(action: { stack.removeLast() }) {
+                        HStack(spacing: 4) {
+                            Image(systemName: "chevron.backward")
+                            Text(localized("Back"))
+                        }
+                        .foregroundColor(.accentColor)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PlainButtonStyle())
+                }
+                Spacer()
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+    }
+
+    private var rootList: some View {
+        List {
+            ForEach(SettingsPane.rootGroups, id: \.panes) { group in
+                Section(header: Text(localized(group.title ?? ""))) {
+                    ForEach(group.panes) { pane in
+                        IOS14SettingsCategoryButton(
+                            pane: pane,
+                            open: { open(pane, at: nil) }
+                        )
+                    }
+                    if group.panes.contains(.licenses) {
+                        versionRow
+                    }
+                }
+            }
+            Color.clear
+                .frame(height: bottomMargin)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+        }
+        .listStyle(InsetGroupedListStyle())
+    }
+
+    private var versionRow: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "info.circle")
+                .frame(width: 28)
+            Text(localized("Version"))
+            Spacer()
+            Text(SettingsStaticInfo.buildVersion)
+                .font(.caption)
+                .foregroundColor(.secondary)
         }
     }
 }

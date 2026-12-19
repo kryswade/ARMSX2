@@ -314,11 +314,9 @@ struct MenuTabView: View {
                             SettingsRootView(
                                 navigationPath: $settingsNavigationPath,
                                 resetToRootRequest: settingsRootResetRequest,
-                                onNavigationPathActivityChanged: { hasDestination in
-    if #available(iOS 15.0, *) {
-        settingsNavigationHasDestination = hasDestination
-    }
-},
+                                onNavigationPathActivityChanged: {
+                                    settingsNavigationHasDestination = $0
+                                },
                                 controllerInput: activeControllerInput,
                                 onPreviousControllerTab: selectPreviousControllerTab,
                                 onNextControllerTab: selectNextControllerTab,
@@ -438,11 +436,9 @@ struct MenuTabView: View {
 SettingsRootView(
                                 navigationPath: $settingsNavigationPath,
                                 resetToRootRequest: settingsRootResetRequest,
-                                onNavigationPathActivityChanged: { hasDestination in
-    if #available(iOS 15.0, *) {
-        settingsNavigationHasDestination = hasDestination
-    }
-},
+                                onNavigationPathActivityChanged: {
+                                    settingsNavigationHasDestination = $0
+                                },
                                 controllerInput: activeControllerInput,
                                 onPreviousControllerTab: selectPreviousControllerTab,
                                 onNextControllerTab: selectNextControllerTab,
@@ -452,11 +448,9 @@ SettingsRootView(
 SettingsRootView(
     navigationPath: $settingsNavigationPath,
     resetToRootRequest: settingsRootResetRequest,
-    onNavigationPathActivityChanged: { hasDestination in
-    if #available(iOS 15.0, *) {
-        settingsNavigationHasDestination = hasDestination
-    }
-},
+    onNavigationPathActivityChanged: {
+        settingsNavigationHasDestination = $0
+    },
     controllerInput: activeControllerInput,
     onPreviousControllerTab: selectPreviousControllerTab,
     onNextControllerTab: selectNextControllerTab,
