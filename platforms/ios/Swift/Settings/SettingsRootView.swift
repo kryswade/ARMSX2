@@ -128,7 +128,7 @@ SettingsCategoryNavigationRow(
     pane: pane,
     id: Self.rootControllerID(pane),
     value: rootValue(for: pane),
-    open: { openPane(pane, nil) }
+    open: { openPane(pane, at: nil) }
 )
                         }
                         if group.panes.contains(.licenses) {
