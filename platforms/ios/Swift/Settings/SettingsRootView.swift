@@ -113,11 +113,7 @@ struct SettingsRootView: View {
     }
 
     var body: some View {
-    if #available(iOS 15.0, *) {
-        originalSettingsBody
-    } else {
-        IOS14SettingsCategoriesProbe()
-    }
+    originalSettingsBody
 }
 @ViewBuilder
 private var settingsCategorySections: some View {
