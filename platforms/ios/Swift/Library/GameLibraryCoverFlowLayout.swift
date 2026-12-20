@@ -36,7 +36,7 @@ struct GameLibraryCoverFlowLayout: View {
             (containerSize.width - cardWidth) / 2
         )
         return ZStack {
-            if hasCustomBackground {
+            if hasCustomBackground || legacyStaticBackgroundActive {
                 Color.clear
             } else {
                 LinearGradient(

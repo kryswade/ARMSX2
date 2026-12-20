@@ -118,7 +118,7 @@ struct GameLibraryListLayout: View {
                 }
             }
             .ios14Background {
-                if hasCustomBackground {
+                if hasCustomBackground || legacyStaticBackgroundActive {
                     Color.clear
                 } else {
                     LinearGradient(
@@ -292,7 +292,7 @@ struct GameLibraryGridLayout: View {
             }
             .background(
                 Group {
-                    if hasCustomBackground {
+                    if hasCustomBackground || legacyStaticBackgroundActive {
                         Color.clear
                     } else {
                         LinearGradient(
@@ -435,7 +435,7 @@ struct GameLibraryEmptyLayout: View {
         .scrollBounceBehaviorCompat(.always)
         .background(
             Group {
-                if hasCustomBackground {
+                if hasCustomBackground || legacyStaticBackgroundActive {
                     Color.clear
                 } else {
                     LinearGradient(

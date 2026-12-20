@@ -812,3 +812,8 @@ private struct StaticMenuBackground: View {
         }
     }
 }
+
+/// True where the static XMB image replaces the iOS 17+ dynamic background.
+let legacyStaticBackgroundActive: Bool = !ProcessInfo.processInfo.isOperatingSystemAtLeast(
+    OperatingSystemVersion(majorVersion: 17, minorVersion: 0, patchVersion: 0)
+)
