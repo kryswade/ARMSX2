@@ -21,7 +21,19 @@ private struct ControllerAccessibilityOptionsPickerModifier<Selection: Hashable>
         return source.isEmpty ? "controller.options-picker" : source
     }
 
+    @ViewBuilder
     func body(content: Content) -> some View {
+        if ProcessInfo.processInfo.isOperatingSystemAtLeast(
+            OperatingSystemVersion(majorVersion: 15, minorVersion: 0, patchVersion: 0)
+        ) {
+            controllerBody(content: content)
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder
+    private func controllerBody(content: Content) -> some View {
         content
             .controllerAccessibilityPickerTarget(
                 id: navigationID,

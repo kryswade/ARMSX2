@@ -239,7 +239,19 @@ private struct ControllerAccessibilityExplicitTargetModifier: ViewModifier {
         return "controller.focus.auto.\(registrationID.uuidString)"
     }
 
+    @ViewBuilder
     func body(content: Content) -> some View {
+        if ProcessInfo.processInfo.isOperatingSystemAtLeast(
+            OperatingSystemVersion(majorVersion: 15, minorVersion: 0, patchVersion: 0)
+        ) {
+            controllerBody(content: content)
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder
+    private func controllerBody(content: Content) -> some View {
         ControllerAccessibilityFocusedTextTint(
             content: content.focusableCompat(false),
             focusedColor: focusedColor
