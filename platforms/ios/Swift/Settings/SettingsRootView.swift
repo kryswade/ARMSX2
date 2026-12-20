@@ -521,6 +521,7 @@ private var originalSettingsBody: some View {
 private struct IOS14SettingsCategoryButton: View {
     let pane: SettingsPane
     let open: () -> Void
+    var value: String? = nil
 
     var body: some View {
         Button(action: open) {
@@ -531,7 +532,11 @@ private struct IOS14SettingsCategoryButton: View {
                 Text(SettingsStore.shared.localized(pane.title))
 
                 Spacer()
-
+                if let value {
+                    Text(value)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
                 Image(systemName: "chevron.forward")
                     .foregroundColor(Color.secondary)
             }
@@ -689,6 +694,8 @@ struct IOS14SettingsTab: View {
     let resetToRootRequest: Int
     @Environment(\.menuTabBarContentMargin) private var tabBarContentMargin
     @State private var stack: [SettingsPane] = []
+    @State private var jitAvailable = false
+    @State private var noJITFallbackActive = false
 
     private func localized(_ key: String) -> String {
         SettingsStore.shared.localized(key)
@@ -723,6 +730,23 @@ struct IOS14SettingsTab: View {
         }
     }
 
+    private func rootValue(for pane: SettingsPane) -> String? {
+        switch pane {
+        case .framePacing:
+            return SettingsStore.shared.framePacingPreset.label
+        case .jitStatus:
+            if noJITFallbackActive { return "Off" }
+            return jitAvailable ? "On" : "Not detected"
+        default:
+            return nil
+        }
+    }
+
+    private func refreshJIT() {
+        jitAvailable = ARMSX2Bridge.isJITAvailable()
+        noJITFallbackActive = ARMSX2Bridge.isNoJITFallbackActive()
+    }
+
     private var header: some View {
         ZStack {
             Text(localized(stack.last?.title ?? "Settings"))
@@ -755,7 +779,8 @@ struct IOS14SettingsTab: View {
                     ForEach(group.panes) { pane in
                         IOS14SettingsCategoryButton(
                             pane: pane,
-                            open: { open(pane, at: nil) }
+                            open: { open(pane, at: nil) },
+                            value: rootValue(for: pane)
                         )
                     }
                     if group.panes.contains(.licenses) {
@@ -769,6 +794,7 @@ struct IOS14SettingsTab: View {
                 .listRowBackground(Color.clear)
         }
         .listStyle(InsetGroupedListStyle())
+        .onAppear { refreshJIT() }
     }
 
     private var versionRow: some View {
