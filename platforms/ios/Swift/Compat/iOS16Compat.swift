@@ -50,6 +50,7 @@ struct Tracked<Value> {
             } else {
                 // iOS < 16: no `any Equatable` dynamic cast, and no synchronous publish
                 // while the control that wrote the value is still updating.
+                if legacyTrackedEqual(owner[keyPath: storageKeyPath].storage, newValue) { return }
                 let crumbName = "\(wrappedKeyPath)"
                 Crumb.mark("set " + crumbName)
                 owner[keyPath: storageKeyPath].storage = newValue
@@ -58,7 +59,7 @@ struct Tracked<Value> {
                 DispatchQueue.main.async {
                     Crumb.mark("publish " + crumbName)
                     publisher.send()
-                    Crumb.mark("published")
+                    Crumb.mark("published #" + String(Crumb.bump()))
                 }
             }
         }
@@ -388,6 +389,8 @@ struct ContentUnavailableViewCompat: View {
 /// Last step of a settings write, kept so a crash can be located after relaunch.
 enum Crumb {
     nonisolated(unsafe) static var enabled = false
+    nonisolated(unsafe) static var publishCount = 0
+    static func bump() -> Int { publishCount += 1; return publishCount }
     private static let key = "ARMSX2.crumb.last"
     static let previous: String = UserDefaults.standard.string(forKey: key) ?? "-"
 
@@ -397,4 +400,21 @@ enum Crumb {
         UserDefaults.standard.set(text, forKey: key)
         UserDefaults.standard.synchronize()
     }
+}
+
+/// iOS < 16 stand-in for `trackedValuesEqual`. The `any Equatable` cast is not reliable
+/// there, so an unchanged write would publish and redraw every view each time.
+func legacyTrackedEqual<V>(_ lhs: V, _ rhs: V) -> Bool {
+    switch (lhs as Any, rhs as Any) {
+    case let (l as Bool, r as Bool): return l == r
+    case let (l as Int, r as Int): return l == r
+    case let (l as UInt, r as UInt): return l == r
+    case let (l as Double, r as Double): return l == r
+    case let (l as Float, r as Float): return l == r
+    case let (l as CGFloat, r as CGFloat): return l == r
+    case let (l as String, r as String): return l == r
+    default: break
+    }
+    if type(of: lhs) is AnyObject.Type { return false }
+    return String(reflecting: lhs) == String(reflecting: rhs)
 }
