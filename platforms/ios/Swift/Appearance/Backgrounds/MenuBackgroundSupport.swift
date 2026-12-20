@@ -14,7 +14,7 @@ struct MenuBackgroundLayer: View {
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
                 .allowsHitTesting(false)
-        } else if isActive {
+        } else if isActive && !legacyStaticBackgroundActive {
             GeometryReader { geometry in
                 BackgroundContainerView(size: geometry.size)
             }
