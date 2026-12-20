@@ -276,15 +276,6 @@ final class MenuAudioPackManager: ObservableObject {
     func setInterfaceActive(_ active: Bool) {
         let becameActive = active && !interfaceIsActive
         interfaceIsActive = active
-        // iOS < 17: the launch transition that clears gameLaunchAudioActive may never
-        // complete, which keeps the Quick Menu music gated off. Opening the Quick Menu
-        // means the launch audio is over.
-        if becameActive, !mainInterfaceIsActive, gameLaunchAudioActive,
-           legacyStaticBackgroundActive {
-            gameLaunchCompletionTask?.cancel()
-            gameLaunchCompletionTask = nil
-            gameLaunchAudioActive = false
-        }
         if becameActive, introHasFinished, applicationIsActive, hasInstalledPack {
             // Quick Menu effects share the emulator's audio session; set it up once when
             // the surface opens, outside the directional-navigation path.
