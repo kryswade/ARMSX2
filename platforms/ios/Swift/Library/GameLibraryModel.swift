@@ -37,20 +37,27 @@ final class GameLibraryActivityState {
         scheduledReloadTask = nil
     }
 
+    private var pendingLoad: (@MainActor () async -> Void)?
+
     func startLoad(
         _ operation: @escaping @MainActor () async -> Void
     ) {
-        guard loadTask == nil else { return }
+        guard loadTask == nil else { pendingLoad = operation; return }
         isLoading = true
         loadTask = Task { @MainActor [weak self] in
             await operation()
             guard let self else { return }
             isLoading = false
             loadTask = nil
+            if let next = pendingLoad {
+                pendingLoad = nil
+                startLoad(next)
+            }
         }
     }
 
     func cancelLoad() {
+        pendingLoad = nil
         loadTask?.cancel()
         loadTask = nil
         isLoading = false
