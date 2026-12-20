@@ -42,10 +42,18 @@ struct Tracked<Value> {
     ) -> Value where Owner.ObjectWillChangePublisher == ObservableObjectPublisher {
         get { owner[keyPath: storageKeyPath].storage }
         set {
-            if !trackedValuesEqual(owner[keyPath: storageKeyPath].storage, newValue) {
-                owner.objectWillChange.send()
+            if #available(iOS 16.0, *) {
+                if !trackedValuesEqual(owner[keyPath: storageKeyPath].storage, newValue) {
+                    owner.objectWillChange.send()
+                }
+                owner[keyPath: storageKeyPath].storage = newValue
+            } else {
+                // iOS < 16: no `any Equatable` dynamic cast, and no synchronous publish
+                // while the control that wrote the value is still updating.
+                owner[keyPath: storageKeyPath].storage = newValue
+                let publisher = owner.objectWillChange
+                DispatchQueue.main.async { publisher.send() }
             }
-            owner[keyPath: storageKeyPath].storage = newValue
         }
     }
 }
