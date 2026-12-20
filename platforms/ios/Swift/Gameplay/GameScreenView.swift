@@ -566,6 +566,7 @@ struct GameScreenView: View {
 
     private func updateRuntimeControllerMenuOwnership() {
         controllerInput?.setMenuActive(overlay.overlayRoute != .hidden)
+        MenuAudioPackManager.shared.setQuickMenuOpenInGame(overlay.overlayRoute != .hidden)
     }
 
     private func refreshRuntimeMenuState() {

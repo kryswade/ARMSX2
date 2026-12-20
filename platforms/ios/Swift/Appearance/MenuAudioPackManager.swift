@@ -102,6 +102,7 @@ final class MenuAudioPackManager: ObservableObject {
     private var soundData: [Sound: Data] = [:]
     var introHasFinished = false
     var interfaceIsActive = false
+    var quickMenuOpenInGame = false
     private var mainInterfaceIsActive = false
     var applicationIsActive = true
     private var audioSessionPrepared = false
@@ -142,8 +143,7 @@ final class MenuAudioPackManager: ObservableObject {
         introHasFinished
             && !automaticGameStartupActive
             && interfaceIsActive
-            && !mainInterfaceIsActive
-            && !gameLaunchAudioActive
+        && (quickMenuOpenInGame || (!mainInterfaceIsActive && !gameLaunchAudioActive))
             && applicationIsActive
             && hasInstalledPack
     }
@@ -284,11 +284,21 @@ final class MenuAudioPackManager: ObservableObject {
         reconcilePlayback()
     }
 
+    /// The in-game Quick Menu owns the pause music even if launch-transition state has not
+    /// been cleared. SDL owns the audio session in game, so prepare it again on open.
+    func setQuickMenuOpenInGame(_ open: Bool) {
+        guard quickMenuOpenInGame != open else { return }
+        quickMenuOpenInGame = open
+        if open { audioSessionPrepared = false }
+        reconcilePlayback()
+    }
+
     /// Controls the music-bearing frontend independently from controller UI
     /// surfaces such as the in-game Quick Menu.
     func setMainInterfaceActive(_ active: Bool) {
         guard active != mainInterfaceIsActive else { return }
         mainInterfaceIsActive = active
+        if active { quickMenuOpenInGame = false }
 
         // SDL owns the audio session in game; reconfigure once per handoff, not per sound.
         audioSessionPrepared = false
