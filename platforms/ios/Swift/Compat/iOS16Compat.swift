@@ -50,7 +50,6 @@ struct Tracked<Value> {
             } else {
                 // iOS < 16: no `any Equatable` dynamic cast, and no synchronous publish
                 // while the control that wrote the value is still updating.
-                if legacyTrackedEqual(owner[keyPath: storageKeyPath].storage, newValue) { return }
                 owner[keyPath: storageKeyPath].storage = newValue
                 nonisolated(unsafe) let publisher = owner.objectWillChange
                 DispatchQueue.main.async { publisher.send() }
