@@ -52,6 +52,9 @@ struct GameplayLaunchOverlay: View {
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .onAppear {
+            // launch completion safety net: if the reveal task is cancelled on iOS 14,
+            // gameplayLaunchTransition would stay set and keep the menu music alive.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6) { onComplete() }
             guard !reduceMotion else { return }
             DispatchQueue.main.async {
                 withAnimation(.spring(response: 0.42, dampingFraction: 0.86)) {
