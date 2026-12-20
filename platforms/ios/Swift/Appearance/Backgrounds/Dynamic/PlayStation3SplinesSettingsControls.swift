@@ -11,7 +11,6 @@ struct PlayStation3SplinesSettingsControls: View {
     private let defaults = PlayStation3SplinesSettings()
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         BackgroundSettingsResetHeader { settings = defaults }
 
         BackgroundControlSection("Visibility") {

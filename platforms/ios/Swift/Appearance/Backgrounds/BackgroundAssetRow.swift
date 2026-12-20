@@ -17,7 +17,6 @@ struct BackgroundAssetRow: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Button(action: action) {
             HStack(spacing: 12) {
                 ZStack {

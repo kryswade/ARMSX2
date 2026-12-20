@@ -10,7 +10,6 @@ struct TexturesTab: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         TexturePacksView(
             serial: draft.game.metadata[.serial]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "",
             controllerTargets: $controllerTargets

@@ -36,7 +36,6 @@ struct ThemeGalleryView: View {
     @AppStorage("ARMSX2iOSDynamicSavedPaletteColors") private var savedColorsJSON = "[]"
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             IOS15NavigationContainer {
                 ScrollView {

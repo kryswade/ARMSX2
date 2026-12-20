@@ -11,7 +11,6 @@ struct DPadView: View {
     @Environment(\.padOpacity) private var padOpacity
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let a = size * 0.42
         let sp = size * 0.29
         ZStack {
@@ -30,7 +29,6 @@ struct ActionButtonsView: View {
     @Environment(\.padOpacity) private var padOpacity
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let sp = size * 1.1
         ZStack {
             PSBtn(sym: "△", clr: .green, sz: size, btn: .triangle).offset(y: -sp)
@@ -82,7 +80,6 @@ struct PSBtn: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Group {
             if ARMSX2UsesUIKitPadPressSurface() {
                 ZStack {
@@ -201,7 +198,6 @@ struct PadButtonFace: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         centeredButtonFace
     }
 
@@ -292,7 +288,6 @@ struct PadBtn: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Group {
             if ARMSX2UsesUIKitPadPressSurface() {
                 ZStack {
@@ -374,7 +369,6 @@ struct StickView: View {
     @Environment(\.padUsesFullSkin) private var padUsesFullSkin
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             Circle()
                 .fill(.clear)

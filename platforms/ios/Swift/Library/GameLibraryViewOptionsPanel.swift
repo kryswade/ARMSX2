@@ -86,7 +86,6 @@ struct GameLibraryViewOptionsPanel: View {
     ]
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             Color.clear
                 .glassSurface(
@@ -568,7 +567,6 @@ struct ExperimentalLibrarySliderRow: View {
     @State private var isTouchEditing = false
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(title)

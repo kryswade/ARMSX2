@@ -60,7 +60,6 @@ struct SaveStateRowView: View {
     private var title: String { row.title(settings) }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if layout == .twoLine {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 8) {
@@ -309,7 +308,6 @@ private struct SaveStateButton: View {
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Button(action: action) {
             SaveStateButtonLabel(
                 title: title,
@@ -349,7 +347,6 @@ private struct SaveStateButtonLabel: View {
     @Environment(\.sizeCategory) private var dynamicTypeSize
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let filled = isEnabled && (focused || isPrimary)
         let foreground = filled
             ? onAccent(accentColour)

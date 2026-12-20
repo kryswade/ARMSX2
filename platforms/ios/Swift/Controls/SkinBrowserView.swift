@@ -28,7 +28,6 @@ struct SkinBrowserView: View {
     @Environment(\.menuControllerInputRouter) private var controllerInput
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         List {
             if controllerInput?.isControllerNavigationEnabled == true {
                 Button {
@@ -416,7 +415,6 @@ private struct SkinPreviewSheet: View {
     @Environment(\.presentationMode) private var presentationMode
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             IOS14AsyncImage(url: SkinCatalog.previewURL(for: skin)) { image in
                 image.resizable().aspectRatio(contentMode: .fit)

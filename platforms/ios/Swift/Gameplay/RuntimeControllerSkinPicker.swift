@@ -49,7 +49,6 @@ struct RuntimeControllerSkinPicker: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         runtimeControllerSkinPicker
             .onAppear { refreshCatalogProposals() }
             .onDisappear { runtimeControllerSkinCatalogTask?.cancel() }

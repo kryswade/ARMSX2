@@ -23,7 +23,6 @@ struct OrbitKeysGridView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let gridSide = min(proxy.size.width, proxy.size.height)
             let cellSide = max(1, (gridSide - 16) / 3)
@@ -193,7 +192,6 @@ private struct OrbitKeysCellView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let size = min(proxy.size.width, proxy.size.height)
             let (inset, baseKeyDiameter) = Self.keyMetrics(size: size)
@@ -452,7 +450,6 @@ private struct OrbitKeysSelectionDot: View {
     @State private var pulseTask: Task<Void, Never>?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Circle()
             .fill(themeAccent)
             .frame(width: 6, height: 6)

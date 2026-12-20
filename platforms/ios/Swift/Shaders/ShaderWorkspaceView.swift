@@ -58,7 +58,6 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Group {
             if detailPresented, let pass = selectedPass {
                 passContent(pass)

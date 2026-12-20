@@ -19,7 +19,6 @@ struct SkinManifestControllerOverlay<InputZones: View>: View {
     let inputZones: InputZones
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let transform = v2Transform(mappingWidth: layout.mappingWidth, mappingHeight: layout.mappingHeight, canvasW: w, canvasH: h)
         ZStack {
             if let backgroundPath = layout.backgroundAssetPath,
@@ -257,7 +256,6 @@ private struct SkinManifestButtonView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             Color.clear
                 .frame(width: hitRect.width, height: hitRect.height)

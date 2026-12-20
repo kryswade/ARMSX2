@@ -17,7 +17,6 @@ struct CheatsInstalledSection: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Section {
             if store.installed.isEmpty {
                 Text(installedEmptyMessage)

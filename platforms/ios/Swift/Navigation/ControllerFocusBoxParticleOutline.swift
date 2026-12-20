@@ -25,7 +25,6 @@ struct ControllerFocusBoxParticleOutline: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         particlePresetOutline(preset)
     }
 

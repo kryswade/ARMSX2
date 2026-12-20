@@ -42,7 +42,6 @@ struct ControllerFocusBoxArtwork: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         switch style {
         case .neonBlue:
             shape

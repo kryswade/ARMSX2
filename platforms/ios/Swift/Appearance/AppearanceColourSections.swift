@@ -13,7 +13,6 @@ struct AppearanceColourSections: View, AppearanceSettingsEditing {
     @Binding var presentedControllerColour: PresentedControllerColour?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         switch part {
         case .accent: accentRow
         case .text: textRows
@@ -408,7 +407,6 @@ private struct NavigationFocusAnimationPreview: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Button {
             isAtDestination.toggle()
         } label: {

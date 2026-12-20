@@ -39,7 +39,6 @@ struct VirtualPadDynamicActionsSection: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if Self.isShown(dynamicSettings) {
             SettingsGroup("Dynamic Actions") {
                 aimRows

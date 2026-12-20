@@ -11,7 +11,6 @@ struct PlayStationRibbonsSettingsControls: View {
     private let defaults = PlayStationRibbonsSettings()
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         BackgroundSettingsResetHeader { settings = defaults }
 
         BackgroundControlSection("Visibility") {

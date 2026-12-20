@@ -28,7 +28,6 @@ struct DynamicParticleSettingsControls: View {
     private let defaults = DynamicParticleSettings()
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         particleSection
             .onAppear {
                 showsBackgroundSettings = true

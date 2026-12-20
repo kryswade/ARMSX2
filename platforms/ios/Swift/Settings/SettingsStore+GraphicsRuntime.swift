@@ -24,9 +24,7 @@ extension SettingsStore {
 
     func commit<T>(_ setting: Setting<T>, _ value: T) {
         guard !(setting.suppressible && suppressINIWrites) else { return }
-        Crumb.mark("commit \(setting.section).\(setting.key)")
         setting.codec.write(setting.section, setting.key, value)
-        Crumb.mark("written \(setting.key)")
         if setting.appliesGraphics { requestGraphicsApplyGuarded() }
     }
 

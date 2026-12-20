@@ -47,7 +47,6 @@ struct ControllerFocusBox: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             AdaptiveAnimationTimeline(
                 domain: .controllerEffects,
@@ -93,7 +92,6 @@ struct ControllerBottomNavigationFocusGlow: View {
     @State private var gameCoverThemePreview = GameCoverThemePreviewStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let paletteColors = gameCoverThemePreview.preview.map {
                 $0.backgroundPalette.gradientColors

@@ -20,7 +20,6 @@ struct GameLibraryTouchGridCard: View {
     @Environment(\.uiCardSubtitleColour) private var secondaryTextColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let horizontalPadding = 12 * style.resolvedGameCardContentPaddingScale
         let verticalPadding = 12 * style.resolvedGameCardVerticalPaddingScale
         return Button {
@@ -187,7 +186,6 @@ struct GameLibraryControllerGridCard: View {
     @Environment(\.uiCardSubtitleColour) private var secondaryTextColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let horizontalPadding = 12 * style.resolvedGameCardContentPaddingScale
         let verticalPadding = 12 * style.resolvedGameCardVerticalPaddingScale
         let cardHeight = style.gameGridCardHeight(controllerOptimized: true)
@@ -412,7 +410,6 @@ struct GameLibraryFavoriteButton: View {
     var padding: CGFloat = 0
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let icon = Image(systemName: game.isFavorite ? "star.fill" : "star")
             .font(font)
             .ios14ForegroundColor(foreground)
@@ -459,7 +456,6 @@ struct GameLibraryCoverThumbnail: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let runningGlow = running
             && !style.hideRunningIndicator
             && !stopping

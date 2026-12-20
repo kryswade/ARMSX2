@@ -12,7 +12,6 @@ struct AppearanceBackgroundOptionsView: View {
     @State private var isShowingBackgroundOnly = false
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: AppearanceSettingsView.backgroundOrder) {
             AppearanceBackgroundSections()
             DynamicBackgroundQualitySections(

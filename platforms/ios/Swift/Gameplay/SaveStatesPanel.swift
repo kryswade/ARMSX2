@@ -91,7 +91,6 @@ struct SaveStatesPanel: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let graph = currentGraph
         Group {
             if layout == .line || layout == .wideLine {
@@ -714,7 +713,6 @@ private struct SaveStateMenuView: View {
     @Environment(\.uiCriticalTextColour) private var criticalTextColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 0) {
             Text([title, subtitle].compactMap { $0 }.joined(separator: " · "))
                 .font(.caption)

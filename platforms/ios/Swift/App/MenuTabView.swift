@@ -11,7 +11,6 @@ private struct MenuTabControllerCommandListener: View {
     let onEvent: (MenuControllerInputEvent) -> Void
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Color.clear
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
@@ -281,7 +280,6 @@ struct MenuTabView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             Group {
 #if targetEnvironment(macCatalyst)

@@ -15,7 +15,6 @@ struct VirtualPadLayoutSection: View {
     @State private var layoutPresets = PadLayoutPresetStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsGroup("Layout") {
             PadLayoutFileNotice()
 
@@ -78,7 +77,6 @@ struct PadLayoutFileNotice: View {
     @State private var layoutPresets = PadLayoutPresetStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if let notice = unreadableFileNotice {
             SettingsNote(notice, warning: true)
         }

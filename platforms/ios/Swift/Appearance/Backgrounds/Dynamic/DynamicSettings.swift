@@ -594,7 +594,6 @@ struct BackgroundSettingsResetHeader: View {
     let action: () -> Void
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack {
             Text("Advanced controls")
                 .font(.caption.weight(.semibold))
@@ -614,7 +613,6 @@ struct DynamicSettingsResetButton: View {
     let action: () -> Void
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Button(action: action) {
             Image(systemName: "arrow.counterclockwise")
                 .font(.caption.weight(.semibold))
@@ -638,7 +636,6 @@ struct BackgroundControlSection<Content: View>: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 10) {
             Label(SettingsStore.shared.localized(title), systemImage: sectionIcon)
                 .font(.caption.weight(.bold))
@@ -665,7 +662,6 @@ struct BackgroundControlToggle: View {
     let defaultValue: Bool
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack {
             Toggle(SettingsStore.shared.localized(title), isOn: $value)
             DynamicSettingsResetButton(title: title) {

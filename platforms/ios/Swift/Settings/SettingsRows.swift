@@ -33,7 +33,6 @@ struct SettingsToggle: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if #available(iOS 15.0, *) {
             fullBody
         } else {
@@ -107,7 +106,6 @@ struct SettingsPicker<Value: Hashable>: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if #available(iOS 15.0, *) {
             fullBody
         } else {
@@ -201,7 +199,6 @@ struct SettingsLink: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Button(action: open) {
             HStack(spacing: 10) {
                 if let icon {
@@ -261,7 +258,6 @@ struct SettingsButton: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let colour = role == .destructive ? criticalColour : accentColour
         HStack(spacing: 10) {
             Button(action: action) {
@@ -299,7 +295,6 @@ struct SettingsLabel: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack(spacing: 10) {
             SettingsRowText(title: title, line: line, changed: changed)
             Spacer(minLength: 0)
@@ -326,7 +321,6 @@ private struct SettingsRowText: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 6) {
                 if let titleColour {
@@ -355,7 +349,6 @@ struct SettingsRowLine: View {
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Text(SettingsStore.shared.localized(text))
             .font(.footnote)
             .opacity(SettingsCardBackground.quietText)
@@ -370,7 +363,6 @@ private struct SettingsRowValue: View {
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Text(SettingsStore.shared.localized(text))
             .font(.callout)
             .opacity(SettingsCardBackground.quietText)
@@ -390,7 +382,6 @@ struct SettingsInfoButton: View {
     @Environment(\.uiContentTextColour) private var textColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if let text {
             Button {
                 SettingsNavigator.shared.showInfo(title, text)

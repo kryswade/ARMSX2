@@ -22,7 +22,6 @@ private extension View {
 private struct IOS14SettingsCategoriesProbe: View {
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         NavigationView {
             List {
                 Section {
@@ -114,7 +113,6 @@ struct SettingsRootView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if #available(iOS 15.0, *) {
             originalSettingsBody
         } else {
@@ -525,7 +523,6 @@ private struct IOS14SettingsCategoryButton: View {
     let open: () -> Void
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Button(action: open) {
             HStack(spacing: 10) {
                 Image(systemName: pane.icon)
@@ -551,7 +548,6 @@ private struct SettingsCategoryNavigationRow: View {
     let open: () -> Void
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Group {
             if #available(iOS 15.0, *) {
                 SettingsLink(
@@ -598,7 +594,6 @@ private struct IOS14SettingsHost<Detail: View>: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(spacing: 0) {
             header
             if let pane = stack.last {
@@ -610,7 +605,6 @@ private struct IOS14SettingsHost<Detail: View>: View {
             }
         }
         .onAppear {
-            Crumb.enabled = true
             if stack.isEmpty && !externalPath.isEmpty {
                 stack = externalPath
             }
@@ -680,14 +674,9 @@ private struct IOS14SettingsHost<Detail: View>: View {
                 .frame(width: 28)
             Text(localized("Version"))
             Spacer()
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(SettingsStaticInfo.buildVersion)
-                Text("last: " + Crumb.previous)
-                Text("trail: " + Crumb.previousTrail)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .font(.caption)
-            .foregroundColor(.secondary)
+            Text(SettingsStaticInfo.buildVersion)
+                .font(.caption)
+                .foregroundColor(.secondary)
         }
     }
 }
@@ -729,7 +718,6 @@ struct IOS14SettingsTab: View {
                 rootList
             }
         }
-        .onAppear { Crumb.enabled = true }
         .onChange(of: resetToRootRequest) { _ in
             stack = []
         }
@@ -789,14 +777,9 @@ struct IOS14SettingsTab: View {
                 .frame(width: 28)
             Text(localized("Version"))
             Spacer()
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(SettingsStaticInfo.buildVersion)
-                Text("last: " + Crumb.previous)
-                Text("trail: " + Crumb.previousTrail)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .font(.caption)
-            .foregroundColor(.secondary)
+            Text(SettingsStaticInfo.buildVersion)
+                .font(.caption)
+                .foregroundColor(.secondary)
         }
     }
 }

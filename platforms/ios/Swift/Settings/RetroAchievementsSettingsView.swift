@@ -65,7 +65,6 @@ struct RetroAchievementsSettingsView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: controllerTargetOrder) {
             SettingsGroup("RetroAchievements") {
                 SettingsToggle("Enable RetroAchievements", id: "settings.achievements.enabled", isOn: Binding(
@@ -413,7 +412,6 @@ private struct RetroAchievementsLoginSheet: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             Form {
                 Section {

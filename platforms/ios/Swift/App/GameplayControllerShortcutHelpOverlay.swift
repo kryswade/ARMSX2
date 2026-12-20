@@ -25,7 +25,6 @@ struct GameplayControllerShortcutHelpOverlay: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if controllerInput?.hasConnectedController == true,
            ControllerButtonGlyph.connectedGamepad != nil {
             Group {

@@ -85,7 +85,6 @@ struct ControllerNavigationAnimatedOrbField: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack(alignment: .topLeading) {
             if showsOrbs {
                 orbTimeline

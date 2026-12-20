@@ -10,7 +10,6 @@ struct CheatsTab: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         PerGameTab(page: .cheats, draft: draft) {
             PerGameGroup {
                 PerGameButton("Cheats & Patches", id: "per-game.cheats.manager",

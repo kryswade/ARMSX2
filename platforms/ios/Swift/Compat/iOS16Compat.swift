@@ -51,18 +51,9 @@ struct Tracked<Value> {
                 // iOS < 16: no `any Equatable` dynamic cast, and no synchronous publish
                 // while the control that wrote the value is still updating.
                 if legacyTrackedEqual(owner[keyPath: storageKeyPath].storage, newValue) { return }
-                let crumbName = "\(wrappedKeyPath)"
-                Crumb.mark("set " + crumbName)
                 owner[keyPath: storageKeyPath].storage = newValue
-                Crumb.mark("stored " + crumbName)
                 nonisolated(unsafe) let publisher = owner.objectWillChange
-                DispatchQueue.main.async {
-                    Crumb.mark("publish " + crumbName)
-                    if Crumb.enabled { Crumb.bodyTrailArmed = true }
-                    publisher.send()
-                    Crumb.mark("published #" + String(Crumb.bump()))
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Crumb.bodyTrailArmed = false }
-                }
+                DispatchQueue.main.async { publisher.send() }
             }
         }
     }
@@ -385,36 +376,6 @@ struct ContentUnavailableViewCompat: View {
             .padding()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-    }
-}
-
-/// Last step of a settings write, kept so a crash can be located after relaunch.
-enum Crumb {
-    nonisolated(unsafe) static var enabled = false
-    nonisolated(unsafe) static var publishCount = 0
-    static func bump() -> Int { publishCount += 1; return publishCount }
-    private static let key = "ARMSX2.crumb.last"
-    static let previous: String = UserDefaults.standard.string(forKey: key) ?? "-"
-
-    nonisolated(unsafe) static var bodyTrailArmed = false
-    nonisolated(unsafe) private static var trail: [String] = []
-    private static let trailKey = "ARMSX2.crumb.trail"
-    static let previousTrail: String = UserDefaults.standard.string(forKey: trailKey) ?? "-"
-
-    static func body(_ file: String) {
-        guard enabled, bodyTrailArmed else { return }
-        let name = file.split(separator: "/").last.map(String.init) ?? file
-        trail.append(name.replacingOccurrences(of: ".swift", with: ""))
-        if trail.count > 10 { trail.removeFirst() }
-        UserDefaults.standard.set(trail.joined(separator: " > "), forKey: trailKey)
-        UserDefaults.standard.synchronize()
-    }
-
-    static func mark(_ text: String) {
-        guard enabled else { return }
-        _ = previous
-        UserDefaults.standard.set(text, forKey: key)
-        UserDefaults.standard.synchronize()
     }
 }
 

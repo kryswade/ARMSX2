@@ -19,7 +19,6 @@ struct SpeedControlPanel: View {
     ]
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             Form {
                 Section(header: Text(settings.localized("Fast Forward"))) {

@@ -15,7 +15,6 @@ struct PlayStation3XMBMartSettingsControls: View {
     private let defaults = PlayStation3XMBSettings()
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Spacer()

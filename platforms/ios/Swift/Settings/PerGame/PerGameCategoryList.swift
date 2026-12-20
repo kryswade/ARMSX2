@@ -12,7 +12,6 @@ struct PerGameCategoryList: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if showsRail {
             categoryRail
         } else {
@@ -122,7 +121,6 @@ private struct CategoryRailLabel: View {
     @Environment(\.controllerTextAppearance) private var textAppearance
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack(spacing: 10) {
             Image(systemName: systemImage)
                 .frame(width: OverlayTheme.rowIconWidth)

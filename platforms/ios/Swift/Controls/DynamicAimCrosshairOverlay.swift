@@ -20,7 +20,6 @@ struct DynamicAimCrosshairOverlay: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             if settings.dynamicCrosshairEnabled, let activeRuntime {
                 DynamicAimCrosshairView(
@@ -51,7 +50,6 @@ private struct DynamicAimCrosshairView: View {
     @ObservedObject var runtime: DynamicCrosshairRuntimeState
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let isAnimating = runtime.isCameraMoving ||
             runtime.isCameraSettling ||
             runtime.isShooting ||

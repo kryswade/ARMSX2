@@ -11,7 +11,6 @@ struct GeneralTab: View {
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         PerGameTab(page: .general, draft: draft) {
             PerGameGroup {
                 identity
@@ -52,7 +51,6 @@ struct PerGameLivePreviewSection: View {
     let settings: SettingsStore
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         PerGameGroup("Live Preview") {
             PerGameToggle("Preview Changes In-Game", id: "per-game.general.live-preview",
                            isOn: BindableCompat(settings.appearance).temporalSaveStateToLivePreviewChanges)

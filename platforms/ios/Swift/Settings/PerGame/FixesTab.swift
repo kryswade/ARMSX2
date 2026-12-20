@@ -9,7 +9,6 @@ struct FixesTab: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         PerGameTab(page: .fixes, draft: draft) {
             Group {
                 PerGameGroup("Game Database", note: "Turn off if games look worse with it.") {

@@ -43,7 +43,6 @@ struct TexturePackCover: View {
     @State private var signature: String?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Group {
             if let file, CoverThumbnailCache.shared.acceptsImages {
                 CoverThumbnailView(gameName: title, coverURL: file, coverSignature: signature,
@@ -104,7 +103,6 @@ struct CreatorAvatar: View {
     var letters = 1
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             Color.creator(name)
             Text(verbatim: String(TextureCatalog.initials(name.isEmpty ? "?" : name).prefix(letters)))

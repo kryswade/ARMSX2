@@ -29,7 +29,6 @@ struct OverlaySettingsView: View {
     ]
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.controllerTargetOrder) {
             SettingsGroup("Performance Overlay") {
                 Picker(settings.localized("Preset"), selection: $settings.osdPreset) {

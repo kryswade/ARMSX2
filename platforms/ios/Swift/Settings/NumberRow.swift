@@ -238,7 +238,6 @@ struct NumberRow: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         content
             .padding(.vertical, rowStyle.verticalPadding)
             .controllerAccessibilityAdjustableTarget(

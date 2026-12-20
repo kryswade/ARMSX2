@@ -8,7 +8,6 @@ struct LanguageSettingsView: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: ["settings.language.app-language"]) {
             SettingsGroup("Interface Language") {
                 SettingsPicker("App Language", id: "settings.language.app-language", selection: $settings.appLanguage,

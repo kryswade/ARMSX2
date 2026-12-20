@@ -19,7 +19,6 @@ struct GameLibraryNowRunningSection: View {
     @Environment(\.menuTabIsActive) private var menuTabIsActive
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let isStopping = controller.nowRunningRemovalAnimationActive
 
         return Section {
@@ -137,7 +136,6 @@ struct GameLibraryNowRunningCard: View {
     @Environment(\.menuTabIsActive) private var menuTabIsActive
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let isStopping = controller.nowRunningRemovalAnimationActive
 
         return HStack(spacing: 12) {
@@ -227,7 +225,6 @@ struct GameLibraryNowRunningCoverCard: View {
     @Environment(\.menuTabIsActive) private var menuTabIsActive
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let isStopping = controller.nowRunningRemovalAnimationActive
 
         return VStack(spacing: metrics.isCompact ? 9 : 14) {
@@ -312,7 +309,6 @@ struct GameLibraryNowRunningCoverBackground: View {
     let cornerRadius: CGFloat
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { geometry in
             if let game = coverGame,
                game.coverURL != nil,
@@ -354,7 +350,6 @@ private struct RunningStatusText: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if isStopping {
             Text(stoppingLabel)
                 .font(stoppingFont.bold())

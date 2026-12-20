@@ -16,7 +16,6 @@ struct LibraryPerGameSettingsOverlay: View {
     let onDone: () -> Void
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GameOverlayContainer(
             frameMode: .landscapePanel,
             dimsBackground: false
@@ -61,7 +60,6 @@ struct GameLibraryForegroundPanel<Content: View>: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let width = min(maximumWidth, max(280, proxy.size.width - 32))
             let height = min(maximumHeight, max(300, proxy.size.height - 32))
@@ -108,7 +106,6 @@ struct GameInfoPanel: View {
     let game: ISOEntry
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             Form {
                 Section {
@@ -192,7 +189,6 @@ struct DiscLinkPicker: View {
     let onSelect: (ISOEntry?) -> Void
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             List {
                 if hasLinkedDisc {

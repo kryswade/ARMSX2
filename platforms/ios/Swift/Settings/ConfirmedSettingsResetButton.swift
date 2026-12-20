@@ -39,7 +39,6 @@ struct ConfirmedSettingsResetButton: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Button(action: confirm) {
             HStack(spacing: 12) {
                 Text(title)

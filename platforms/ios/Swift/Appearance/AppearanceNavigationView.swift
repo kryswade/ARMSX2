@@ -9,7 +9,6 @@ struct AppearanceNavigationView: View {
     @State private var presentedControllerColour: AppearanceSettingsView.PresentedControllerColour?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: AppearanceSettingsView.navigationOrder) {
             AppearanceNavigationModeSections()
             AppearanceColourSections(part: .focus, presentedControllerColour: $presentedControllerColour)

@@ -26,7 +26,6 @@ struct ShaderCatalogBrowserView: View {
     @State private var copiedLinkID: String?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         List {
             if catalog.isStale, let updated = catalog.lastUpdated {
                 Text(String(format: localized("Last updated %@"),

@@ -16,7 +16,6 @@ struct AppearanceMyThemesView: View {
     @State private var showsThemeTransferResult = false
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: AppearanceSettingsView.themesOrder) {
             SettingsGroup {
                 SettingsButton("Save Custom Theme", id: "settings.appearance.save-custom-theme", icon: "plus",

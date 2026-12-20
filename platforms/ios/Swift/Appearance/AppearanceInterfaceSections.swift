@@ -8,7 +8,6 @@ struct AppearanceInterfaceSections: View, AppearanceSettingsEditing {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsGroup {
             SettingsToggle("Clear Glass", id: "settings.appearance.clear-liquid-glass",
                            isOn: manualBinding(for: \.appearance.clearLiquidGlassUI),
@@ -49,7 +48,6 @@ struct AppearanceNavigationModeSections: View {
     @State private var frameRates = UIFrameRateSettings.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsGroup("Navigation Mode") {
             SettingsToggle("Ask Before Controller Navigation", id: "settings.appearance.ask-controller-navigation",
                            isOn: $frameRates.asksBeforeControllerNavigation,

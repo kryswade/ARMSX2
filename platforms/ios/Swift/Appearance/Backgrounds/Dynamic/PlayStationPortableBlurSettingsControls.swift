@@ -11,7 +11,6 @@ struct PlayStationPortableBlurSettingsControls: View {
     private let defaults = PlayStationPortableBlurSettings()
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         BackgroundSettingsResetHeader { settings = defaults }
 
         BackgroundControlSection("Visibility") {

@@ -207,7 +207,6 @@ struct ControllerNavigationOrbField: View {
     private let particles = ControllerNavigationOrbParticle.standard
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             AdaptiveAnimationTimeline(
                 domain: .controllerEffects,
@@ -535,7 +534,6 @@ private struct ControllerNavigationGlassOrb: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if #available(iOS 26.0, *), usesGlass {
             core
                 .glassEffect(

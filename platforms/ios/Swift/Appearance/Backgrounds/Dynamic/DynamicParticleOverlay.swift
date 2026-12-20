@@ -14,7 +14,6 @@ struct DynamicParticleOverlay: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             if settings.isEnabled {
                 if settings.style == .xmbMart {
@@ -117,7 +116,6 @@ struct DynamicParticleOverlay: View {
 
         @ViewBuilder
         var body: some View {
-            let _ = Crumb.body(#fileID)
             if let logoImage = logoStore.image {
                 GeometryReader { proxy in
                     AdaptiveAnimationTimeline(domain: .dynamicParticles) { timeline in

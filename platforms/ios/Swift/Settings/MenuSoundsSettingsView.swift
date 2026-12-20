@@ -27,7 +27,6 @@ struct MenuSoundsSettingsView: View {
     @State private var audioPackMessage: AudioPackMessage?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             audioPackSection
             interfaceAudioSection

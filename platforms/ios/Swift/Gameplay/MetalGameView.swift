@@ -33,7 +33,6 @@ struct PhoneGameSurface: View {
     @State private var appState = AppState.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if appState.externalDisplayConnected {
             Color.black
         } else {
@@ -49,7 +48,6 @@ struct ExternalGameDisplayView: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             Color.black
             if case .playing = appState.currentScreen {

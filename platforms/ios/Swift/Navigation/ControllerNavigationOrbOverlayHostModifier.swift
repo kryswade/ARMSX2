@@ -52,7 +52,6 @@ private struct ControllerNavigationMovingOrbOverlay: View {
     @State private var removalTask: Task<Void, Never>?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack(alignment: .topLeading) {
             if let displayedTarget, displayedTarget.id.hasPrefix("tab-bar.") {
                 ControllerNavigationAnimatedOrbField(

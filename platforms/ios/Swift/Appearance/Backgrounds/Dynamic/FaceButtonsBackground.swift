@@ -30,7 +30,6 @@ struct FaceButtonsBackground: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         AdaptiveAnimationTimeline(domain: .dynamicFaceButtons) { timeline in
             let time = timeline.date.timeIntervalSinceReferenceDate
             let motionTime =

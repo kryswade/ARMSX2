@@ -51,7 +51,6 @@ struct ReportSheet: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             Form {
                 frameSection

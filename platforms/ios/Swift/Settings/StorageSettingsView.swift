@@ -55,7 +55,6 @@ private struct StorageExternalGamesAlertCommandListener: View {
     let onCommand: (MenuControllerCommand) -> Void
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Color.clear
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
@@ -293,7 +292,6 @@ struct StorageSettingsView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ZStack {
             SettingsForm(order: controllerTargetOrder) {
                 SettingsGroup("Usage") {

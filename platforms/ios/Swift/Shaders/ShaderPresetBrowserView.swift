@@ -32,7 +32,6 @@ struct ShaderPresetBrowserView: View {
     @State private var showsDownloadManager = false
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         List {
             if !scanned {
                 HStack { Spacer(); ProgressView(); Spacer() }
@@ -311,7 +310,6 @@ private struct ShaderDownloadManagerView: View {
     @State private var completionText: String?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         List {
             if isLoading {
                 HStack { Spacer(); ProgressView(); Spacer() }

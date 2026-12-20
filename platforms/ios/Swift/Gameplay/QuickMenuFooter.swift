@@ -24,7 +24,6 @@ struct LandscapeCommandBar: View {
     @Environment(\.controllerTextAppearance) private var textAppearance
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 Image(systemName: systemImage)
@@ -117,7 +116,6 @@ struct QuickMenuFooter: View {
     @Environment(\.menuControllerInputRouter) private var controllerInput
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(spacing: 0) {
             OverlayTheme.separator
                 .frame(height: 0.5)
@@ -210,7 +208,6 @@ private struct QuickMenuStopButton: View {
     private var diameter: CGFloat { compact ? 36 : 46 }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Button(action: action) {
             Image(systemName: ejects ? "eject.fill" : "stop.fill")
                 .font(.system(size: compact ? 13 : 16, weight: .bold))

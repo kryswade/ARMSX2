@@ -182,7 +182,6 @@ struct PersistentMenuBackgroundLayer: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if host.shouldMountRenderer {
             GeometryReader { geometry in
                 ZStack {

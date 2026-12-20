@@ -16,7 +16,6 @@ struct GraphicsTab: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         PerGameTab(page: .graphics, draft: draft) {
             Group {
                 picture

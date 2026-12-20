@@ -9,7 +9,6 @@ struct SettingsDestination: View {
     @Environment(\.openSettingsPane) private var openSettingsPane
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         switch pane {
         case .language:
             LanguageSettingsView()

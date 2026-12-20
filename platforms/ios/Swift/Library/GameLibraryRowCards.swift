@@ -21,7 +21,6 @@ struct GameLibraryTouchRow: View {
     @Environment(\.uiCardSubtitleColour) private var secondaryTextColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         return Button {
             actions.open(game)
         } label: {
@@ -144,7 +143,6 @@ struct GameLibraryControllerRow: View {
     @Environment(\.uiCardSubtitleColour) private var secondaryTextColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         return Button {
             actions.open(game)
         } label: {

@@ -30,7 +30,6 @@ struct PadPiecePanel: View {
     @Environment(\.uiCriticalTextColour) private var critical
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15CompatibleHeightCap(cap: maxHeight) {
             Group {
                 if #available(iOS 16.0, *) {

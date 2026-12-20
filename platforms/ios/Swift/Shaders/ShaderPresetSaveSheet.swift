@@ -29,7 +29,6 @@ struct ShaderPresetSaveSheet: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             Form {
                 Section {

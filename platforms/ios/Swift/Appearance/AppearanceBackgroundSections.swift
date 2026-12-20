@@ -9,7 +9,6 @@ struct AppearanceOwnPictureRow: View {
     @State private var showPrimaryPicker = false
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack(spacing: 10) {
             BackgroundAssetRow(
                 title: settings.localized("Own Picture"),
@@ -40,7 +39,6 @@ struct AppearanceBackgroundSections: View, AppearanceSettingsEditing {
     @State private var showLandscapePicker = false
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsGroup("Pictures") {
             BackgroundAssetRow(
                 title: settings.localized("Landscape Background"),

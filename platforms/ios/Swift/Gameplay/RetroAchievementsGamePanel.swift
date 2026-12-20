@@ -48,7 +48,6 @@ struct RetroAchievementsGamePanel: View {
     @State private var state: [ARMSX2RAStateKey: Any] = [:]
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             List {
                 summarySection
@@ -251,7 +250,6 @@ private struct RetroAchievementRow: View {
     let settings: SettingsStore
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack(alignment: .top, spacing: 12) {
             badge
 

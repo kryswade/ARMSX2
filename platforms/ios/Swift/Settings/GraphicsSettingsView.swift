@@ -8,7 +8,6 @@ struct GraphicsSettingsView: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             SettingsGroup("Picture") {
                 SettingsPicker("Internal Resolution", id: "settings.graphics.resolution",

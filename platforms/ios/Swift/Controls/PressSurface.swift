@@ -27,7 +27,6 @@ struct ARMSX2SkinMaskPressEffect: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if isPressed, let image = maskImage {
             Image(uiImage: image)
                 .resizable()

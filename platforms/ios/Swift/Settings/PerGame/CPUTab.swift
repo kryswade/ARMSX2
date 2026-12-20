@@ -11,7 +11,6 @@ struct CPUTab: View {
     private static let cores: [(id: Int, title: String)] = [(1, "JIT"), (0, "Interpreter")]
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         PerGameTab(page: .cpu, draft: draft) {
             Group {
                 PerGameGroup {

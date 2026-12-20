@@ -285,7 +285,6 @@ struct OrbitKeysFaceGlyph: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Group {
             switch face {
             case .square:

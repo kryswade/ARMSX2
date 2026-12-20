@@ -35,7 +35,6 @@ struct MemoryCardSettingsView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: controllerTargetOrder) {
             SettingsGroup("Assigned Cards", note: "Restart the game to apply.") {
                 SettingsPicker("Slot 1", id: "settings.memory-cards.slot1",

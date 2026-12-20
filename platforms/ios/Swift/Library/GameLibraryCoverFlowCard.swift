@@ -26,7 +26,6 @@ struct GameLibraryCoverFlowCard: View {
     @Environment(\.uiCardSubtitleColour) private var secondaryTextColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let cardWidth = style.coverFlowCardWidth(metrics: metrics)
         let contentWidth = max(
             0,

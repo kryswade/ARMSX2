@@ -101,7 +101,6 @@ private struct ControllerAccessibilityOptionsList<Selection: Hashable>: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             List {
                 ForEach(Array(options.enumerated()), id: \.offset) { index, option in

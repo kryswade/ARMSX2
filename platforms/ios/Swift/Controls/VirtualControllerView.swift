@@ -69,7 +69,6 @@ struct VirtualControllerView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             let descriptor = effectiveSkinDescriptor
             let skin = descriptor.virtualPadSkin

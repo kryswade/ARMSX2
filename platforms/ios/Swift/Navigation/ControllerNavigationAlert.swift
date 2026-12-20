@@ -39,7 +39,6 @@ private struct ControllerNavigationAlertDetailRow: View {
     @Environment(\.menuControllerInputRouter) private var controllerInput
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack(alignment: .center, spacing: isCompact ? 8 : 12) {
             Text(detail.label)
                 .ios14ForegroundColor(secondaryContentColour)
@@ -210,7 +209,6 @@ struct ControllerNavigationAlert: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let isCompact = verticalSizeClass == .compact || proxy.size.height < 500
             let isLandscape = proxy.size.width > proxy.size.height

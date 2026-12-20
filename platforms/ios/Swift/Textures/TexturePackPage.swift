@@ -18,7 +18,6 @@ struct TexturePackPage: View {
     private var canUninstall: Bool { model.active == nil && model.marks[pack.id] != nil }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(spacing: 0) {
             form
             buttons

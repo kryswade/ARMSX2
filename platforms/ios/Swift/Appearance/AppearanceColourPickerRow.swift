@@ -43,7 +43,6 @@ struct AppearanceColourPickerRow<Value: Hashable>: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack(spacing: 2) {
             Picker(selection: $selection) {
                 ForEach(options, id: \.id) { option in

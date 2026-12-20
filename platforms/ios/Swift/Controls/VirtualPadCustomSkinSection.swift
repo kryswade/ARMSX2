@@ -14,7 +14,6 @@ struct VirtualPadCustomSkinSection: View {
     @State private var skinLibrary = VPadSkinLibraryStore.shared
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsGroup("Custom Skin") {
             SettingsToggle(
                 "Automatic Download Custom Skin", id: "settings.virtual-pad.auto-download",

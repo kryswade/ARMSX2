@@ -15,7 +15,6 @@ struct GameLibraryListLayout: View {
     let hasCustomBackground: Bool
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ScrollViewReader { proxy in
             List {
                 if controllerInput == nil {
@@ -194,7 +193,6 @@ struct GameLibraryGridLayout: View {
     let hasCustomBackground: Bool
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 16) {
@@ -400,7 +398,6 @@ struct GameLibraryEmptyLayout: View {
     let hasCustomBackground: Bool
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ScrollView {
             VStack(spacing: 0) {
                 if controllerInput != nil {
@@ -463,7 +460,6 @@ struct GameLibraryEmptyState: View {
     @Environment(\.menuTabIsActive) private var menuTabIsActive
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let controllerFocused = menuTabIsActive
             && controllerInput?.isControllerNavigationEnabled == true
             && !controller.controllerFocusReleased
@@ -529,7 +525,6 @@ struct GameLibraryTouchLongPressLayer: View {
     let controller: GameLibraryControllerCoordinator
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GameLibraryTouchLongPressObserver(
             registry: controller.gameplayLaunchCardRegistry,
             onTouchBegan: controller.suppressThemeShortcutForGameCardTouch

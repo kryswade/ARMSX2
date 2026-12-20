@@ -114,7 +114,6 @@ struct PerGameSettingsPanel: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         OverlayPanelScaffold(usesRegularGlass: true) {
             GeometryReader { geo in
                 // Rail and detail pane on a wide card, NavigationStack form on a tall one.

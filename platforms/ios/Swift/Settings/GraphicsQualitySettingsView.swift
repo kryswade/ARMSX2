@@ -33,7 +33,6 @@ struct GraphicsQualitySettingsView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.order) {
             SettingsGroup("Renderer", note: "Restart the game to apply.") {
                 SettingsPicker("Renderer", id: "settings.graphics.renderer", selection: $settings.renderer,

@@ -12,7 +12,6 @@ struct ControllerSkinArtworkPreview: View {
     let descriptor: VPadSkinDescriptor
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if let fullSkin = ControllerAsset.fullSkinImage(
             descriptor: descriptor,
             isLandscape: true

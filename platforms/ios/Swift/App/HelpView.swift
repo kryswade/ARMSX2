@@ -126,7 +126,6 @@ struct HelpView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
 #if targetEnvironment(macCatalyst)
         NavigationSplitView {
             List(selection: $selectedTopic) {

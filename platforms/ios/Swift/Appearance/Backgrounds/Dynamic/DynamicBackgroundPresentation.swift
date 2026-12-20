@@ -62,7 +62,6 @@ struct DynamicBackgroundRendererView: View {
     @State private var isRenderingEnabled = true
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         Group {
             if isRenderingEnabled {
                 let theme = DynamicBackgroundTheme(preferences: preferences)
@@ -200,7 +199,6 @@ private struct DynamicBackgroundStyleCrossfadeView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { geometry in
             ZStack {
                 ForEach(layers) { layer in
@@ -341,7 +339,6 @@ struct ResolutionAwareDynamicBackgroundContentView: View {
     @State private var thermalState = ProcessInfo.processInfo.thermalState
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let configuration = frameRates.configuration(
             usingLightweightLiveWallpaperQuality:
                 shouldUseLightweightThermalQuality
@@ -485,7 +482,6 @@ struct DynamicWallpaperCanvas: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { geometry in
             let scale = CGFloat(
                 usesWallpaperRenderScale
@@ -531,7 +527,6 @@ struct DynamicBackgroundContentView: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if #available(iOS 15.0, *) {
     if reduceMotion {
         StaticDynamicBackgroundView(theme: theme)
@@ -549,7 +544,6 @@ private struct StaticDynamicBackgroundView: View {
     let theme: DynamicBackgroundTheme
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         let deep = theme.sharedColor(index: 0, time: 0)
         let middle = theme.sharedColor(index: 1, time: 0)
         let accent = theme.ribbonColor(index: 2, time: 0)

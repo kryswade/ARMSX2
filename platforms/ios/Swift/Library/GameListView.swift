@@ -226,7 +226,6 @@ struct GameListView: View {
     presenter.present(picker, animated: true)
 }
 var body: some View {
-    let _ = Crumb.body(#fileID)
         // A concrete type before the modifier chain keeps the Release type-check in budget.
         let presentation = OptionalMenuNavigationStack(
             embedded: embeddedInMenuNavigation

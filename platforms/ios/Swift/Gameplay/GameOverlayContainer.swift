@@ -135,7 +135,6 @@ struct GameOverlayContainer<Content: View>: View {
     @Environment(\.displayScale) private var displayScale
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         // Outer reader sees the keyboard, inner one does not. Card is sized off the inner
         // one so it cannot collapse; the difference is how much the keyboard covers.
         GeometryReader { keyboardGeo in

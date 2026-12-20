@@ -21,7 +21,6 @@ struct ShaderLayerCard: View, ShaderWorkspaceTargetIDs {
     private var panelSecondaryTextColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Button {

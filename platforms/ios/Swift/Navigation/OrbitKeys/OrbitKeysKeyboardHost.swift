@@ -42,7 +42,6 @@ struct OrbitKeysKeyboardView: View {
     }
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let isWide = proxy.size.width > proxy.size.height * 1.18
             let bookFold = isWide ? proxy.activeFold(book: true) : nil

@@ -34,7 +34,6 @@ struct OrbitKeysOrbitalOrbField: View {
     @State private var lastSettledPosition: OrbitKeysGridPosition?
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             AdaptiveAnimationTimeline(
     domain: .controllerEffects,
@@ -653,7 +652,6 @@ private struct OrbitKeysGlassOrb: View {
 
     @ViewBuilder
     var body: some View {
-        let _ = Crumb.body(#fileID)
         if #available(iOS 26.0, *), usesGlass {
             core
                 .glassEffect(.regular.tint(color.opacity(0.34)), in: .circle)

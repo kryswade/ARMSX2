@@ -16,7 +16,6 @@ struct ShaderPassReorderButton: View {
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         HStack(spacing: 0) {
             Button {
                 performTouchAction(onMoveUp)

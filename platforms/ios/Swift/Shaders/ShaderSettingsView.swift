@@ -14,7 +14,6 @@ struct ShaderSettingsView: View {
     @State private var ownsFrozenBackground = false
 
     var body: some View {
-        let _ = Crumb.body(#fileID)
         ShaderWorkspaceView(
             enabled: $settings.shaderChainEnabled,
             presetRef: $settings.shaderChainPresetRef,
