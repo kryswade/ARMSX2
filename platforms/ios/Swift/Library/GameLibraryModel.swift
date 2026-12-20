@@ -250,6 +250,19 @@ final class GameLibraryModel: ObservableObject {
         }
     }
 
+    func refreshViewsAfterCoverChange() {
+        // iOS 14: the library does not redraw when a downloaded cover changes `games`
+        // (rotating the device does it). Nudge every observer once the reload settled.
+        guard !ProcessInfo.processInfo.isOperatingSystemAtLeast(
+            OperatingSystemVersion(majorVersion: 15, minorVersion: 0, patchVersion: 0)
+        ) else { return }
+        for delay in [0.4, 1.2] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                ObservationHub.shared.objectWillChange.send()
+            }
+        }
+    }
+
     func restoreCachedGamesIfNeeded() {
         guard games.isEmpty else { return }
         let cachedGames = GameLibrarySnapshot.shared.entries
@@ -300,6 +313,7 @@ final class GameLibraryModel: ObservableObject {
             guard !Task.isCancelled else { return }
             if summary.downloaded > 0 {
                 loadGames()
+                refreshViewsAfterCoverChange()
             }
         }
     }
@@ -326,6 +340,7 @@ final class GameLibraryModel: ObservableObject {
             guard !Task.isCancelled else { return }
             if summary.downloaded > 0 {
                 loadGames()
+                refreshViewsAfterCoverChange()
             }
         }
     }
