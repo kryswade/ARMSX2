@@ -447,18 +447,8 @@ SettingsRootView(
                                 onControllerBoundary: handleSharedControllerBoundary
                             )
 } else {
-SettingsRootView(
-    navigationPath: $settingsNavigationPath,
-    resetToRootRequest: settingsRootResetRequest,
-    onNavigationPathActivityChanged: {
-        settingsNavigationHasDestination = $0
-    },
-    controllerInput: activeControllerInput,
-    onPreviousControllerTab: selectPreviousControllerTab,
-    onNextControllerTab: selectNextControllerTab,
-    onControllerBoundary: handleSharedControllerBoundary
-)
-}
+                    IOS14SettingsTab(resetToRootRequest: settingsRootResetRequest)
+                }
                         }
                         .environment(\.menuTabIsActive, true)
                         .environment(

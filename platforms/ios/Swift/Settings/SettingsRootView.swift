@@ -691,3 +691,112 @@ private struct IOS14SettingsHost<Detail: View>: View {
         }
     }
 }
+
+// MARK: - iOS 14 settings tab
+// No closure or Binding properties, no ObservationHub: SettingsRootView crashes on iOS 14
+// as soon as it is re-evaluated, and a settings write re-evaluates it.
+
+struct IOS14SettingsTab: View {
+    let resetToRootRequest: Int
+    @Environment(\.menuTabBarContentMargin) private var tabBarContentMargin
+    @State private var stack: [SettingsPane] = []
+
+    private func localized(_ key: String) -> String {
+        SettingsStore.shared.localized(key)
+    }
+
+    private func open(_ pane: SettingsPane, at row: String?) {
+        if let row {
+            SettingsNavigator.shared.jump(to: row)
+        }
+        if let index = stack.firstIndex(of: pane) {
+            stack.removeSubrange((index + 1)...)
+        } else {
+            stack.append(pane)
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            if let pane = stack.last {
+                SettingsDestination(pane: pane)
+                    .ios14SafeAreaBottomSpacing(tabBarContentMargin)
+                    .settingsPageSurface()
+                    .environment(\.openSettingsPane, open)
+                    .id(pane.rawValue)
+            } else {
+                rootList
+            }
+        }
+        .onAppear { Crumb.enabled = true }
+        .onChange(of: resetToRootRequest) { _ in
+            stack = []
+        }
+    }
+
+    private var header: some View {
+        ZStack {
+            Text(localized(stack.last?.title ?? "Settings"))
+                .font(.headline)
+                .lineLimit(1)
+            HStack {
+                if !stack.isEmpty {
+                    Button(action: { stack.removeLast() }) {
+                        HStack(spacing: 4) {
+                            Image(systemName: "chevron.backward")
+                            Text(localized("Back"))
+                        }
+                        .foregroundColor(.accentColor)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PlainButtonStyle())
+                }
+                Spacer()
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+    }
+
+    private var rootList: some View {
+        List {
+            ForEach(SettingsPane.rootGroups, id: \.panes) { group in
+                Section(header: Text(localized(group.title ?? ""))) {
+                    ForEach(group.panes) { pane in
+                        IOS14SettingsCategoryButton(
+                            pane: pane,
+                            open: { open(pane, at: nil) }
+                        )
+                    }
+                    if group.panes.contains(.licenses) {
+                        versionRow
+                    }
+                }
+            }
+            Color.clear
+                .frame(height: tabBarContentMargin)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+        }
+        .listStyle(InsetGroupedListStyle())
+    }
+
+    private var versionRow: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "info.circle")
+                .frame(width: 28)
+            Text(localized("Version"))
+            Spacer()
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(SettingsStaticInfo.buildVersion)
+                Text("last: " + Crumb.previous)
+                Text("trail: " + Crumb.previousTrail)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.caption)
+            .foregroundColor(.secondary)
+        }
+    }
+}
