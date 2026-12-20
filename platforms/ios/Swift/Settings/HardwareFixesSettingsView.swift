@@ -8,6 +8,7 @@ struct HardwareFixesSettingsView: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             SettingsGroup {
                 SettingsNote("Most games should use Automatic or Default.", warning: true)

@@ -37,6 +37,7 @@ struct ChangeDiscPanel: View {
     private var driveTitle: String { driveDisc ?? settings.localized("No disc") }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             let landscape = variant == .phoneLandscape
             let twoColumns = !discs.isEmpty

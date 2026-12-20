@@ -13,6 +13,7 @@ struct PerGameCategoryDetail: View {
     @Binding var shaderPresetRequest: ShaderPresetBrowserRequest?
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         switch category {
         case .general:
             GeneralTab(draft: draft, showResetAllConfirmation: $controller.showResetAllConfirmation)

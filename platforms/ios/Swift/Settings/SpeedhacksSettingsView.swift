@@ -19,6 +19,7 @@ struct SpeedhacksSettingsView: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.order) {
             SettingsGroup(note: "Restart the game to apply.") {
                 SettingsNote("Change one at a time and test your game.")

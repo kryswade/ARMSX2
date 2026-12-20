@@ -18,6 +18,7 @@ struct GameFixesSettingsView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             SettingsGroup("Game Database", note: "Restart the game to apply.") {
                 SettingsToggle("GameDB Automatic Fixes", id: "settings.emulator.gamedb-automatic-fixes",

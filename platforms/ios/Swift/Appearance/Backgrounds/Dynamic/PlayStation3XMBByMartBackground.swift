@@ -325,6 +325,7 @@ struct PlayStation3XMBByMartBackground: View {
 
     @ViewBuilder
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if theme.usesPlayStation4PaletteBackdrop {
             ZStack {
                 PlayStation4WavesBackground(theme: theme, showsWaves: false)

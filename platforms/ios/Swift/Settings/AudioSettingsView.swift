@@ -19,6 +19,7 @@ struct AudioSettingsView: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.order) {
             SettingsGroup("Volume") {
                 NumberRow(.emulatorVolume, value: $settings.emulatorVolumePercent, settings: settings)

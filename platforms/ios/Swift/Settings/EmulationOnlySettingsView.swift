@@ -8,6 +8,7 @@ struct EmulationOnlySettingsView: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             SettingsGroup {
                 SettingsToggle("Emulation-Only Mode", id: "settings.emulator.emulation-only-mode",

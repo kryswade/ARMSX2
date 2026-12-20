@@ -115,6 +115,7 @@ struct ReportChips: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
             if #available(iOS 16.0, *) {
                 ChipFlow {

@@ -15,6 +15,7 @@ struct CheatsAvailableSection: View {
     private typealias ControllerTarget = CheatsPatchesManagerView.ControllerTarget
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Section {
             if store.hasConfiguredPatchDatabase {
                 Button {

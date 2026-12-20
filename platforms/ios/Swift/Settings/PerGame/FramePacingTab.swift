@@ -10,6 +10,7 @@ struct FramePacingTab: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         PerGameTab(page: .framePacing, draft: draft) {
             Group {
                 PerGameGroup("Preset") {

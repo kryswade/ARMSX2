@@ -23,6 +23,7 @@ struct GameplayToastOverlays: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Color.clear
             .ios14Overlay(alignment: .bottom) {
                 statusToastOverlay

@@ -13,6 +13,7 @@ struct ControllerAssetImage: View {
     var descriptor: VPadSkinDescriptor? = nil
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if fileName.isEmpty {
             CircleLabelGlyph(label: fallback)
         } else if skin == .crispVector {
@@ -53,6 +54,7 @@ private struct ControllerVectorGlyph: View {
     let fallbackFontSize: CGFloat
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let lowerName = fileName.lowercased()
 
         GeometryReader { geo in
@@ -121,6 +123,7 @@ private struct FaceGlyph: View {
     let kind: Kind
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             let lineWidth = max(2, side * 0.08)
@@ -193,6 +196,7 @@ private struct DPadGlyph: View {
     let direction: Direction
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
 
@@ -215,6 +219,7 @@ private struct ShoulderGlyph: View {
     let label: String
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             let corner = min(geo.size.height * 0.28, 14)
 
@@ -242,6 +247,7 @@ private struct CapsuleGlyph: View {
     let symbol: Symbol
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             ZStack {
                 Capsule()
@@ -280,6 +286,7 @@ private struct CircleLabelGlyph: View {
     let label: String
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
 
@@ -299,6 +306,7 @@ private struct CircleLabelGlyph: View {
 
 private struct AnalogBaseGlyph: View {
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
 
@@ -317,6 +325,7 @@ private struct AnalogBaseGlyph: View {
 
 private struct AnalogStickGlyph: View {
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             ZStack {
                 Circle()

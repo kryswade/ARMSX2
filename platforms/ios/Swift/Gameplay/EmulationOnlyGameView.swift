@@ -103,6 +103,7 @@ struct EmulationOnlyGameView: View {
 
     @ViewBuilder
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if session.emulationOnlyPresentation == .minimal {
             PhoneGameSurface()
                 .ignoresSafeArea()

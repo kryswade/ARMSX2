@@ -8,6 +8,7 @@ struct RetroAchievementsTab: View {
     @ObservedObject var draft: PerGameSettingsDraft
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         PerGameTab(page: .retroAchievements, draft: draft) {
             PerGameGroup {
                 PerGamePicker("Enable RetroAchievements", id: "per-game.retro.enabled",

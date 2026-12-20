@@ -41,6 +41,7 @@ struct VirtualPadDynamicControlSections: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsGroup("Dynamic Control Presets") {
             ForEach(BuiltInDynamicControlPreset.allCases) { preset in
                 SettingsButton(
@@ -246,6 +247,7 @@ struct DynamicControlSlider: View {
     var info: String?
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         NumberRow(title,
                   value: $value,
                   in: range,
@@ -271,6 +273,7 @@ private struct DynamicSwipeSensitivityControl: View {
     var info: String?
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if showsEnableToggle {
             SettingsToggle(title, id: id, isOn: $isEnabled, default: true)
         }

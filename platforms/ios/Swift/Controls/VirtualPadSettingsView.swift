@@ -34,6 +34,7 @@ struct VirtualPadSettingsView: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.order) {
             SettingsGroup("Layout") {
                 PadLayoutFileNotice()

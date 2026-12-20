@@ -45,6 +45,7 @@ struct GameScreenStatusToastOverlay: View {
     let horizontalPadding: CGFloat
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if let message = livePreview?.status?.value ?? fallback.content {
             Text(message)
                 .font(.callout.weight(.semibold))
@@ -78,6 +79,7 @@ struct PerGameLivePreviewExitOverlay: View {
     @State private var exitRequested = false
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack(alignment: .top) {
             Color.clear
                 .contentShape(Rectangle())

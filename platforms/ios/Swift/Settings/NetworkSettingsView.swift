@@ -28,6 +28,7 @@ struct NetworkSettingsView: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.controllerTargetOrder) {
             SettingsGroup("PS2 HDD", note: "Restart the game to apply.") {
                 SettingsToggle("Enable DEV9 Virtual HDD", id: "settings.network.hdd-enabled",

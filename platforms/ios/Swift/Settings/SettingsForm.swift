@@ -18,6 +18,7 @@ struct SettingsForm<Content: View>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         // Publishing an empty order would wipe the one the panel around this form declared.
         if order.isEmpty {
             form
@@ -59,6 +60,7 @@ struct SettingsGroup<Content: View>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Section {
             Group {
                 content()
@@ -79,6 +81,7 @@ struct SettingsGroupTitle: View {
     init(_ title: String) { self.title = title }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Text(SettingsStore.shared.localized(title))
             .font(.subheadline.weight(.semibold))
             .ios14ForegroundColor(colour)
@@ -97,6 +100,7 @@ struct SettingsNote: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Text(SettingsStore.shared.localized(text))
             .font(.footnote)
             .ios14ForegroundColor(warning ? Color.orange : Color.primary)
@@ -160,6 +164,7 @@ struct SettingsCardBackground: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         surface
             .overlay(accentColour.opacity(isTarget ? 0.3 : 0))
             .animation(.easeOut(duration: 0.3), value: isTarget)

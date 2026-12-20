@@ -35,6 +35,7 @@ struct VirtualPadSkinsPage: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             VirtualPadCustomSkinSection(
                 showSkinImporter: $showSkinImporter,

@@ -19,6 +19,7 @@ struct TextureCatalogCard: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 10) {
             Text(settings.localized("Community packs. Installs to the pack's own game; no need to launch it first."))
                 .font(.footnote)

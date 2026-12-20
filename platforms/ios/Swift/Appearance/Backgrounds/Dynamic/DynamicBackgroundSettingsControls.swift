@@ -17,6 +17,7 @@ struct DynamicBackgroundSettingsControls: View {
     private let defaults = DynamicBackgroundMotionSettings()
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         settingsContent
             .onAppear(perform: expandCurrentBackgroundSettings)
             .onChangeCompat(of: dynamicBackground) { _, _ in

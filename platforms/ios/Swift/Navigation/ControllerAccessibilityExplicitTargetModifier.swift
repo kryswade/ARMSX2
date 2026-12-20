@@ -318,6 +318,7 @@ private struct ControllerAccessibilityFocusedTextTint<Content: View>: View {
     @Environment(\.menuControllerInputRouter) private var controllerInput
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let controllerOwnsAppearance =
             controllerInput?.isControllerNavigationEnabled != false
         let visuallyFocused = isFocused && controllerOwnsAppearance

@@ -21,6 +21,7 @@ struct SafeAreaProtectedMenuTabContent<Content: View>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         // Before iOS 26 a landscape TabView page gets no side inset, so pad from the key window.
         // One tree for every theme: swapping branches tore down the Settings navigation stack.
         GeometryReader { geometry in

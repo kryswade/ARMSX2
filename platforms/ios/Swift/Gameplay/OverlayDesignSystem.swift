@@ -77,6 +77,7 @@ struct OverlayFrostBackground: View {
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let gradient = LinearGradient(
             colors: [OverlayTheme.shellGradientTop, OverlayTheme.shell],
             startPoint: .top,
@@ -155,6 +156,7 @@ struct OverlayPanelScaffold<Content: View>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         content
             .accentColor(accentColour)
             .glassSurface(
@@ -186,6 +188,7 @@ struct OverlaySectionCard<Content: View>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: compact ? 6 : 10) {
             if let title {
                 Text(title)
@@ -238,6 +241,7 @@ struct OverlayHeader: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: compact ? 10 : 12) {
             Image(systemName: systemImage)
                 .font(.system(size: compact ? 24 : 30))
@@ -311,6 +315,7 @@ struct OverlayActionRow: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Button(action: action) {
             HStack(spacing: OverlayTheme.rowIconSpacing) {
                 if let systemImage {
@@ -382,6 +387,7 @@ struct OverlayToggleRow: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Toggle(isOn: $isOn) {
             HStack(spacing: OverlayTheme.rowIconSpacing) {
                 Image(systemName: systemImage)

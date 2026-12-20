@@ -14,6 +14,7 @@ struct GameLibraryCoverFlowLayout: View {
     let hasCustomBackground: Bool
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         // One saved metric set, so connecting a pad never resizes the rail.
         let controllerConnected = controllerInput?.hasConnectedController == true
         let metrics = GameLibraryCoverFlowMetrics(
@@ -321,6 +322,7 @@ struct GameLibraryScrollObserver: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Color.clear
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)

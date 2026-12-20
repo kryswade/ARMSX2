@@ -11,6 +11,7 @@ private struct RootControllerAlertCommandListener: View {
     let onCommand: (MenuControllerCommand) -> Void
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Color.clear
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
@@ -144,6 +145,7 @@ struct RootView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         lifecycleContent
             .modifier(RootAppearanceEnvironment())
     }
@@ -798,6 +800,7 @@ private let staticMenuBackgroundImage: UIImage? = {
 
 private struct StaticMenuBackground: View {
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if let image = staticMenuBackgroundImage {
             GeometryReader { geo in
                 Image(uiImage: image)

@@ -132,6 +132,7 @@ struct DynamicThumbstickView: View {
     @State private var maximumTravel: CGFloat = 0
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { _ in
             ZStack(alignment: .topLeading) {
                 Color.clear
@@ -272,6 +273,7 @@ private struct DynamicThumbstickVisual: View {
     @State private var maximumPullPulseProgress: CGFloat = 0
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             ForEach(0..<7, id: \.self) { index in
                 let scale = DynamicThumbstickMath.trailDotScale(index: index, rawDistance: dragDistance, maximumRadius: maximumRadius)
@@ -359,6 +361,7 @@ struct VirtualPadCameraSwipeView: View {
     @State private var previousRadialTravel: CGFloat = 0
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { _ in
             ZStack(alignment: .topLeading) {
                 Color.clear

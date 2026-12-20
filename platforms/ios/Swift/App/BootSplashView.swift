@@ -17,6 +17,7 @@ struct BootSplashView: View {
     @State private var playbackStarted = false
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             Color.black
                 .ignoresSafeArea()

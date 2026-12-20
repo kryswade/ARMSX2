@@ -15,6 +15,7 @@ struct BIOSRow: View {
     @Environment(\.uiCardSubtitleColour) private var secondaryTextColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Button {
             onSelect()
         } label: {

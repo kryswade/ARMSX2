@@ -20,6 +20,7 @@ struct OrbitKeysEditorPanel: View {
     static let splitChipsRowHeight: CGFloat = 54
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
             if let rowGap {
                 VStack(spacing: rowGap) {
@@ -316,6 +317,7 @@ struct OrbitKeysTextField: View {
     @Environment(\.uiAccentColour) private var themeAccent
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let fieldHeight = usesExpandedMetrics
             ? CGFloat(52)
             : (compact ? CGFloat(22) : 24)

@@ -112,6 +112,7 @@ struct StopGameConfirmation: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let isRegular = horizontalSizeClass == .regular
             let width = isRegular ? 328 : max(0, proxy.size.width - 32)

@@ -9,6 +9,7 @@ struct AudioTab: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         PerGameTab(page: .audio, draft: draft) {
             PerGameGroup(note: "Buffer Size and Output Latency are on the Frame Pacing tab.") {
                 NumberOverrideRow(.emulatorVolume, id: "per-game.audio.emulator-volume",

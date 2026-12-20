@@ -27,6 +27,7 @@ struct UpscalingHacksSettingsView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             SettingsGroup {
                 SettingsLink(.gameFixes, id: "settings.graphics.gamedb-graphics-fixes",

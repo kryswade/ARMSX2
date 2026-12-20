@@ -39,6 +39,7 @@ struct VirtualPadThumbstickSections: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if dynamicSettings.dynamicThumbsticks {
             actionButtonsSection(
                 title: "Action Buttons Left Thumbstick",

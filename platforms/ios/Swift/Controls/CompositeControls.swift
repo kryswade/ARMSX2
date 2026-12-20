@@ -229,6 +229,7 @@ struct CompositeDPadView: View {
     @Environment(\.padUsesFullSkin) private var padUsesFullSkin
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             if let frame = backgroundFrame {
                 let image = directional == nil
@@ -374,6 +375,7 @@ private struct PSButtonFace: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         centeredButtonFace
     }
 
@@ -545,6 +547,7 @@ struct CompositeFaceView: View {
     @Environment(\.padUsesFullSkin) private var padUsesFullSkin
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             CompositeFaceTouchSurface { offsets in
                 var next: Set<ARMSX2PadButton> = []

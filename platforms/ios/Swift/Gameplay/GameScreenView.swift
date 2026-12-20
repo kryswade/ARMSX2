@@ -58,6 +58,7 @@ struct GameScreenView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             // The window.
             let screen = CGSize(

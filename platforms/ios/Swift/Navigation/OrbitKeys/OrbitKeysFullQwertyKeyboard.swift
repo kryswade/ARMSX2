@@ -247,6 +247,7 @@ struct OrbitKeysFullQwerty: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let metrics = keyboardMetrics(in: proxy.size)
 
@@ -604,6 +605,7 @@ private struct OrbitKeysFullQwertyKeyButton: View {
 
     @ViewBuilder
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
             if key.action == .backspace {
                 keySurface

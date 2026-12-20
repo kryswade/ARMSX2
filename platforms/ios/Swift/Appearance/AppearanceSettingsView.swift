@@ -39,6 +39,7 @@ struct AppearanceSettingsView: View {
     private var controllerInput
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.mainOrder) {
             SettingsGroup("Theme") {
                 themePresetRow

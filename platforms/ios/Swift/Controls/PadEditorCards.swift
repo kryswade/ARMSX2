@@ -48,6 +48,7 @@ struct IOS15PadEditorHeightCap<Content: View>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         content
             .frame(maxHeight: cap.isFinite ? max(0, cap) : .infinity)
     }
@@ -65,6 +66,7 @@ struct IOS15CompatibleHeightCap<Content: View>: View {
 
     @ViewBuilder
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if #available(iOS 16.0, *) {
             PadEditorHeightCap(cap: cap) {
                 content
@@ -82,6 +84,7 @@ struct PadEditorDropCard<Content: View>: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         IOS15CompatibleHeightCap(cap: maxHeight) {
             Group {
                 if #available(iOS 16.0, *) {
@@ -119,6 +122,7 @@ struct PadEditorControllerHint: View {
     let parts: [ControllerHintLine.Part]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let half = (parts.count + 1) / 2
         Group {
             if #available(iOS 16.0, *) {
@@ -173,6 +177,7 @@ struct PadEditorMoreCard: View {
     private let settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         PadEditorDropCard(maxHeight: maxHeight) {
             OverlaySectionCard {
                 // Turning it on closes the card, so the row only ever shows off.
@@ -224,6 +229,7 @@ struct PadEditorLayoutsCard: View {
     private let settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let current = settings.localized("Current Layout")
         // An older version saved the layout as a preset with this same name, so the INI one says where it lives.
         let clash = presets.contains { $0.displayName.localizedCaseInsensitiveCompare(current) == .orderedSame }
@@ -286,6 +292,7 @@ struct PadEditorResetCard: View {
     private let settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let slot = editor.slot
         PadEditorDropCard(maxHeight: maxHeight) {
             OverlaySectionCard {
@@ -362,6 +369,7 @@ struct PadEditorSaveCard: View {
     @Environment(\.uiAccentColour) private var accent
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         PadEditorDropCard(maxHeight: maxHeight) {
             OverlaySectionCard(title: settings.localized("Save to")) {
                 if let updateLabel {
@@ -441,6 +449,7 @@ struct PadEditorBar: View {
     @Environment(\.uiAccentColour) private var accent
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
     if #available(iOS 16.0, *) {
         ViewThatFits(in: .horizontal) {

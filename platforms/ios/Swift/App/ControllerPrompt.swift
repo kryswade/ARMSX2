@@ -87,6 +87,7 @@ struct ControllerButtonGlyph: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if let title = chipTitle {
             Text(title)
                 .font(chipFont)
@@ -177,6 +178,7 @@ struct ControllerHintLine: View {
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: 4) {
             ForEach(parts.indices, id: \.self) { index in
                 if index > 0 { Text("·") }

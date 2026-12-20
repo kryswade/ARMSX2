@@ -15,6 +15,7 @@ struct ShaderParameterRow: View, ShaderWorkspaceTargetIDs {
     private var panelSecondaryTextColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if param.isAdjustable {
             NumberRow(
                 param.label,

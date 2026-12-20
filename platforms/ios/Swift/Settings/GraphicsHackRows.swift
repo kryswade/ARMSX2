@@ -47,6 +47,7 @@ struct GraphicsHackNote: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if let status = settings.graphicsHack(key), status.effective != shown,
            let explanation = explanation(for: status.reason) {
             SettingsNote(explanation, warning: true)

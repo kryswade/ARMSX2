@@ -100,6 +100,7 @@ struct SettingsPresetsView: View {
     @State private var isExportingPreset = false
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             devicePresetsSection
             presetFilesSection

@@ -17,6 +17,7 @@ struct GameplayLaunchOverlay: View {
     @State private var fadingOut = false
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geometry in
             let viewport = geometry.frame(in: .global)
             let sourceCenter = CGPoint(
@@ -107,6 +108,7 @@ struct FluidGameplayLaunchCard: View {
     var showsUnselectedFavoriteIndicator = false
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
             switch transition.style {
             case .list:

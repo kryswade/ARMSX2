@@ -8,6 +8,7 @@ struct AppearanceGlassView: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: AppearanceSettingsView.glassOrder) {
             AppearanceInterfaceSections()
         }

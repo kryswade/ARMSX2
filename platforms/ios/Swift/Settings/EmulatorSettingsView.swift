@@ -24,6 +24,7 @@ struct EmulatorSettingsView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             SettingsGroup("Boot") {
                 SettingsToggle("Fast Boot", id: "settings.emulator.fast-boot", isOn: $settings.fastBoot,

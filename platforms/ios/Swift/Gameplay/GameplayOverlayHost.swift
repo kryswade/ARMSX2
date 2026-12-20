@@ -29,6 +29,7 @@ struct GameplayOverlayHost: View {
     private let saveStateUndo = SaveStateUndoModel.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Color.clear
             .allowsHitTesting(false)
             .sheet(isPresented: overlay.childPresentedBinding(.speed)) {

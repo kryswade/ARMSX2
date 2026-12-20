@@ -18,6 +18,7 @@ struct GraphicsScreenSettingsView: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.order) {
             SettingsGroup {
                 SettingsPicker("Deinterlace", id: "settings.graphics.deinterlace",

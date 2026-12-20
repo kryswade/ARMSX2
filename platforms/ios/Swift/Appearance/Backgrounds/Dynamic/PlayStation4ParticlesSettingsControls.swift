@@ -11,6 +11,7 @@ struct PlayStation4ParticlesSettingsControls: View {
     private let defaults = PlayStation4ParticlesSettings()
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         BackgroundSettingsResetHeader { settings = defaults }
 
         BackgroundControlSection("Visibility") {

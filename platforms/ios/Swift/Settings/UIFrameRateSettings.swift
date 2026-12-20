@@ -536,6 +536,7 @@ struct AdaptiveAnimationTimeline<Content: View>: View {
 
 @ViewBuilder
 var body: some View {
+    let _ = Crumb.body(#fileID)
     if #available(iOS 15.0, *) {
         TimelineView(
             .animation(

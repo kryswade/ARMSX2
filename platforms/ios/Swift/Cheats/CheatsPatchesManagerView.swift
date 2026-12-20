@@ -70,6 +70,7 @@ struct CheatsPatchesManagerView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             ScrollViewReader { proxy in
                 Form {

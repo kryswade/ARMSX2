@@ -21,6 +21,7 @@ struct CoverThumbnailView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .fill(Color(.secondarySystemGroupedBackground))

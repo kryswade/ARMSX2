@@ -29,6 +29,7 @@ struct TexturePacksView<Options: View>: View {
     private var targetPrefix: String { serial == nil ? "settings.textures" : "per-game.textures" }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let running = ARMSX2Bridge.currentTextureSerial()
         page {
             if serial == nil && !running.isEmpty {
@@ -259,6 +260,7 @@ struct TextureReplacementSettings: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsGroup("Texture Replacement", note: "Restart the game to apply.") {
             SettingsToggle("Load Replacement Textures", id: "settings.textures.load-replacement-textures",
                            isOn: $settings.loadTextureReplacements, line: "Use installed texture packs.",

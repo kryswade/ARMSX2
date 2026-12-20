@@ -71,6 +71,7 @@ struct AppIconSettingsView: View {
     private var inExportMode: Bool { AppInstallEnvironment.isLikelyExternalContainer }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: controllerTargetOrder) {
             if inExportMode {
                 SettingsGroup {

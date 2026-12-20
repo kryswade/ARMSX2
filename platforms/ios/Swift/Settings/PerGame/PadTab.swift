@@ -15,6 +15,7 @@ struct PadTab: View {
     private static let inversionSection = "ARMSX2iOS/UI"
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         PerGameTab(page: .pad, draft: draft) {
             PerGameGroup(note: "Changes apply at once.") {
                 if let identity = draft.padLayoutIdentity {

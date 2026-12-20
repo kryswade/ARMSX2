@@ -61,6 +61,7 @@ struct MenuThemePresetShortcutOverlay: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             if let pendingChange {
                 ControllerNavigationAlert(

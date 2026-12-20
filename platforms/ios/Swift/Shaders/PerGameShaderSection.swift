@@ -22,6 +22,7 @@ struct PerGameShaderSection: View {
     @State private var catalogRequest: PerGameShaderCatalogRequest?
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         PerGameGroup("Shaders", note: "Slider values belong to the preset, so games on the same preset share them.") {
             PerGamePicker("Shaders", id: "per-game.graphics.shader-chain", selection: $chain,
                           isOn: settings.shaderChainEnabled,

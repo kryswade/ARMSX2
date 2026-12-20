@@ -38,6 +38,7 @@ private struct BIOSPromptCommandListener: View {
     let onCommand: (MenuControllerCommand) -> Void
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Color.clear
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
@@ -55,6 +56,7 @@ private struct BIOSPromptCommandListener: View {
 
 private struct BIOSLoadingView: View {
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ProgressView()
             .ios14ControlSize(.large)
             .accessibilityLabel("Loading BIOS")
@@ -148,6 +150,7 @@ struct BIOSListView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         OptionalMenuNavigationStack(embedded: embeddedInMenuNavigation) {
             ZStack {
                 if backgroundConfigured {

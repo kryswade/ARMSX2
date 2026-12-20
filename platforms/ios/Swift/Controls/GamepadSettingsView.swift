@@ -125,6 +125,7 @@ struct GamepadSettingsView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         // The per-game panel owns the order of the form it shows.
         SettingsForm(order: presentsLinkedPanesModally ? [] : activeControllerTargetOrder) {
             SettingsGroup {
@@ -368,6 +369,7 @@ private struct GamepadLinkedSettingsSheet: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             Group {
                 switch pane {
@@ -444,6 +446,7 @@ struct ControllerMacrosSettingsView: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.controllerTargetOrder) {
             ForEach(ControllerMacroAction.allCases) { action in
                 SettingsGroup(action.title, note: action.detail) {
@@ -525,6 +528,7 @@ struct LocalMultiplayerSettingsView: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.controllerTargetOrder) {
             SettingsGroup("Multitap", note: "Restart the game to apply.") {
                 SettingsPicker(

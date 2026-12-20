@@ -35,6 +35,7 @@ struct ThemePaletteControls: View {
     @State private var isDraftDarkEffectEnabled = true
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 20) {
             paletteSection
             customColorSection

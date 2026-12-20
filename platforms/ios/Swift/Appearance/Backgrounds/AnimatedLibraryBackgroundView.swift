@@ -22,6 +22,7 @@ struct AnimatedLibraryBackgroundView: View {
     @State private var frameRates = UIFrameRateSettings.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
             if reduceMotion || frames.isEmpty {
                 staticFirstFrame

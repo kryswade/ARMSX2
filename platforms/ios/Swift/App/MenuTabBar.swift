@@ -19,6 +19,7 @@ private struct ControllerTabBarOrbOverlay: View {
     let selection: Int
     let controllerInput: MenuControllerInputRouter
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             if controllerInput.hasConnectedController,
                controllerInput.isControllerNavigationEnabled,
@@ -136,6 +137,7 @@ struct ControllerFocusedMenuTabBar: View {
 
     @ViewBuilder
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
             if #available(iOS 26.0, *) {
                 NativeMenuTabBar(
@@ -226,6 +228,7 @@ private struct LegacyGlassMenuTabBar: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: 0) {
             ForEach(systemImages.indices, id: \.self) { index in
                 let controllerFocused = controllerFocusedIndex == index
@@ -335,6 +338,7 @@ private struct OriginalLegacyGlassMenuTabBar: View {
     )
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: 0) {
             ForEach(systemImages.indices, id: \.self) { index in
                 Button {
@@ -453,6 +457,7 @@ struct CatalystMenuTabBar: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: 2) {
             ForEach(tabs, id: \.0) { tab in
                 Button {

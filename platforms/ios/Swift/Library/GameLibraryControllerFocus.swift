@@ -241,6 +241,7 @@ struct GameLibraryControllerCommandListener: View {
     let onInputAvailabilityChanged: () -> Void
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Color.clear
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
@@ -298,6 +299,7 @@ struct GameLibraryControllerRightStickTarget: View {
     var onReachedLeadingEdge: (@MainActor () -> Void)?
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ControllerRightStickScrollTarget(
             controllerInput: controllerInput,
             axes: axes,
@@ -340,6 +342,7 @@ struct GameLibraryControllerFocusScope<Content: View>: View {
     let content: (Bool) -> Content
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         // Touch-only library browsing does not need one observable focus object
         // per materialized card. The conditional expression preserves the card
         // subtree's identity when a controller connects.
@@ -360,6 +363,7 @@ struct GameLibraryControllerCoverFlowLaunchAnchor: View {
     let verticalPosition: CGFloat
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if let gameID = focusState.selectionScrollRequest?.gameID {
             Color.clear
                 .frame(width: width, height: height)
@@ -548,6 +552,7 @@ struct GameLibraryControllerContextMenuPresenter<Content: View>: View {
 
     @ViewBuilder
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if let gameID = state.gameID {
             content(gameID, state.section, state.selectedAction)
         }

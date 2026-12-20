@@ -25,6 +25,7 @@ struct CPUSettingsView: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.order) {
             SettingsGroup("CPU Recompiler", note: "Restart the game to apply.") {
                 SettingsToggle("EE Core", id: "settings.emulator.ee-core", isOn: Binding(

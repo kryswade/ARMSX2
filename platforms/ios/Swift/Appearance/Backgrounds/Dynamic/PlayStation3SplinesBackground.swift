@@ -18,6 +18,7 @@ struct PlayStation3SplinesBackground: View {
     @Environment(\.uiFrameRateConfiguration) private var frameRates
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         AdaptiveAnimationTimeline(domain: .dynamicBackground) { timeline in
             let time =
                 timeline.date.timeIntervalSinceReferenceDate

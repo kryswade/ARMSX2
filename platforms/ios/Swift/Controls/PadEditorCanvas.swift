@@ -12,6 +12,7 @@ struct PadEditorPieces: View {
     @GestureState private var pinching = false
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let geometries = editor.geometries()
         ZStack {
             // An empty spot clears the selection.
@@ -83,6 +84,7 @@ struct PadPieceEditOverlay: View {
     @Environment(\.uiAccentColour) private var accent
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let frame = geometry.visibleFrame, id = geometry.id
         Color.clear
             .frame(width: max(frame.width, 44), height: max(frame.height, 44))
@@ -154,6 +156,7 @@ private struct PadResizeHandle: View {
     @Environment(\.uiAccentColour) private var accent
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let frame = geometry.visibleFrame, size = editor.area.size
         // Near an edge the bottom-trailing corner would leave the pad, so the corner facing the middle takes it.
         let nearEdge = frame.maxX + 22 > size.width || frame.maxY + 22 > size.height
@@ -195,6 +198,7 @@ private struct PadZoneHandle: View {
     @Environment(\.uiAccentColour) private var accent
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let corner = editor.zoneCorner(id), size = editor.area.size
         Circle()
             .fill(accent)
@@ -221,6 +225,7 @@ struct PadEditorMarks: View {
     @Environment(\.uiCriticalTextColour) private var critical
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let size = editor.area.size
         ZStack(alignment: .topLeading) {
             if showGrid {
@@ -320,6 +325,7 @@ struct PadEditorPreview<Content: View>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         content
             .frame(width: pad.width, height: pad.height)
             .scaleEffect(scale)
@@ -355,6 +361,7 @@ struct PadEditorGameArea: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             if outlined && backdrop != .pausedGame {
                 Rectangle()

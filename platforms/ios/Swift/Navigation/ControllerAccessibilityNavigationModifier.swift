@@ -90,6 +90,7 @@ private struct ControllerAccessibilityFocusOverlay: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if controllerInput?.navigationZone != .tabBar,
            session.ownsInput(in: controllerInput),
            let frame = session.focusedOverlayFrame {
@@ -144,6 +145,7 @@ private struct ControllerAccessibilityWindowFocusOverlay: View {
     @State private var settings = SettingsStore.shared
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack(alignment: .topLeading) {
             if includedLabels.contains(
                 session.focusedAccessibilityLabel ?? ""

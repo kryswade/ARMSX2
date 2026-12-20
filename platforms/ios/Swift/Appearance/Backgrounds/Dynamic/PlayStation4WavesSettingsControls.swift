@@ -11,6 +11,7 @@ struct PlayStation4WavesSettingsControls: View {
     private let defaults = PlayStation4WavesSettings()
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         BackgroundSettingsResetHeader { settings = defaults }
 
         BackgroundControlSection("Visibility") {

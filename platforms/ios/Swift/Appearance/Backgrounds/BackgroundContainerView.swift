@@ -48,6 +48,7 @@ struct BackgroundContainerView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             if isRenderingEnabled && isPresentationActive {
                 if settings.appearance.dynamicBackgroundsEnabled {
@@ -189,6 +190,7 @@ private struct StaticLibraryBackgroundImageView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geometry in
             if let image {
                 fitted(Image(uiImage: image))

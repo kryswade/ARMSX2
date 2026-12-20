@@ -13,6 +13,7 @@ struct PlayStation2MenuBackground: View {
     @Environment(\.uiFrameRateConfiguration) private var frameRates
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let framesPerSecond = max(
             1,
             theme.particleSettings.backgrounds.playStation2MenuFramesPerSecond

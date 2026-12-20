@@ -49,6 +49,7 @@ struct ThemePaletteEditorHeader: View {
     let apply: () -> Void
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: 10) {
             Text("Colours")
                 .font(.title2.weight(.bold))
@@ -93,6 +94,7 @@ struct ThemePaletteEditorSliderReadout: View {
     let value: String
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         VStack {
             HStack {
                 Spacer()
@@ -183,6 +185,7 @@ struct ThemePaletteEditor: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         editorSurface
             .preferredColorScheme(.dark)
             .presentationBackgroundCompat(.clear)

@@ -10,6 +10,7 @@ struct PerGameTab<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Form {
             PerGamePageStatus(page: page, draft: draft)
             content()
@@ -30,6 +31,7 @@ struct PerGamePageStatus: View {
     let draft: PerGameSettingsDraft
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if !draft.hasGameSettingsIdentity {
             PerGameGroup {
                 PerGameNote("Start this game once before saving its settings.", warning: true)
@@ -57,6 +59,7 @@ struct PerGameGroup<Content: View>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Section {
             content()
             if let note { PerGameNote(note) }
@@ -77,6 +80,7 @@ struct PerGameNote: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Text(SettingsStore.shared.localized(text))
             .font(.caption)
             .ios14ForegroundColor(warning ? OverlayTheme.warm : Color.secondary)
@@ -100,6 +104,7 @@ struct PerGameButton: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let label = SettingsStore.shared.localized(title)
         Button(action: action) {
             if let icon {
@@ -127,6 +132,7 @@ struct PerGameToggle: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let label = SettingsStore.shared.localized(title)
         HStack(spacing: 4) {
             Toggle(label, isOn: $isOn)

@@ -16,6 +16,7 @@ struct DiagnosticsView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: controllerTargetOrder) {
             SettingsGroup("Sessions", note: "Tap a session to report it. The last 10 launches are kept.") {
                 if rows.isEmpty {

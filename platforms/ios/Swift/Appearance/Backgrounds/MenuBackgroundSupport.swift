@@ -9,6 +9,7 @@ struct MenuBackgroundLayer: View {
 
     @ViewBuilder
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if #available(iOS 17.0, *), persistentHost != nil {
             Color.clear
                 .ignoresSafeArea()
@@ -39,6 +40,7 @@ struct OptionalMenuNavigationStack<Content: View>: View {
 
     @ViewBuilder
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if embedded {
             content
         } else {
@@ -63,6 +65,7 @@ struct EmbeddedMenuLargeTitle: View {
     @Environment(\.uiTabTitleColour) private var titleTextColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         titleContent
             .modifier(
                 MenuLargeTitleMorphModifier(
@@ -123,6 +126,7 @@ struct EmbeddedMenuCompactTitle: View {
     @Environment(\.uiTabTitleColour) private var titleTextColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         compactTitle
             .modifier(
                 MenuLargeTitleMorphModifier(
@@ -171,6 +175,7 @@ struct MenuImportActionLabel: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let focusedLabel = Label(title, systemImage: "plus")
             .font(.body.weight(isFocused ? .semibold : .regular))
             .ios14ForegroundColor(isFocused ? accentColour : contentTextColour)
@@ -461,6 +466,7 @@ struct SettingsValueStepButtons: View {
     let selectNext: () -> Void
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: 4) {
             stepButton(
                 systemImage: "chevron.left",

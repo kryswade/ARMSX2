@@ -9,6 +9,7 @@ struct OrbitKeysSettingsPanel: View {
     @Environment(\.uiAccentColour) private var themeAccent
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let scrollHeight = max(96, proxy.size.height - 78)
 
@@ -68,6 +69,7 @@ private struct OrbitKeysSettingsControls: View {
     @ObservedObject var model: OrbitKeysModel
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 12) {
             settingsRow(.normalKeyboard) {
                 Toggle(

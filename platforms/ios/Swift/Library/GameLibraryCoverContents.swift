@@ -13,6 +13,7 @@ struct GameLibraryViewOptionsCover: View {
     let controllerInput: MenuControllerInputRouter?
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         ZStack {
             GameLibraryForegroundPanel(
                 maximumWidth: 520,
@@ -111,6 +112,7 @@ struct GameLibraryContextMenuCover: View {
     let controllerInput: MenuControllerInputRouter?
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GameLibraryControllerContextMenuPresenter(
             state: controller.controllerContextMenuState
         ) { gameID, section, selectedAction in
@@ -156,6 +158,7 @@ struct GameLibraryAutomaticSkinCover: View {
     let kind: GameLibraryControllerAlertKind
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let usesDefaultText = settings.appearance.controllerUIThemePreset == .defaultTheme
         ControllerNavigationAlert(
             title: controller.controllerAlertTitle(for: kind),

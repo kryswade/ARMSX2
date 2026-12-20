@@ -9,6 +9,7 @@ struct FramePacingSettingsView: View {
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: order) {
             SettingsGroup("Preset") {
                 if settings.framePacingPreset == .custom {

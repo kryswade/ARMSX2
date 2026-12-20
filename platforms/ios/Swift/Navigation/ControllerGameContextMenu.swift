@@ -70,6 +70,7 @@ struct ControllerGameContextMenu: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { proxy in
             let isCompact = verticalSizeClass == .compact || proxy.size.height < 500
             let bookFold = proxy.activeFold(book: true)

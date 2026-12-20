@@ -28,6 +28,7 @@ private struct ShaderPackInstallOptionsView: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         IOS15NavigationContainer {
             List {
                 installButton(
@@ -133,6 +134,7 @@ struct ShaderChainSection: View {
     private var settings: SettingsStore { SettingsStore.shared }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
             chainSection
             if showsParameters,

@@ -54,6 +54,7 @@ struct NumberOverrideRow: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if value == same {
             sameRow
                 .controllerAccessibilityTargetID(id)

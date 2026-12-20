@@ -100,6 +100,7 @@ struct PadEditorView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         GeometryReader { geo in
             let screen = CGSize(
                 width: geo.size.width + geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing,
@@ -756,6 +757,7 @@ private struct PadEditorSkinBanner: View {
     @Environment(\.uiAccentColour) private var accent
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: 12) {
             Image(systemName: "paintpalette").font(.body).ios14ForegroundColor(OverlayTheme.warm)
                 .accessibilityHidden(true)

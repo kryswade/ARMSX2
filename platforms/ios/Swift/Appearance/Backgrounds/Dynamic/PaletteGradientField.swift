@@ -13,6 +13,7 @@ struct PaletteGradientField: View {
     let curvature: Double
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if #available(iOS 15.0, *) {
     if abs(curvature) < 0.001 {
         LinearGradient(
@@ -211,6 +212,7 @@ struct PaletteGradientEditor: View {
     private let maximumStopCount = 8
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 Text(title)

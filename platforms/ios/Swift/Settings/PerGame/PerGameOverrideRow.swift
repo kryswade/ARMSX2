@@ -40,6 +40,7 @@ struct PerGamePicker<Value: Hashable>: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let settings = SettingsStore.shared
         let choices = localizedChoices
         let value = choices.first { $0.id == selection }?.title ?? ""
@@ -177,6 +178,7 @@ struct PerGameChangeCount: View {
     let count: Int
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if count > 0 {
             Text("\(count)")
                 .font(.footnote)

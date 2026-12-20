@@ -10,6 +10,7 @@ struct DynamicBackgroundAppearanceSections: View {
     @Binding var preferences: DynamicAppearancePreferences
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Group {
             // Like the other appearance controls, this marks the choice as the player's,
             // so the automatic no-JIT theme leaves it alone.
@@ -145,6 +146,7 @@ struct DynamicBackgroundQualitySections: View {
     let showPaletteEditor: () -> Void
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let fullQuality = frameRates.usesOriginalFullQualityLiveWallpapers
         let offLine = fullQuality ? "Off while Full Quality is on." : nil
 

@@ -20,6 +20,7 @@ struct SaveStateRenameCard: View {
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
@@ -117,6 +118,7 @@ struct SaveStateAutoSaveCard: View {
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         VStack(alignment: .leading, spacing: 8) {
             Text(settings.localized("Auto-save Settings"))
                 .font(.subheadline.weight(.semibold))
@@ -190,6 +192,7 @@ struct SaveStateUndoToast: View {
     @State private var focused = false
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         if let item = undo.item {
             HStack(spacing: 12) {
                 ZStack {

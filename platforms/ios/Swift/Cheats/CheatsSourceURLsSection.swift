@@ -17,6 +17,7 @@ struct CheatsSourceURLsSection: View {
     private typealias ControllerTarget = CheatsPatchesManagerView.ControllerTarget
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         Section {
             DisclosureGroup(isExpanded: $showAdvanced) {
                 Text(settings.localized("Patch sources"))

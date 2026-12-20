@@ -63,6 +63,7 @@ struct QuickMenuView: View {
     }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         // The host (GameOverlayContainer) frames this view to the bounded card size; read that
         // size here to decide whether the geometry comfortably supports two columns.
         GeometryReader { geo in
@@ -764,6 +765,7 @@ private struct QuickMenuLeafStickTarget: View {
     @Environment(\.controllerAccessibilityNavigationSession) private var session
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         // The focused frame is observed and the key is not, so read the frame to stay current.
         let key = session?.focusedFrame == nil ? nil : session?.focusedElementID
         let focusIsLeading = key.map { key in leadingRows.contains { key.contains($0) } } ?? false

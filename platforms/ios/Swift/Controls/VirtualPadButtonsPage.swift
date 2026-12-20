@@ -20,6 +20,7 @@ struct VirtualPadButtonsPage: View {
     ]
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: Self.order) {
             SettingsGroup("Buttons and Sticks") {
                 SettingsToggle("D-pad Diagonals", id: "settings.virtual-pad.dpad-diagonals",

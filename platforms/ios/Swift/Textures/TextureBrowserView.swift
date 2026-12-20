@@ -41,6 +41,7 @@ struct TextureBrowserView: View {
     private var usesController: Bool { controllerInput?.isControllerNavigationEnabled == true }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         let shown = items
         let columns = TextureCatalog.columns(width: Double(width))
         IOS15NavigationContainer {

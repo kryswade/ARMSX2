@@ -14,6 +14,7 @@ struct SettingsSearchField: View {
     @Environment(\.uiContentTextColour) private var textColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
                 .opacity(SettingsCardBackground.quietText)
@@ -91,6 +92,7 @@ struct SettingsSearchResults: View {
     static func controllerID(_ index: Int) -> String { "settings.search.\(index)" }
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsGroup {
             if results.isEmpty {
                 SettingsNote("No settings match that search.")

@@ -41,6 +41,7 @@ struct LicenseView: View {
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {
+        let _ = Crumb.body(#fileID)
         SettingsForm(order: licenses.map(Self.targetID)) {
             SettingsGroup {
                 ForEach(licenses) { entry in
