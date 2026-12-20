@@ -148,7 +148,7 @@ struct SettingsCardBackground: View {
     }
 
     @ViewBuilder private var surface: some View {
-        if reduceTransparency || SettingsStore.shared.appearance.darkSettingsRows {
+        if reduceTransparency || SettingsStore.shared.appearance.darkSettingsRows || settingsForcesDarkRowsOnLegacyOS {
             OverlayTheme.scrimBase.opacity(reduceTransparency ? 1 : 0.78)
         } else if isPlain {
             Color.clear
@@ -223,7 +223,7 @@ private struct SettingsCardRows: ViewModifier {
         Group {
             if usesPanelRows {
                 content
-            } else if reduceTransparency || SettingsStore.shared.appearance.darkSettingsRows {
+            } else if reduceTransparency || SettingsStore.shared.appearance.darkSettingsRows || settingsForcesDarkRowsOnLegacyOS {
                 content
                     .contextMenuPanelTextAppearance()
                     .environment(\.colorScheme, .dark)
@@ -233,4 +233,11 @@ private struct SettingsCardRows: ViewModifier {
         }
         .settingsRowBackground()
     }
+}
+
+/// iOS 14 has no moving background behind the settings pages, so the glass rows render white.
+/// Use the dark row path there.
+private var settingsForcesDarkRowsOnLegacyOS: Bool {
+    if #available(iOS 15.0, *) { return false }
+    return true
 }
