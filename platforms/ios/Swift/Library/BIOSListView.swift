@@ -356,7 +356,7 @@ struct BIOSListView: View {
             }
             .accentColor(settings.appearance.controllerToolbarColor)
 
-            .sheet(isPresented: $showBIOSImporter) {
+            .ios14Sheet(isPresented: $showBIOSImporter) {
 
                 ImportDocumentPicker(
                     allowedContentTypes: FileImportHandler.biosContentTypes,
@@ -367,7 +367,7 @@ struct BIOSListView: View {
                 }
 
             }
-            .sheet(isPresented: $showBIOSCompatibilityImporter) {
+            .ios14Sheet(isPresented: $showBIOSCompatibilityImporter) {
                 ImportDocumentPicker(
                     allowedContentTypes: [.item, .data, .content],
                     allowsMultipleSelection: true

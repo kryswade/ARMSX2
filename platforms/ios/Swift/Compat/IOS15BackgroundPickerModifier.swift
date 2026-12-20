@@ -10,7 +10,7 @@ struct IOS15BackgroundPickerModifier: ViewModifier {
         if #available(iOS 16.0, *) {
             content
         } else {
-            content.sheet(isPresented: $isPresented) {
+            content.ios14Sheet(isPresented: $isPresented) {
                 IOS15BackgroundMediaPicker { url in
                     isPresented = false
                     onFile(url)

@@ -267,7 +267,7 @@ struct PerGameSettingsPanel: View {
             livePreview.panelDisappeared()
         }
         .ios14InteractiveDismissDisabled(draft.hasPendingChanges)
-        .fullScreenCover(isPresented: $showPadLayoutEditor) {
+        .ios14FullScreenCover(isPresented: $showPadLayoutEditor) {
             PadEditorView(context: perGamePadLayoutEditorContext, backdrop: .cover(game.coverURL)) { showPadLayoutEditor = false }
                 .appStatusBarHidden()
         }
@@ -292,7 +292,7 @@ struct PerGameSettingsPanel: View {
                 )
             }
         }
-        .fullScreenCover(isPresented: $showCheatsManager) {
+        .ios14FullScreenCover(isPresented: $showCheatsManager) {
             CheatsPatchesManagerView(
                 isoName: game.bootName,
                 gameTitle: game.name,

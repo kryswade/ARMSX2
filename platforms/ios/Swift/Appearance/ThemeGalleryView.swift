@@ -133,7 +133,7 @@ struct ThemeGalleryView: View {
             originalSelection = nil
             customPreviewSnapshot = nil
         }
-        .fullScreenCover(isPresented: $showsNameKeyboard) {
+        .ios14FullScreenCover(isPresented: $showsNameKeyboard) {
             OrbitKeysKeyboardView(
                 title: "Save Custom Theme", initialText: "",
                 startsInNormalKeyboard: true,

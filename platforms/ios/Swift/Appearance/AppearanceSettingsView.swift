@@ -105,7 +105,7 @@ struct AppearanceSettingsView: View {
         }
         .navigationTitle(settings.localized("Appearance"))
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showsGallery) {
+        .ios14Sheet(isPresented: $showsGallery) {
             ThemeGalleryView(controllerInput: controllerInput)
                 .ios15PresentationDetents([.large])
         }

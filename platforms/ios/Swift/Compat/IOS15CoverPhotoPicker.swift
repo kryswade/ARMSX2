@@ -16,7 +16,7 @@ struct IOS15CoverPhotoPicker: ViewModifier {
                 )
             )
         } else {
-            content.sheet(isPresented: $isPresented) {
+            content.ios14Sheet(isPresented: $isPresented) {
                 IOS15PhotoPicker { data in
                     isPresented = false
                     onData(data)

@@ -34,7 +34,7 @@ struct LaunchReportOffer: ViewModifier {
         content
             .ios14Task(id: gateOpen) { await offerIfQuiet() }
             // This modifier sits outside the environment RootView injects, so the sheet restates it.
-            .sheet(item: $reportRequest) { request in
+            .ios14Sheet(item: $reportRequest) { request in
                 ReportSheet(request: request)
                     .environment(\.menuControllerInputRouter, menuControllerInput)
                     .environment(\.layoutDirection, direction)

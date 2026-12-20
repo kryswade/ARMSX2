@@ -91,10 +91,10 @@ struct TextureBrowserView: View {
         // Closing mid-install would hide the only place that shows the install and can cancel it.
         .ios14InteractiveDismissDisabled(model.active != nil)
         .modifier(PageSizedOnPad())
-        .sheet(item: $openPack) { pack in
+        .ios14Sheet(item: $openPack) { pack in
             TexturePackPage(pack: pack, model: model, controllerInput: controllerInput)
         }
-        .fullScreenCover(isPresented: $showsSearchKeyboard) {
+        .ios14FullScreenCover(isPresented: $showsSearchKeyboard) {
             OrbitKeysKeyboardView(
                 title: settings.localized("Search packs…"),
                 initialText: query,

@@ -18,7 +18,7 @@ private struct AppearanceCustomColourSheet: ViewModifier, AppearanceSettingsEdit
     @Binding var target: PresentedControllerColour?
 
     func body(content: Content) -> some View {
-        content.sheet(item: $target) { target in
+        content.ios14Sheet(item: $target) { target in
             ControllerCustomColourEditor(
                 title: settings.localized(customColourTitle(for: target)),
                 initialColor: controllerCustomColour(for: target),

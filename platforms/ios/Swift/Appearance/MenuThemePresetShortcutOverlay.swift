@@ -174,7 +174,7 @@ struct MenuThemePresetShortcutOverlay: View {
                 cancelPendingChange(playsFeedback: false)
             }
         }
-        .fullScreenCover(isPresented: $showsThemeNameKeyboard) {
+        .ios14FullScreenCover(isPresented: $showsThemeNameKeyboard) {
             OrbitKeysKeyboardView(
                 title: "Save Custom Theme",
                 initialText: "",

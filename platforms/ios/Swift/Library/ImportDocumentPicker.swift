@@ -53,3 +53,153 @@ struct ImportDocumentPicker: UIViewControllerRepresentable {
         }
     }
 }
+
+// MARK: - iOS < 15 modal presentation
+// SwiftUI .sheet / .fullScreenCover stay silent on iOS 14 in this app (import pickers, pad editor).
+// Present from UIKit instead, the way the BIOS page already does.
+
+private struct IOS14ModalPresenter: UIViewRepresentable {
+    let isPresented: Bool
+    let fullScreen: Bool
+    let onDismiss: () -> Void
+    let content: () -> AnyView?
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView(frame: .zero)
+        view.isUserInteractionEnabled = false
+        view.backgroundColor = .clear
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) {
+        let coordinator = context.coordinator
+        coordinator.onDismiss = onDismiss
+        coordinator.fullScreen = fullScreen
+        guard isPresented, let body = content() else {
+            coordinator.desired = false
+            coordinator.dismiss()
+            return
+        }
+        let root = AnyView(body.environment(\.self, context.environment))
+        coordinator.desired = true
+        if let host = coordinator.host {
+            host.rootView = root
+        } else {
+            coordinator.pendingRoot = root
+            coordinator.schedulePresent(from: view)
+        }
+    }
+
+    static func dismantleUIView(_ view: UIView, coordinator: Coordinator) {
+        coordinator.desired = false
+        coordinator.dismiss(animated: false)
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UIAdaptivePresentationControllerDelegate {
+        var host: UIHostingController<AnyView>?
+        var pendingRoot: AnyView?
+        var desired = false
+        var scheduled = false
+        var fullScreen = false
+        var onDismiss: () -> Void = {}
+
+        func schedulePresent(from view: UIView) {
+            guard !scheduled else { return }
+            scheduled = true
+            Task { @MainActor [weak self, weak view] in
+                await Task.yield()
+                guard let self else { return }
+                self.scheduled = false
+                guard self.desired, self.host == nil,
+                      let root = self.pendingRoot,
+                      let view,
+                      let presenter = Self.topController(from: view) else { return }
+                let controller = UIHostingController(rootView: root)
+                controller.modalPresentationStyle = self.fullScreen ? .fullScreen : .pageSheet
+                controller.view.backgroundColor = .systemBackground
+                controller.presentationController?.delegate = self
+                self.host = controller
+                presenter.present(controller, animated: true)
+            }
+        }
+
+        func dismiss(animated: Bool = true) {
+            guard let controller = host else { return }
+            host = nil
+            pendingRoot = nil
+            controller.dismiss(animated: animated)
+        }
+
+        func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+            host = nil
+            desired = false
+            onDismiss()
+        }
+
+        private static func topController(from view: UIView) -> UIViewController? {
+            var top = view.window?.rootViewController
+                ?? UIApplication.shared.connectedScenes
+                    .compactMap { $0 as? UIWindowScene }
+                    .first(where: { $0.activationState == .foregroundActive })?
+                    .windows.first(where: { $0.isKeyWindow })?.rootViewController
+            while let presented = top?.presentedViewController { top = presented }
+            return top
+        }
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func ios14Sheet<Content: View>(
+        isPresented: Binding<Bool>,
+        @ViewBuilder content: @escaping () -> Content
+    ) -> some View {
+        if #available(iOS 15.0, *) {
+            sheet(isPresented: isPresented, content: content)
+        } else {
+            background(IOS14ModalPresenter(
+                isPresented: isPresented.wrappedValue,
+                fullScreen: false,
+                onDismiss: { isPresented.wrappedValue = false },
+                content: { AnyView(content()) }
+            ))
+        }
+    }
+
+    @ViewBuilder
+    func ios14Sheet<Item: Identifiable, Content: View>(
+        item: Binding<Item?>,
+        @ViewBuilder content: @escaping (Item) -> Content
+    ) -> some View {
+        if #available(iOS 15.0, *) {
+            sheet(item: item, content: content)
+        } else {
+            background(IOS14ModalPresenter(
+                isPresented: item.wrappedValue != nil,
+                fullScreen: false,
+                onDismiss: { item.wrappedValue = nil },
+                content: { item.wrappedValue.map { AnyView(content($0)) } }
+            ))
+        }
+    }
+
+    @ViewBuilder
+    func ios14FullScreenCover<Content: View>(
+        isPresented: Binding<Bool>,
+        @ViewBuilder content: @escaping () -> Content
+    ) -> some View {
+        if #available(iOS 15.0, *) {
+            fullScreenCover(isPresented: isPresented, content: content)
+        } else {
+            background(IOS14ModalPresenter(
+                isPresented: isPresented.wrappedValue,
+                fullScreen: true,
+                onDismiss: { isPresented.wrappedValue = false },
+                content: { AnyView(content()) }
+            ))
+        }
+    }
+}

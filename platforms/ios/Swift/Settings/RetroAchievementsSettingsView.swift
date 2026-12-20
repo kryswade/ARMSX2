@@ -224,7 +224,7 @@ struct RetroAchievementsSettingsView: View {
         .onReceive(NotificationCenter.default.publisher(for: .ARMSX2RetroAchievementsStateChanged)) { _ in
             refresh()
         }
-        .sheet(isPresented: $showingLogin) {
+        .ios14Sheet(isPresented: $showingLogin) {
             RetroAchievementsLoginSheet(
                 username: username,
                 password: password,

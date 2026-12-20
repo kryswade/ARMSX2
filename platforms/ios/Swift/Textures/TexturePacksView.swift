@@ -83,7 +83,7 @@ struct TexturePacksView<Options: View>: View {
         .sheet(item: $browsing, onDismiss: { Task { await reload() } }) { model in
             TextureBrowserView(model: model, controllerInput: controllerInput)
         }
-        .sheet(isPresented: $showPicker) {
+        .ios14Sheet(isPresented: $showPicker) {
             ImportDocumentPicker(
                 allowedContentTypes: [.zip, .data],
                 allowsMultipleSelection: false,

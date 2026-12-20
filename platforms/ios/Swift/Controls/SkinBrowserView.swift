@@ -125,10 +125,10 @@ struct SkinBrowserView: View {
                 },
             ]
         )
-        .sheet(item: $previewSkin) { skin in
+        .ios14Sheet(item: $previewSkin) { skin in
             SkinPreviewSheet(skin: skin, controllerInput: controllerInput)
         }
-        .fullScreenCover(isPresented: $showsSearchKeyboard) {
+        .ios14FullScreenCover(isPresented: $showsSearchKeyboard) {
             OrbitKeysKeyboardView(
                 title: settings.localized("Search skins"),
                 initialText: searchText,

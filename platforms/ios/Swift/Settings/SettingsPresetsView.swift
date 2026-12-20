@@ -107,7 +107,7 @@ struct SettingsPresetsView: View {
         }
         .navigationTitle(settings.localized("Settings Presets"))
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $presentedSheet) { sheet in
+        .ios14Sheet(item: $presentedSheet) { sheet in
             switch sheet {
             case .folderPicker:
                 ARMSX2FolderPicker { result in

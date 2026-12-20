@@ -157,7 +157,7 @@ struct MemoryCardSettingsView: View {
                 EmptyView()
             }
         }
-        .sheet(isPresented: $showZipImportPicker) {
+        .ios14Sheet(isPresented: $showZipImportPicker) {
             ImportDocumentPicker(
                 allowedContentTypes: [.zip, UTType("com.pkware.zip-archive"), .archive].compactMap { $0 },
                 allowsMultipleSelection: false,

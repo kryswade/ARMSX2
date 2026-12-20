@@ -156,7 +156,7 @@ struct CheatsPatchesManagerView: View {
                     priority: 500
                 )
             }
-            .sheet(isPresented: $showImportPicker) {
+            .ios14Sheet(isPresented: $showImportPicker) {
                 ImportDocumentPicker(
                     allowedContentTypes: FileImportHandler.pnachContentTypes,
                     allowsMultipleSelection: true

@@ -52,7 +52,7 @@ private struct ControllerAccessibilityOptionsPickerModifier<Selection: Hashable>
                     moveSelection(by: -1)
                 }
             )
-            .sheet(isPresented: $isOptionListPresented) {
+            .ios14Sheet(isPresented: $isOptionListPresented) {
                 ControllerAccessibilityOptionsList(
                     title: label,
                     scopeID: scopeID,

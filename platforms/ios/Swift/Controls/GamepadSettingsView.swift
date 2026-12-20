@@ -152,7 +152,7 @@ struct GamepadSettingsView: View {
         .onDisappear {
             stopCapture()
         }
-        .sheet(item: $presentedPane) { pane in
+        .ios14Sheet(item: $presentedPane) { pane in
             GamepadLinkedSettingsSheet(pane: pane)
         }
     }

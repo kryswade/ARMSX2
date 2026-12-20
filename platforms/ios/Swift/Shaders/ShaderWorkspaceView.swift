@@ -109,7 +109,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                 )
             }
         }
-        .sheet(item: $addLayerRequest) { _ in
+        .ios14Sheet(item: $addLayerRequest) { _ in
             IOS15NavigationContainer {
                 ShaderPresetBrowserView(
                     title: settings.localized("Add Shader"),
@@ -125,10 +125,10 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                 )
             }
         }
-        .sheet(item: $shareItem) { item in
+        .ios14Sheet(item: $shareItem) { item in
             ActivityShareSheet(activityItems: [item.url])
         }
-        .sheet(item: $saveRequest) { request in
+        .ios14Sheet(item: $saveRequest) { request in
             ShaderPresetSaveSheet(
                 request: request,
                 localized: settings.localized

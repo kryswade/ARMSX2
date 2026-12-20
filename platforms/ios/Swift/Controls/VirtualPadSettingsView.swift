@@ -96,7 +96,7 @@ struct VirtualPadSettingsView: View {
         }
         .navigationTitle(settings.localized("Virtual Pad"))
         .navigationBarTitleDisplayMode(.inline)
-        .fullScreenCover(isPresented: $showLayoutEditor) {
+        .ios14FullScreenCover(isPresented: $showLayoutEditor) {
             PadEditorView(
                 context: PadLayoutEditorContext(
                     presetID: layoutPresets.globalPresetID,

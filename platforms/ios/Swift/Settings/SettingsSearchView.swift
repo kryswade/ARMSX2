@@ -67,7 +67,7 @@ struct SettingsSearchField: View {
         ) {
             showsKeyboard = true
         }
-        .fullScreenCover(isPresented: $showsKeyboard) {
+        .ios14FullScreenCover(isPresented: $showsKeyboard) {
             OrbitKeysKeyboardView(
                 title: settings.localized("Search Settings"),
                 initialText: query,

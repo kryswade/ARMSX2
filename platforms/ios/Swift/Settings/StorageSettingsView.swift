@@ -451,7 +451,7 @@ struct StorageSettingsView: View {
                 priority: 1_000
             )
         }
-        .sheet(isPresented: $showExternalGameFilePicker) {
+        .ios14Sheet(isPresented: $showExternalGameFilePicker) {
             ImportDocumentPicker(
                 allowedContentTypes: [.item, .data, .content],
                 allowsMultipleSelection: false,
@@ -472,7 +472,7 @@ struct StorageSettingsView: View {
                 }
             }
         }
-        .sheet(isPresented: $showExternalFolderPicker) {
+        .ios14Sheet(isPresented: $showExternalFolderPicker) {
             ImportDocumentPicker(
                 allowedContentTypes: [.folder, .directory],
                 allowsMultipleSelection: false,

@@ -501,7 +501,7 @@ onImportGames: {
         }
     }
 }
-.sheet(isPresented: $controller.showCoverImporter) {
+.ios14Sheet(isPresented: $controller.showCoverImporter) {
                 ImportDocumentPicker(
                     allowedContentTypes: CoverStore.coverContentTypes,
                     allowsMultipleSelection: controller.pendingCoverGameName == nil
@@ -554,7 +554,7 @@ onImportGames: {
                 .presentationBackgroundCompat(.clear)
                 .appStatusBarHidden()
             }
-            .fullScreenCover(isPresented: $controller.gameLibraryViewOptionsPresented) {
+            .ios14FullScreenCover(isPresented: $controller.gameLibraryViewOptionsPresented) {
                 GameLibraryViewOptionsCover(
                     controller: controller,
                     appearance: appearance,

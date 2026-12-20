@@ -35,7 +35,7 @@ struct AppearanceMyThemesView: View {
         }
         .navigationTitle(settings.localized("My Themes"))
         .navigationBarTitleDisplayMode(.inline)
-        .fullScreenCover(isPresented: $showsThemeNameKeyboard) {
+        .ios14FullScreenCover(isPresented: $showsThemeNameKeyboard) {
             OrbitKeysKeyboardView(
                 title: settings.localized("Save Custom Theme"), initialText: "",
                 startsInNormalKeyboard: true,
@@ -54,10 +54,10 @@ struct AppearanceMyThemesView: View {
             message: settings.localized("Enter a name for your theme."),
             actions: [.ok]
         )
-        .sheet(item: $themeShareItem) { item in
+        .ios14Sheet(item: $themeShareItem) { item in
             ActivityShareSheet(activityItems: [item.url])
         }
-        .sheet(isPresented: $showsThemeImporter) {
+        .ios14Sheet(isPresented: $showsThemeImporter) {
             ImportDocumentPicker(
                 allowedContentTypes: [.json, .data],
                 allowsMultipleSelection: false

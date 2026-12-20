@@ -114,10 +114,10 @@ struct AppIconSettingsView: View {
             message: settings.localized("The icon image couldn’t be prepared for sharing."),
             actions: [.ok]
         )
-        .sheet(item: $shareItem) { item in
+        .ios14Sheet(item: $shareItem) { item in
             ActivityShareSheet(activityItems: [item.url])
         }
-        .sheet(isPresented: $showLogoImporter) {
+        .ios14Sheet(isPresented: $showLogoImporter) {
             ImportDocumentPicker(
                 allowedContentTypes: [.png],
                 allowsMultipleSelection: false,

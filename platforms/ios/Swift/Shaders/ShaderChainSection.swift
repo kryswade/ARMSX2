@@ -217,7 +217,7 @@ struct ShaderChainSection: View {
             ) {
                 catalogRequest = ShaderCatalogBrowserRequest()
             }
-            .sheet(item: $catalogRequest) { _ in
+            .ios14Sheet(item: $catalogRequest) { _ in
                 IOS15NavigationContainer {
                     ShaderCatalogBrowserView(
                         localized: localized,
@@ -242,10 +242,10 @@ struct ShaderChainSection: View {
                 showsInstallOptions = true
             }
             .disabled(importer.isBusy)
-            .sheet(item: $pickerSource) { source in
+            .ios14Sheet(item: $pickerSource) { source in
                 picker(for: source)
             }
-            .sheet(isPresented: $showsInstallOptions) {
+            .ios14Sheet(isPresented: $showsInstallOptions) {
                 ShaderPackInstallOptionsView(
                     localized: localized,
                     controllerInput: controllerInput,
@@ -323,7 +323,7 @@ struct ShaderChainSection: View {
                 }
                 // Item-bound: an isPresented sheet re-runs with the host's settings body and drops
                 // the keyboard on each keystroke.
-                .sheet(item: $saveRequest) { request in
+                .ios14Sheet(item: $saveRequest) { request in
                     ShaderPresetSaveSheet(request: request, localized: localized) { name in
                         Task { if let token = await params.save(as: name) { select(token) } }
                     }

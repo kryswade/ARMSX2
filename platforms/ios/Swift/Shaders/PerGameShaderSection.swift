@@ -31,7 +31,7 @@ struct PerGameShaderSection: View {
             PerGameButton("Download Shaders", id: "per-game.graphics.download-shaders", icon: "arrow.down.circle") {
                 catalogRequest = PerGameShaderCatalogRequest()
             }
-            .sheet(item: $catalogRequest) { _ in
+            .ios14Sheet(item: $catalogRequest) { _ in
                 IOS15NavigationContainer {
                     ShaderCatalogBrowserView(
                         localized: settings.localized,

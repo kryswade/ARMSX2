@@ -52,7 +52,7 @@ struct VirtualPadSkinsPage: View {
         }
         .navigationTitle(settings.localized("Skins and Layouts"))
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showLayoutImporter) {
+        .ios14Sheet(isPresented: $showLayoutImporter) {
             ImportDocumentPicker(
                 allowedContentTypes: [.json, .data],
                 allowsMultipleSelection: true
@@ -66,7 +66,7 @@ struct VirtualPadSkinsPage: View {
                 showLayoutImportAlert = true
             }
         }
-        .sheet(item: $layoutExportItem) { item in
+        .ios14Sheet(item: $layoutExportItem) { item in
             ActivityShareSheet(activityItems: [item.url])
         }
         .controllerPrompt(
@@ -131,7 +131,7 @@ struct VirtualPadSkinsPage: View {
                 },
             ]
         )
-        .sheet(isPresented: $showSkinImporter) {
+        .ios14Sheet(isPresented: $showSkinImporter) {
             ImportDocumentPicker(
                 allowedContentTypes: [
                     .image,
