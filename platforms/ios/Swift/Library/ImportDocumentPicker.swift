@@ -62,6 +62,7 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
     let isPresented: Bool
     let fullScreen: Bool
     let onDismiss: () -> Void
+    let stillWanted: () -> Bool
     let content: () -> AnyView?
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -77,6 +78,7 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
         let coordinator = context.coordinator
         coordinator.onDismiss = onDismiss
         coordinator.fullScreen = fullScreen
+        coordinator.stillWanted = stillWanted
         guard isPresented, let body = content() else {
             coordinator.desired = false
             coordinator.dismiss()
@@ -105,6 +107,8 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
         var scheduled = false
         var fullScreen = false
         var onDismiss: () -> Void = {}
+        var stillWanted: () -> Bool = { true }
+        var watcher: Timer?
 
         func schedulePresent(from view: UIView) {
             guard !scheduled else { return }
@@ -123,10 +127,26 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
                 controller.presentationController?.delegate = self
                 self.host = controller
                 presenter.present(controller, animated: true)
+                self.startWatching()
+            }
+        }
+
+        func startWatching() {
+            watcher?.invalidate()
+            watcher = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    guard let self, self.host != nil else { return }
+                    if !self.stillWanted() {
+                        self.desired = false
+                        self.dismiss()
+                    }
+                }
             }
         }
 
         func dismiss(animated: Bool = true) {
+            watcher?.invalidate()
+            watcher = nil
             guard let controller = host else { return }
             host = nil
             pendingRoot = nil
@@ -134,6 +154,8 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
         }
 
         func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+            watcher?.invalidate()
+            watcher = nil
             host = nil
             desired = false
             onDismiss()
@@ -164,6 +186,7 @@ extension View {
                 isPresented: isPresented.wrappedValue,
                 fullScreen: false,
                 onDismiss: { isPresented.wrappedValue = false },
+                stillWanted: { isPresented.wrappedValue },
                 content: { AnyView(content()) }
             ))
         }
@@ -181,6 +204,7 @@ extension View {
                 isPresented: item.wrappedValue != nil,
                 fullScreen: false,
                 onDismiss: { item.wrappedValue = nil },
+                stillWanted: { item.wrappedValue != nil },
                 content: { item.wrappedValue.map { AnyView(content($0)) } }
             ))
         }
@@ -198,6 +222,7 @@ extension View {
                 isPresented: isPresented.wrappedValue,
                 fullScreen: true,
                 onDismiss: { isPresented.wrappedValue = false },
+                stillWanted: { isPresented.wrappedValue },
                 content: { AnyView(content()) }
             ))
         }
