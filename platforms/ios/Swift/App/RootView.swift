@@ -809,6 +809,7 @@ private struct StaticMenuBackground: View {
             .ignoresSafeArea()
             .allowsHitTesting(false)
             .onAppear { UITableView.appearance().backgroundColor = .clear }
+            .background(LegacyContainerClearer())
         }
     }
 }
@@ -817,3 +818,50 @@ private struct StaticMenuBackground: View {
 let legacyStaticBackgroundActive: Bool = !ProcessInfo.processInfo.isOperatingSystemAtLeast(
     OperatingSystemVersion(majorVersion: 17, minorVersion: 0, patchVersion: 0)
 )
+
+// MARK: - iOS < 17: make UIKit containers transparent so the static background shows
+private struct LegacyContainerClearer: UIViewRepresentable {
+    func makeUIView(context: Context) -> ClearerView { ClearerView() }
+    func updateUIView(_ view: ClearerView, context: Context) { view.scheduleClear() }
+
+    final class ClearerView: UIView {
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            isUserInteractionEnabled = false
+        }
+        required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            scheduleClear()
+        }
+
+        func scheduleClear() {
+            for delay in [0.0, 0.4, 1.2] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                    self?.clearContainers()
+                }
+            }
+        }
+
+        private func clearContainers() {
+            guard let root = window?.rootViewController?.view else { return }
+            walk(root, isRoot: true)
+        }
+
+        private func walk(_ view: UIView, isRoot: Bool) {
+            if !isRoot, view !== self {
+                let name = NSStringFromClass(type(of: view))
+                let targets = [
+                    "UINavigationTransitionView", "UIViewControllerWrapperView",
+                    "UILayoutContainerView", "UITableViewWrapperView",
+                    "UITableView", "HostingView",
+                ]
+                if targets.contains(where: { name.contains($0) }) {
+                    view.backgroundColor = .clear
+                }
+            }
+            for sub in view.subviews { walk(sub, isRoot: false) }
+        }
+    }
+}
