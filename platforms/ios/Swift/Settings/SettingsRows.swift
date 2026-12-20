@@ -31,7 +31,31 @@ struct SettingsToggle: View {
         self.defaultValue = defaultValue
     }
 
+    @ViewBuilder
     var body: some View {
+        if #available(iOS 15.0, *) {
+            fullBody
+        } else {
+            legacyBody
+        }
+    }
+
+    private var legacyBody: some View {
+        HStack(spacing: 10) {
+            SettingsRowText(
+                title: title,
+                line: line,
+                changed: defaultValue.map { $0 != isOn } ?? false
+            )
+            Spacer(minLength: 0)
+            Toggle("", isOn: $isOn)
+                .labelsHidden()
+        }
+        .settingsRowBackground(rowID: id)
+    }
+
+    @ViewBuilder
+    private var fullBody: some View {
         let changed = defaultValue.map { $0 != isOn } ?? false
         HStack(spacing: 10) {
             SettingsRowText(title: title, line: line, changed: changed)
@@ -80,7 +104,39 @@ struct SettingsPicker<Value: Hashable>: View {
         self.defaultValue = defaultValue
     }
 
+    @ViewBuilder
     var body: some View {
+        if #available(iOS 15.0, *) {
+            fullBody
+        } else {
+            legacyBody
+        }
+    }
+
+    private var legacyBody: some View {
+        let settings = SettingsStore.shared
+        let localizedOptions = options.map { (id: $0.id, title: settings.localized($0.title)) }
+        let changed = defaultValue.map { $0 != selection } ?? false
+        return HStack(spacing: 10) {
+            SettingsRowText(title: title, line: line, changed: changed)
+            Spacer(minLength: 0)
+            Menu {
+                ForEach(localizedOptions, id: \.id) { option in
+                    Button(option.title) { selection = option.id }
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(localizedOptions.first(where: { $0.id == selection })?.title ?? "")
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.footnote)
+                }
+            }
+        }
+        .settingsRowBackground(rowID: id)
+    }
+
+    @ViewBuilder
+    private var fullBody: some View {
         let settings = SettingsStore.shared
         let changed = defaultValue.map { $0 != selection } ?? false
         let localizedOptions = options.map { (id: $0.id, title: settings.localized($0.title)) }
