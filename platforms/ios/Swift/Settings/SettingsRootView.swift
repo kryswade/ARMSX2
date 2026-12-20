@@ -120,6 +120,7 @@ struct SettingsRootView: View {
                 externalPath: navigationPath,
                 resetToRootRequest: resetToRootRequest,
                 bottomMargin: tabBarContentMargin,
+                onNavigationActivity: onNavigationPathActivityChanged,
                 detail: { pane in
                     SettingsDestination(pane: pane)
                         .ios14SafeAreaBottomSpacing(tabBarContentMargin)
@@ -572,6 +573,7 @@ private struct IOS14SettingsHost<Detail: View>: View {
     let externalPath: [SettingsPane]
     let resetToRootRequest: Int
     let bottomMargin: CGFloat
+    let onNavigationActivity: (Bool) -> Void
     let detail: (SettingsPane) -> Detail
 
     @State private var stack: [SettingsPane] = []
@@ -609,6 +611,9 @@ private struct IOS14SettingsHost<Detail: View>: View {
         }
         .onChange(of: externalPath) { newValue in
             stack = newValue
+        }
+        .onChange(of: stack.isEmpty) { isEmpty in
+            onNavigationActivity(!isEmpty)
         }
         .onChange(of: resetToRootRequest) { _ in
             stack = []
