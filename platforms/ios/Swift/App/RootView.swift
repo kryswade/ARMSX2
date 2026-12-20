@@ -836,11 +836,19 @@ private struct LegacyContainerClearer: UIViewRepresentable {
             scheduleClear()
         }
 
+        private var looping = false
+
         func scheduleClear() {
-            for delay in [0.0, 0.4, 1.2] {
-                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
-                    self?.clearContainers()
-                }
+            guard !looping else { return }
+            looping = true
+            tick()
+        }
+
+        private func tick() {
+            guard window != nil else { looping = false; return }
+            clearContainers()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                self?.tick()
             }
         }
 

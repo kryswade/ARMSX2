@@ -605,6 +605,7 @@ private struct IOS14SettingsHost<Detail: View>: View {
             }
         }
         .onAppear {
+            Crumb.enabled = true
             if stack.isEmpty && !externalPath.isEmpty {
                 stack = externalPath
             }
@@ -674,9 +675,12 @@ private struct IOS14SettingsHost<Detail: View>: View {
                 .frame(width: 28)
             Text(localized("Version"))
             Spacer()
-            Text(SettingsStaticInfo.buildVersion)
-                .font(.caption)
-                .foregroundColor(.secondary)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(SettingsStaticInfo.buildVersion)
+                Text("last: " + Crumb.previous)
+            }
+            .font(.caption)
+            .foregroundColor(.secondary)
         }
     }
 }

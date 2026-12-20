@@ -50,9 +50,16 @@ struct Tracked<Value> {
             } else {
                 // iOS < 16: no `any Equatable` dynamic cast, and no synchronous publish
                 // while the control that wrote the value is still updating.
+                let crumbName = "\(wrappedKeyPath)"
+                Crumb.mark("set " + crumbName)
                 owner[keyPath: storageKeyPath].storage = newValue
+                Crumb.mark("stored " + crumbName)
                 nonisolated(unsafe) let publisher = owner.objectWillChange
-                DispatchQueue.main.async { publisher.send() }
+                DispatchQueue.main.async {
+                    Crumb.mark("publish " + crumbName)
+                    publisher.send()
+                    Crumb.mark("published")
+                }
             }
         }
     }
@@ -375,5 +382,19 @@ struct ContentUnavailableViewCompat: View {
             .padding()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+    }
+}
+
+/// Last step of a settings write, kept so a crash can be located after relaunch.
+enum Crumb {
+    nonisolated(unsafe) static var enabled = false
+    private static let key = "ARMSX2.crumb.last"
+    static let previous: String = UserDefaults.standard.string(forKey: key) ?? "-"
+
+    static func mark(_ text: String) {
+        guard enabled else { return }
+        _ = previous
+        UserDefaults.standard.set(text, forKey: key)
+        UserDefaults.standard.synchronize()
     }
 }
