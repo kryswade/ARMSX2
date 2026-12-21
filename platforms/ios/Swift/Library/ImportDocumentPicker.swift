@@ -58,7 +58,7 @@ struct ImportDocumentPicker: UIViewControllerRepresentable {
 // SwiftUI .sheet / .fullScreenCover stay silent on iOS 14 in this app (import pickers, pad editor).
 // Present from UIKit instead, the way the BIOS page already does.
 
-private struct IOS14ModalPresenter: UIViewRepresentable {
+private struct IOS14ModalPresenterRepresentable: UIViewRepresentable {
     let isPresented: Bool
     let fullScreen: Bool
     let onDismiss: () -> Void
@@ -350,5 +350,32 @@ extension View {
                 userDismiss: onDismiss
             ))
         }
+    }
+}
+
+/// The presenter only anchors UIKit presentations. Zero size and no hit testing, so it can
+/// never sit over the virtual pad or the Quick Menu button in an overlay host.
+private struct IOS14ModalPresenter: View {
+    let isPresented: Bool
+    let fullScreen: Bool
+    let onDismiss: () -> Void
+    let stillWanted: () -> Bool
+    let content: () -> AnyView?
+    var transparent: Bool = false
+    var userDismiss: (() -> Void)? = nil
+
+    var body: some View {
+        IOS14ModalPresenterRepresentable(
+            isPresented: isPresented,
+            fullScreen: fullScreen,
+            onDismiss: onDismiss,
+            stillWanted: stillWanted,
+            content: content,
+            transparent: transparent,
+            userDismiss: userDismiss
+        )
+        .frame(width: 0, height: 0)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
