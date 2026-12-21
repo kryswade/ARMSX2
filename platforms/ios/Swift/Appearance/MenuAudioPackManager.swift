@@ -287,7 +287,6 @@ final class MenuAudioPackManager: ObservableObject {
     /// The in-game Quick Menu owns the pause music even if launch-transition state has not
     /// been cleared. SDL owns the audio session in game, so prepare it again on open.
     func setQuickMenuOpenInGame(_ open: Bool) {
-        AudioTrace.note("quick=" + (open ? "1" : "0"))
         guard quickMenuOpenInGame != open else { return }
         quickMenuOpenInGame = open
         if open { audioSessionPrepared = false }
@@ -297,7 +296,6 @@ final class MenuAudioPackManager: ObservableObject {
     /// Controls the music-bearing frontend independently from controller UI
     /// surfaces such as the in-game Quick Menu.
     func setMainInterfaceActive(_ active: Bool) {
-        AudioTrace.note("main=" + (active ? "1" : "0"))
         guard active != mainInterfaceIsActive else { return }
         mainInterfaceIsActive = active
         if active { quickMenuOpenInGame = false }
@@ -351,7 +349,6 @@ final class MenuAudioPackManager: ObservableObject {
     }
 
     func beginGameLaunch(hasVisualTransition: Bool) {
-        AudioTrace.note("begin vis=" + (hasVisualTransition ? "1" : "0"))
         gameLaunchCompletionTask?.cancel()
         gameLaunchCompletionTask = nil
         gameLaunchAudioActive = true
@@ -371,7 +368,6 @@ final class MenuAudioPackManager: ObservableObject {
     }
 
     func finishGameLaunchWithBackgroundFade(duration: TimeInterval) {
-        AudioTrace.note("finishLaunch")
         gameLaunchCompletionTask?.cancel()
         gameLaunchCompletionTask = nil
         fadeOutBackground(duration: duration)
@@ -379,7 +375,6 @@ final class MenuAudioPackManager: ObservableObject {
     }
 
     func cancelGameLaunchAudio() {
-        AudioTrace.note("cancelLaunch")
         gameLaunchCompletionTask?.cancel()
         gameLaunchCompletionTask = nil
         backgroundFadeTask?.cancel()
@@ -458,12 +453,7 @@ final class MenuAudioPackManager: ObservableObject {
         }
     }
 
-    private var traceFlags: String {
-        "m\(mainInterfaceIsActive ? 1 : 0) l\(gameLaunchAudioActive ? 1 : 0) q\(quickMenuOpenInGame ? 1 : 0) i\(interfaceIsActive ? 1 : 0)"
-    }
-
     func reconcilePlayback(shouldStartIntroAudio: Bool = false) {
-        AudioTrace.note("rec " + traceFlags)
         guard introHasFinished, applicationIsActive, hasInstalledPack else {
             stopStartup()
             backgroundPlayer?.pause()
@@ -789,19 +779,5 @@ final class MenuAudioPackManager: ObservableObject {
         audioSessionPrepared = true
         return true
 #endif
-    }
-}
-
-/// Last audio-state events, kept so a stuck flag can be read after relaunch.
-enum AudioTrace {
-    nonisolated(unsafe) private static var lines: [String] = []
-    private static let key = "ARMSX2.audiotrace"
-    static let previous: String = UserDefaults.standard.string(forKey: key) ?? "-"
-
-    static func note(_ text: String) {
-        _ = previous
-        lines.append(text)
-        if lines.count > 16 { lines.removeFirst() }
-        UserDefaults.standard.set(lines.joined(separator: "\n"), forKey: key)
     }
 }
