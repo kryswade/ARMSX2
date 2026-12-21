@@ -96,7 +96,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
             publishControllerOrder()
         }
         .onAppear { publishControllerOrder() }
-        .sheet(item: $browseRequest, onDismiss: { model.validatePreset(host: host) }) { _ in
+        .ios14Sheet(item: $browseRequest, onDismiss: { model.validatePreset(host: host) }) { _ in
             IOS15NavigationContainer {
                 ShaderPresetBrowserView(
                     title: settings.localized("Shader Presets"),

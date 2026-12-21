@@ -172,7 +172,7 @@ struct ShaderChainSection: View {
             ) {
                 browseRequest = ShaderPresetBrowserRequest()
             }
-            .sheet(item: $browseRequest, onDismiss: {
+            .ios14Sheet(item: $browseRequest, onDismiss: {
                 if !presetRef.isEmpty, ShaderPresetLibrary.resolve(presetRef) == nil { presetRef = "" }
             }) { _ in
                 IOS15NavigationContainer {

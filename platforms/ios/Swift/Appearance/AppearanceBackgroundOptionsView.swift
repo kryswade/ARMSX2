@@ -21,7 +21,7 @@ struct AppearanceBackgroundOptionsView: View {
         }
         .navigationTitle(settings.localized("Background Options"))
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showsPaletteEditor, onDismiss: paletteEditorDidDismiss) {
+        .ios14Sheet(isPresented: $showsPaletteEditor, onDismiss: paletteEditorDidDismiss) {
             ThemePaletteEditor(
                 target: $paletteTarget, preferences: $dynamicPreferences,
                 isShowingBackgroundOnly: $isShowingBackgroundOnly,

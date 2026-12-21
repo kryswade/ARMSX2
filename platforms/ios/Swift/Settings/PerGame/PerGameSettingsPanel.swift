@@ -271,7 +271,7 @@ struct PerGameSettingsPanel: View {
             PadEditorView(context: perGamePadLayoutEditorContext, backdrop: .cover(game.coverURL)) { showPadLayoutEditor = false }
                 .appStatusBarHidden()
         }
-        .sheet(item: $shaderPresetRequest, onDismiss: {
+        .ios14Sheet(item: $shaderPresetRequest, onDismiss: {
             if !draft.perGameShaderPresetRef.isEmpty, ShaderPresetLibrary.resolve(draft.perGameShaderPresetRef) == nil {
                 draft.perGameShaderPresetRef = ""
             }

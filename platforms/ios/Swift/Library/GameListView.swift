@@ -567,7 +567,7 @@ onImportGames: {
                 .appStatusBarHidden()
             }
             // Scene level, since a page overlay cannot outrank the navigation chrome or tab bar.
-            .fullScreenCover(
+            .ios14TransparentCover(
                 isPresented: Binding(
                     get: { controller.controllerContextMenuState.gameID != nil },
                     set: { isPresented in
@@ -588,7 +588,7 @@ onImportGames: {
                 .appStatusBarHidden()
             }
             // Scene level for the same reason as the context menu.
-            .fullScreenCover(
+            .ios14TransparentCover(
                 isPresented: Binding(
                     get: { controller.pendingAutomaticCustomSkinLaunch != nil },
                     set: { isPresented in
@@ -610,7 +610,7 @@ onImportGames: {
                     .appStatusBarHidden()
                 }
             }
-            .fullScreenCover(
+            .ios14FullScreenCover(
                 item: $controller.gameSettingsTarget,
                 onDismiss: {
                     controller.gameSettingsStartsInShaders = false

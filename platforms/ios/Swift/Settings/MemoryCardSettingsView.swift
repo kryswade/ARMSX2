@@ -147,7 +147,7 @@ struct MemoryCardSettingsView: View {
                 },
             ]
         )
-        .sheet(item: Binding(
+        .ios14Sheet(item: Binding(
             get: { pendingExportCard.map { ExportableCard(name: $0) } },
             set: { pendingExportCard = $0?.name }
         )) { exportable in

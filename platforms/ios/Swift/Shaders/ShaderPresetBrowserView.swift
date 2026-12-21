@@ -123,7 +123,7 @@ struct ShaderPresetBrowserView: View {
                 onClose: onClose
             )
         }
-        .sheet(isPresented: $showsDownloadManager, onDismiss: {
+        .ios14Sheet(isPresented: $showsDownloadManager, onDismiss: {
             Task { await rescan() }
         }) {
             IOS15NavigationContainer {

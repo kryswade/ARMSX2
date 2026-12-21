@@ -80,7 +80,7 @@ struct TexturePacksView<Options: View>: View {
             await catalog.load()
         }
         .onChangeCompat(of: packTargets, initial: true) { _, targets in controllerTargets = targets }
-        .sheet(item: $browsing, onDismiss: { Task { await reload() } }) { model in
+        .ios14Sheet(item: $browsing, onDismiss: { Task { await reload() } }) { model in
             TextureBrowserView(model: model, controllerInput: controllerInput)
         }
         .ios14Sheet(isPresented: $showPicker) {
