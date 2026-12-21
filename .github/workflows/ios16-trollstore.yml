@@ -104,7 +104,16 @@ jobs:
           if [ -d "$APP/Frameworks" ]; then
             find "$APP/Frameworks" -type f \( -name '*.dylib' -o -perm -111 \) -exec ldid -S {} \; || true
           fi
-          ldid -S"$GITHUB_WORKSPACE/platforms/ios/Entitlements-TrollStore.plist" "$APP/$EXE"
+          ENT="$GITHUB_WORKSPACE/platforms/ios/Entitlements-TrollStore.plist"
+          MINOS=$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist" || echo 99)
+          if [ "${MINOS%%.*}" -lt 15 ]; then
+            # iOS < 15: test without dynamic-codesigning (crash at launch without a jailbreak)
+            cp "$ENT" "$RUNNER_TEMP/ent-ios14.plist"
+            /usr/libexec/PlistBuddy -c 'Delete :dynamic-codesigning' "$RUNNER_TEMP/ent-ios14.plist"
+            ENT="$RUNNER_TEMP/ent-ios14.plist"
+            echo "MinimumOSVersion $MINOS: dynamic-codesigning removed from entitlements"
+          fi
+          ldid -S"$ENT" "$APP/$EXE"
           ldid -e "$APP/$EXE"
           /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist" || true
           zip -qry "../dist/ARMSX2-iOS16-$TAG.ipa" Payload
