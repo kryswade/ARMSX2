@@ -112,6 +112,7 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
         var fullScreen = false
         var transparent = false
         var userDismiss: (() -> Void)?
+        var presentedWhilePlaying = false
         var onDismiss: () -> Void = {}
         var stillWanted: () -> Bool = { true }
         var watcher: Timer?
@@ -133,6 +134,7 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
                 controller.presentationController?.delegate = self
                 self.host = controller
                 presenter.present(controller, animated: true)
+                self.presentedWhilePlaying = AppState.shared.currentScreen == .playing
                 self.startWatching()
             }
         }
@@ -142,7 +144,13 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
             watcher = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { [weak self] _ in
                 Task { @MainActor [weak self] in
                     guard let self, self.host != nil else { return }
-                    if !self.stillWanted() {
+                    let gameStarted = self.transparent && !self.presentedWhilePlaying
+                        && AppState.shared.currentScreen == .playing
+                    if gameStarted {
+                        self.desired = false
+                        self.dismiss(notify: false)
+                        self.onDismiss()
+                    } else if !self.stillWanted() {
                         self.desired = false
                         self.dismiss()
                     }
