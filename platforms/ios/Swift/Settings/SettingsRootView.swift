@@ -803,9 +803,13 @@ struct IOS14SettingsTab: View {
                 .frame(width: 28)
             Text(localized("Version"))
             Spacer()
-            Text(SettingsStaticInfo.buildVersion)
-                .font(.caption)
-                .foregroundColor(.secondary)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(SettingsStaticInfo.buildVersion)
+                Text(AudioTrace.previous)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.caption2)
+            .foregroundColor(.secondary)
         }
     }
 }
