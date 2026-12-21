@@ -64,6 +64,7 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
     let onDismiss: () -> Void
     let stillWanted: () -> Bool
     let content: () -> AnyView?
+    var transparent: Bool = false
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -78,6 +79,7 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
         let coordinator = context.coordinator
         coordinator.onDismiss = onDismiss
         coordinator.fullScreen = fullScreen
+        coordinator.transparent = transparent
         coordinator.stillWanted = stillWanted
         guard isPresented, let body = content() else {
             coordinator.desired = false
@@ -106,6 +108,7 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
         var desired = false
         var scheduled = false
         var fullScreen = false
+        var transparent = false
         var onDismiss: () -> Void = {}
         var stillWanted: () -> Bool = { true }
         var watcher: Timer?
@@ -122,8 +125,8 @@ private struct IOS14ModalPresenter: UIViewRepresentable {
                       let view,
                       let presenter = Self.topController(from: view) else { return }
                 let controller = UIHostingController(rootView: root)
-                controller.modalPresentationStyle = self.fullScreen ? .fullScreen : .pageSheet
-                controller.view.backgroundColor = .systemBackground
+                controller.modalPresentationStyle = self.transparent ? .overFullScreen : (self.fullScreen ? .fullScreen : .pageSheet)
+                controller.view.backgroundColor = self.transparent ? .clear : .systemBackground
                 controller.presentationController?.delegate = self
                 self.host = controller
                 presenter.present(controller, animated: true)
@@ -224,6 +227,27 @@ extension View {
                 onDismiss: { isPresented.wrappedValue = false },
                 stillWanted: { isPresented.wrappedValue },
                 content: { AnyView(content()) }
+            ))
+        }
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func ios14FullScreenCover<Item: Identifiable, Content: View>(
+        item: Binding<Item?>,
+        @ViewBuilder content: @escaping (Item) -> Content
+    ) -> some View {
+        if #available(iOS 15.0, *) {
+            fullScreenCover(item: item, content: content)
+        } else {
+            background(IOS14ModalPresenter(
+                isPresented: item.wrappedValue != nil,
+                fullScreen: true,
+                onDismiss: { item.wrappedValue = nil },
+                stillWanted: { item.wrappedValue != nil },
+                content: { item.wrappedValue.map { AnyView(content($0)) } },
+                transparent: true
             ))
         }
     }

@@ -127,7 +127,7 @@ struct ReportSheet: View {
         .ios14InteractiveDismissDisabled(working)
         .ios15PresentationDetents([.medium, .large])
         .ios14Sheet(item: $sharing) { ActivityShareSheet(activityItems: [$0.url]) }
-        .fullScreenCover(item: $keyboardField) { field in
+        .ios14FullScreenCover(item: $keyboardField) { field in
             OrbitKeysKeyboardView(
                 title: settings.localized(field == .what ? "Describe it in your own words" : "Level or scene (optional)"),
                 initialText: field == .what ? form.whatHappened : form.scene,

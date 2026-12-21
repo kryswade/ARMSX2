@@ -191,7 +191,7 @@ struct SaveStatesPanel: View {
         )
         // The keyboard has its own text bar; the Rename card under it only got in the way.
         .opacity(keyboardRequest == nil ? 1 : 0)
-        .fullScreenCover(item: $keyboardRequest) { _ in
+        .ios14FullScreenCover(item: $keyboardRequest) { _ in
             OrbitKeysKeyboardView(
                 title: settings.localized("Rename"),
                 initialText: renameText,

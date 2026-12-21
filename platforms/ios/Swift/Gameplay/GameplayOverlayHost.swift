@@ -31,15 +31,15 @@ struct GameplayOverlayHost: View {
     var body: some View {
         Color.clear
             .allowsHitTesting(false)
-            .sheet(isPresented: overlay.childPresentedBinding(.speed)) {
+            .ios14Sheet(isPresented: overlay.childPresentedBinding(.speed)) {
                 SpeedControlPanel(settings: settings)
                     .ios15PresentationDetents([.medium, .large])
             }
-            .sheet(isPresented: overlay.childPresentedBinding(.retroAchievements)) {
+            .ios14Sheet(isPresented: overlay.childPresentedBinding(.retroAchievements)) {
                 RetroAchievementsGamePanel(settings: settings)
                     .ios15PresentationDetents([.medium, .large])
             }
-            .sheet(isPresented: overlay.childPresentedBinding(.cheats)) {
+            .ios14Sheet(isPresented: overlay.childPresentedBinding(.cheats)) {
                 CheatsPatchesManagerView(
                     isoName: ARMSX2Bridge.currentGameISOName() ?? "",
                     gameTitle: "",
@@ -49,7 +49,7 @@ struct GameplayOverlayHost: View {
                 )
                 .ios15PresentationDetents([.medium, .large])
             }
-            .sheet(item: overlay.reportRequestBinding) {
+            .ios14Sheet(item: overlay.reportRequestBinding) {
                 ReportSheet(request: $0)
                     .ios15PresentationDetents([.medium, .large])
             }

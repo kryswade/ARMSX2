@@ -480,7 +480,7 @@ private struct RetroAchievementsLoginSheet: View {
             preferredInitialFocusLabel: username.isEmpty ? "achievements.login.username" : "achievements.login.password",
             declaredTargetOrder: ["achievements.login.username", "achievements.login.password", "achievements.login.submit"]
         )
-        .fullScreenCover(item: $keyboardField) { field in
+        .ios14FullScreenCover(item: $keyboardField) { field in
             OrbitKeysKeyboardView(
                 title: settings.localized(field == .username ? "Username" : "Password"),
                 initialText: field == .username ? username : password,

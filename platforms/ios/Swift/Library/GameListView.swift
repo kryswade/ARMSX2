@@ -543,7 +543,7 @@ onImportGames: {
                     library.loadGames()
                 }
             )
-            .fullScreenCover(item: $controller.gameInfoTarget) { game in
+            .ios14FullScreenCover(item: $controller.gameInfoTarget) { game in
                 GameLibraryForegroundPanel(
                     maximumWidth: 620,
                     maximumHeight: 700,
@@ -634,7 +634,7 @@ onImportGames: {
                 .presentationBackgroundCompat(.clear)
                 .appStatusBarHidden()
             }
-            .fullScreenCover(item: $controller.padLayoutEditorTarget) { game in
+            .ios14FullScreenCover(item: $controller.padLayoutEditorTarget) { game in
                 let identity = PadLayoutGameIdentity(serial: game.metadata[.serial], crc: game.metadata[.crc])
                 let serial = game.metadata[.serial]
                 PadEditorView(
@@ -652,7 +652,7 @@ onImportGames: {
                 .environment(\.menuControllerInputRouter, controllerInput)
                 .appStatusBarHidden()
             }
-            .fullScreenCover(item: $controller.renameTarget) { game in
+            .ios14FullScreenCover(item: $controller.renameTarget) { game in
                 OrbitKeysKeyboardView(
                     title: settings.localized("Rename"),
                     initialText: game.displayName,
@@ -669,7 +669,7 @@ onImportGames: {
                 .presentationBackgroundCompat(.clear)
                 .appStatusBarHidden()
             }
-            .fullScreenCover(item: $controller.discLinkTarget) { game in
+            .ios14FullScreenCover(item: $controller.discLinkTarget) { game in
                 GameLibraryForegroundPanel(
                     maximumWidth: 620,
                     maximumHeight: 680,
@@ -685,7 +685,7 @@ onImportGames: {
                 .presentationBackgroundCompat(.clear)
                 .appStatusBarHidden()
             }
-            .fullScreenCover(item: $controller.cheatsManagerTarget) { game in
+            .ios14FullScreenCover(item: $controller.cheatsManagerTarget) { game in
                 GameLibraryForegroundPanel(
                     maximumWidth: 980,
                     maximumHeight: 700,
