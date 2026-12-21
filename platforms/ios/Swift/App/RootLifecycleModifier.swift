@@ -87,9 +87,15 @@ struct RootLifecycleModifier: ViewModifier {
         }
         .onChangeCompat(of: session.gameplayLaunchTransition?.id) { previous, current in
             if previous != nil, current == nil {
-                MenuAudioPackManager.shared.setMainInterfaceActive(
-                    mainAudioInterfaceActive
-                )
+                // iOS 14: the captured mainAudioInterfaceActive can still be true here, which switched
+// the library music back on right after the launch transition ended. Read the live state.
+let liveMainAudioInterfaceActive: Bool = {
+    if GameSession.shared.gameplayLaunchTransition != nil { return true }
+    if GameSession.shared.automaticGameStartupPending { return false }
+    if case .menu = AppState.shared.currentScreen { return true }
+    return false
+}()
+MenuAudioPackManager.shared.setMainInterfaceActive(liveMainAudioInterfaceActive)
                 MenuAudioPackManager.shared.cancelGameLaunchAudio()
                 scheduleGameplayControllerHelpIfReady()
             }
